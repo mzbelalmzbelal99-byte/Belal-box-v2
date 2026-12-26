@@ -284,6 +284,24 @@ The total includes all release files. The bars show the five newest stable relea
 
 *To install:* enable **Unknown sources** on your Android device, then tap the downloaded APK file and follow the prompts.
 
+### Continuous Integration (GitHub Actions)
+
+Every push to `main` automatically builds a debug APK using GitHub Actions. The workflow file is located at:
+
+```
+.github/workflows/build-apk.yml
+```
+
+The pipeline performs the following steps:
+
+1. Checks out the source code.  
+2. Sets up JDK 21 (Temurin) and Go 1.26.x.  
+3. Installs the Android SDK and NDK 27.1.12297006.  
+4. Executes `./gradlew assembleDebug`.  
+5. Uploads the generated APK as an artifact named **`belal-box-v2-debug`**.
+
+You can download the artifact from the **Actions** tab after each successful run.
+
 ## Disclaimer
 
 AntiGem is an independent project. It is not affiliated with, endorsed by or sponsored by Google, Anthropic, OpenAI, OpenCode, DeepSeek or any other AI provider. Antigravity, Claude, Claude Code, Codex, DeepSeek and other product names are trademarks of their owners and are used here only to say which tools the app works with.
