@@ -109,6 +109,15 @@ android {
     sourceSets.getByName("main").assets.srcDir("src/abi/$targetAbi/assets")
 
     signingConfigs {
+        // One committed debug keystore: every CI run would otherwise generate its own
+        // random key and the new APK could not be installed over the previous one
+        // ("package conflicts with an existing package").
+        getByName("debug") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             storeFile = file("release.jks")
             storePassword = "123456"
@@ -121,6 +130,7 @@ android {
     val sideBySide = releaseConfig.appId("release") != ReleaseConfig.STABLE_APP_ID
     buildTypes {
         debug {
+            signingConfig = signingConfigs.getByName("debug")
             buildConfigField("int", "BRIDGE_PORT", "1238")
             buildConfigField("int", "HUB_PORT", "1239")
             buildConfigField("int", "BROWSER_MCP_PORT", "8768")
