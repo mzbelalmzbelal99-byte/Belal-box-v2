@@ -14,7 +14,7 @@
 [![Releases](https://img.shields.io/github/v/release/mzbelalmzbelal99-byte/Belal-box-v2?style=flat-square&label=Download)](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases)
 [![Total GitHub release downloads](https://img.shields.io/github/downloads/mzbelalmzbelal99-byte/Belal-box-v2/total?style=flat-square&label=Downloads&color=blue)](#github-downloads)
 
-[Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
+[Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases) · [App guide](app-guide/README.md) · [Agent Environment](docs/agent-environment.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
 
 <br>
 
