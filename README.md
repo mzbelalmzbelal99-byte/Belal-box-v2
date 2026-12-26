@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/readme/icon.svg" alt="AntiGem app icon" width="112">
+<img src="docs/readme/icon.svg" alt="Belal Box v2 app icon" width="112">
 
-# AntiGem
+# Belal Box v2
 
 *A gem that defies gravity. A full coding environment, light enough to carry in your pocket.*
 
@@ -11,10 +11,10 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Go](https://img.shields.io/badge/Bridge-Go-00ADD8?style=flat-square&logo=go&logoColor=white)](https://go.dev)
 [![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE)
-[![Releases](https://img.shields.io/github/v/release/antigem/antigem?style=flat-square&label=Download)](https://github.com/antigem/antigem/releases)
-[![Total GitHub release downloads](https://img.shields.io/github/downloads/antigem/antigem/total?style=flat-square&label=Downloads&color=blue)](#github-downloads)
+[![Releases](https://img.shields.io/github/v/release/mzbelalmzbelal99-byte/Belal-box-v2?style=flat-square&label=Download)](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases)
+[![Total GitHub release downloads](https://img.shields.io/github/downloads/mzbelalmzbelal99-byte/Belal-box-v2/total?style=flat-square&label=Downloads&color=blue)](#github-downloads)
 
-[Download](https://github.com/antigem/antigem/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
+[Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
 
 <br>
 
@@ -24,7 +24,7 @@
 
 <br>
 
-<img src="docs/readme/hero.webp" alt="AntiGem on a phone: code editor, live browser preview, Claude Code chat, Linux terminal and model picker" width="100%">
+<img src="docs/readme/hero.webp" alt="Belal Box v2 on a phone: code editor, live browser preview, Claude Code chat, Linux terminal and model picker" width="100%">
 
 </div>
 
@@ -272,6 +272,17 @@ If AntiGem has saved you some time, rescued you from a laptop-less emergency, or
 [![Total GitHub release downloads over time and APK downloads for recent stable and preview releases](https://raw.githubusercontent.com/antigem/antigem/download-stats/downloads.svg)](https://github.com/antigem/antigem/releases)
 
 The total includes all release files. The bars show the five newest stable releases and the five newest previews (alpha and beta), newest first. Each section has its own scale. APK counts include all builds, updates and repeat downloads.
+
+### Downloads for Belal Box v2
+
+| Build | Link | Description |
+|-------|------|-------------|
+| **Stable APK** | [Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases/latest) | Production‑ready APK for arm64 devices. |
+| **Debug APK** | [Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases) | Development build (includes chroot support). |
+| **x86_64 APK** | [Download](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases) | For emulators and Intel/AMD Chromebooks. |
+| **Source Code** | [ZIP](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/archive/refs/heads/main.zip) · [TAR.GZ](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/archive/refs/heads/main.tar.gz) | Full source for custom builds. |
+
+*To install:* enable **Unknown sources** on your Android device, then tap the downloaded APK file and follow the prompts.
 
 ## Disclaimer
 
