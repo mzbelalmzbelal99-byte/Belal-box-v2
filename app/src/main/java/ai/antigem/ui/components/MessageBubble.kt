@@ -48,7 +48,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -158,12 +160,20 @@ fun MessageBubble(
 
         // Message Content Bubble
         if (isUser) {
+            // Belal Box v2 prompt bubble: a primary → info gradient with light rim,
+            // ink chosen from the gradient's luminance so every theme stays readable.
+            val bubbleStart = MaterialTheme.colorScheme.primary
+            val bubbleEnd = GeminiBlue
+            val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
+                else Color(0xFF14161B)
+            val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)
             Column(horizontalAlignment = Alignment.End) {
                 Box(
                     modifier = Modifier
                         .widthIn(max = 320.dp)
                         .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
-                        .background(ai.antigem.theme.AppColors.userBubble)
+                        .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)))
+                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .26f), Color.White.copy(alpha = .08f))), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
                         // TalkBack: the actions under the bubble are also in its actions menu (no need to open the row).
                         // A heading: TalkBack's heading navigation jumps prompt to prompt in a long chat (the reply follows each)
                         .semantics {
@@ -189,7 +199,7 @@ fun MessageBubble(
                         Text(
                             text = message.content,
                             style = ChatType.user,
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = bubbleInk,
                             onTextLayout = { userFeed?.onTextLayout?.invoke(it) },
                             modifier = userFeed?.modifier ?: Modifier
                         )
@@ -534,9 +544,18 @@ fun UserMessageBubble(
             }
 
             if (hasText || message.viaVoice) {
+                // Belal Box v2 prompt bubble: primary → info gradient, light rim,
+                // ink from the gradient's luminance so every theme stays readable.
+                val bubbleStart = MaterialTheme.colorScheme.primary
+                val bubbleEnd = GeminiBlue
+                val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
+                    else Color(0xFF14161B)
+                val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)
                 Column(
-                    modifier = Modifier.clip(bubble).background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                        .then(if (editing) Modifier.border(1.dp, MaterialTheme.colorScheme.primary, bubble) else Modifier)
+                    modifier = Modifier.clip(bubble)
+                        .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)), bubble)
+                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .26f), Color.White.copy(alpha = .08f))), bubble)
+                        .then(if (editing) Modifier.border(1.dp, bubbleInk, bubble) else Modifier)
                         .then(actions)
                         .padding(horizontal = 16.dp, vertical = 10.5.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -547,11 +566,11 @@ fun UserMessageBubble(
                             Icon(
                                 imageVector = Icons.Rounded.HeadsetMic,
                                 contentDescription = null,
-                                tint = GeminiBlue,
+                                tint = bubbleInk.copy(alpha = .85f),
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(2.dp))
-                            Text(L.common.voice, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = GeminiBlue)
+                            Text(L.common.voice, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = bubbleInk.copy(alpha = .85f))
                         }
                     }
 
@@ -565,8 +584,8 @@ fun UserMessageBubble(
                     val textOverflows = remember(message.id, displayContent) { booleanArrayOf(false) }
 
                     // Slash commands that expanded (plugins, custom commands) stand out from the typed text
-                    val linkColor = MaterialTheme.colorScheme.primary
-                    val styledContent = remember(displayContent, linkColor, ClaudeTerracotta) {
+                    val linkColor = bubbleInk
+                    val styledContent = remember(displayContent, linkColor, commandInk) {
                         val ranges = ai.antigem.data.remote.PromptExpansion.commandRanges(displayContent)
                         androidx.compose.ui.text.buildAnnotatedString {
                             append(displayContent)
@@ -583,7 +602,7 @@ fun UserMessageBubble(
                             ranges.forEach {
                                 addStyle(
                                     androidx.compose.ui.text.SpanStyle(
-                                        color = ClaudeTerracotta,
+                                        color = commandInk,
                                         fontWeight = FontWeight.SemiBold
                                     ),
                                     it.first, it.last + 1
@@ -600,7 +619,7 @@ fun UserMessageBubble(
                                 Text(
                                     text = styledContent,
                                     style = ChatType.user,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    color = bubbleInk,
                                     maxLines = if (isTextExpanded) Int.MAX_VALUE else 6,
                                     overflow = TextOverflow.Ellipsis,
                                     onTextLayout = {
@@ -630,7 +649,7 @@ fun UserMessageBubble(
                                         text = toggleText,
                                         fontSize = 12.sp,
                                         fontWeight = FontWeight.SemiBold,
-                                        color = ClaudeTerracotta,
+                                        color = commandInk,
                                         // read without the ▲ / ▼ ("black down-pointing triangle")
                                         modifier = Modifier.clearAndSetSemantics { contentDescription = toggleText.replace("▲", "").replace("▼", "").trim() }
                                     )
@@ -657,7 +676,7 @@ fun UserMessageBubble(
                             fontSize = 12.5.sp,
                             lineHeight = 17.sp,
                             fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f)
+                            color = bubbleInk.copy(alpha = 0.65f)
                         )
                     }
                 }
@@ -1013,11 +1032,17 @@ fun ModelTypingIndicator(
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = ClaudeTerracotta.copy(alpha = 0.08f),
-        border = BorderStroke(1.dp, ClaudeTerracotta.copy(alpha = 0.22f))
+        color = Color.Transparent,
+        border = BorderStroke(
+            1.dp,
+            Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.34f), GeminiBlue.copy(alpha = 0.34f)))
+        )
     ) {
         Box(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+            modifier = Modifier
+                .clip(RoundedCornerShape(16.dp))
+                .background(Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.10f), GeminiBlue.copy(alpha = 0.10f))))
+                .padding(horizontal = 14.dp, vertical = 7.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             WaitingDotsText(phrase = phrase)

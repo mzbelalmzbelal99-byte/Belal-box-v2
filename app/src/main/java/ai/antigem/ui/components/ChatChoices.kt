@@ -2,10 +2,14 @@ package ai.antigem.ui.components
 
 import ai.antigem.i18n.L
 import ai.antigem.domain.model.AgentKind
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.unit.dp
@@ -52,11 +56,21 @@ internal fun ProvideComposerChoices(agent: AgentKind, content: @Composable () ->
 internal fun AttachButton(size: androidx.compose.ui.unit.Dp, openSheet: () -> Unit) {
     val choices = LocalComposerChoices.current
     val fits = canFitChoices()
+    val colors = MaterialTheme.colorScheme
     androidx.compose.material3.IconButton(
         onClick = { if (choices != null && fits()) choices.attachOpen = true else openSheet() },
-        modifier = Modifier.size(size).then(if (choices == null) Modifier else Modifier.chatAnchor(choices.attach, size / 2))
+        modifier = Modifier.size(size)
+            .clip(CircleShape)
+            // Belal Box v2: the "+" sits on a soft primary disc instead of a bare icon
+            .background(colors.primary.copy(alpha = .10f))
+            .then(if (choices == null) Modifier else Modifier.chatAnchor(choices.attach, size / 2))
     ) {
-        Icon(rememberSymbolPainter(MiuixIcons.Symbol.Add), L.components.chatInputBar.addAttachments, modifier = Modifier.size(24.dp).chatAnchorContent(choices?.attach))
+        Icon(
+            rememberSymbolPainter(MiuixIcons.Symbol.Add),
+            L.components.chatInputBar.addAttachments,
+            modifier = Modifier.size(24.dp).chatAnchorContent(choices?.attach),
+            tint = colors.primary
+        )
     }
 }
 

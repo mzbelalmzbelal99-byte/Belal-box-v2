@@ -28,6 +28,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
@@ -75,25 +76,31 @@ internal fun Modifier.composerPanel(voice: Boolean, cancelling: Boolean): Modifi
     val dark = colors.surface.luminance() < .5f
     val shape = remember { GlassShape(24.dp) }
     val width by animateDpAsState(if (voice) 1.dp else .5.dp, tween(160), label = "Voice rim width")
-    val rim by animateColorAsState(
+    // Belal Box v2's gradient rim: primary → secondary → tertiary, stronger while recording,
+    // red while cancelling. null = the glass page draws its own edge, no rim of ours.
+    val rim: Brush? = remember(colors, voice, cancelling, page) {
         when {
-            cancelling -> colors.error.copy(alpha = .45f)
-            voice -> colors.primary.copy(alpha = .38f)
-            page != null -> Color.Transparent
-            else -> colors.outline.copy(alpha = .5f)
-        }, tween(180), label = "Voice rim"
-    )
+            cancelling -> Brush.horizontalGradient(
+                listOf(colors.error.copy(alpha = .55f), colors.error.copy(alpha = .30f)))
+            voice -> Brush.horizontalGradient(
+                listOf(colors.primary.copy(alpha = .70f), colors.primary.copy(alpha = .40f)))
+            page == null -> Brush.horizontalGradient(
+                listOf(colors.primary.copy(alpha = .45f), colors.secondary.copy(alpha = .35f), colors.tertiary.copy(alpha = .45f)))
+            else -> null
+        }
+    }
     if (page == null) {
         val fill = if (!dark && colors.surfaceContainer == colors.surface) Color(0xFFF5F6F8)
             else colors.surfaceContainer
-        return clip(shape).background(fill).border(width, rim, shape)
+        val panel = clip(shape).background(fill)
+        return if (rim != null) panel.border(width, rim, shape) else panel
     }
     return appGlassPanel(
         backdrop = page, shape = shape, style = GlassDefaults.style(dark),
         material = GlassMaterials.puredThinGlass(dark),
         stroke = GlassEdgeStrokes.forTheme(dark, GlassEdgeStrokes.SmallLight, GlassEdgeStrokes.SmallDark),
         shadow = null
-    ).then(if (rim.alpha > 0f) Modifier.border(width, rim, shape) else Modifier)
+    ).then(if (rim != null) Modifier.border(width, rim, shape) else Modifier)
 }
 
 private data class PickerReturn(val showIme: Boolean, val range: TextRange, val draft: String?)

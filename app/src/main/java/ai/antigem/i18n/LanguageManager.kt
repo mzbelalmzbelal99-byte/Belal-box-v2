@@ -43,6 +43,8 @@ import java.io.File
  */
 object LanguageManager {
     const val ENGLISH = "en"
+    /** A fresh install opens in this language; it is bundled in assets/i18n/<id>.json. */
+    const val DEFAULT_LANGUAGE = "bn"
     const val FORMAT = "antigem-language"
     const val FORMAT_VERSION = 2
     /** Community languages' ids: "repo." + their pack id (user ids never have a dot, see [freeId]). */
@@ -165,7 +167,9 @@ object LanguageManager {
         val p = app.getSharedPreferences("app_language", Context.MODE_PRIVATE)
         prefs = p
         aiReply = p.getString("ai_reply", "").orEmpty()
-        val id = p.getString("id", ENGLISH) ?: ENGLISH
+        // A fresh install starts in Bengali (bundled in assets/i18n/bn.json); a saved
+        // choice always wins, and a pack that fails to load falls back to English.
+        val id = p.getString("id", DEFAULT_LANGUAGE) ?: DEFAULT_LANGUAGE
         if (id != ENGLISH && !activate(id)) {
             android.util.Log.w("LanguageManager", "language $id could not be loaded, showing English")
         }

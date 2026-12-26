@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
@@ -142,7 +143,7 @@ internal fun ComposerButton(
 ) {
     val colors = MaterialTheme.colorScheme
     val muted = blocked != null || action == ComposerAction.Inactive
-    val fill by animateColorAsState(
+    val flat by animateColorAsState(
         when {
             muted -> colors.onSurface.copy(alpha = if (colors.surface.luminance() < .5f) .10f else .06f)
             action == ComposerAction.Stop -> colors.onSurface
@@ -150,11 +151,17 @@ internal fun ComposerButton(
             else -> colors.primary
         }, tween(160), label = "Composer action"
     )
+    // Belal Box v2: the send/queue/record actions glow on a primary → tertiary gradient,
+    // the flat states (muted, stop, warning) keep their animated colour.
+    val gradient = !muted && action != ComposerAction.Stop && !warning
+    val fill: Brush = if (gradient) Brush.linearGradient(listOf(colors.primary, colors.tertiary))
+        else Brush.horizontalGradient(listOf(flat, flat))
     val ink = when {
         muted -> colors.onSurfaceVariant
         action == ComposerAction.Stop -> colors.surface
         warning -> if (AppColors.warning.luminance() > .18f) Color.Black else Color.White
-        else -> colors.onPrimary
+        else -> if (maxOf(colors.primary.luminance(), colors.tertiary.luminance()) < .58f) Color.White
+            else Color(0xFF14161B)
     }
     val label = when (action) {
         ComposerAction.Stop -> L.common.stop

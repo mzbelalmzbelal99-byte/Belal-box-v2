@@ -118,6 +118,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -1083,12 +1086,17 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                 .padding(start = 48.dp, end = 16.dp, top = if (grouped) 2.dp else 12.dp, bottom = 2.dp),
             horizontalAlignment = Alignment.End
         ) {
+            // Belal Box v2 prompt bubble: primary → info gradient, ink from its luminance
+            val bubbleStart = MaterialTheme.colorScheme.primary
+            val bubbleEnd = AppColors.info
+            val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
+                else Color(0xFF14161B)
             Box {
                 Column(
                     modifier = Modifier
                         .widthIn(max = 520.dp)
                         .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 22.dp, bottomEnd = 4.dp))
-                        .background(AppColors.userBubble)
+                        .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)))
                         .combinedClickable(
                             onClick = { showActions = !showActions },
                             onLongClick = { menu = true }
@@ -1105,7 +1113,7 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                             Text(
                                 text = "${speakerName(it)}: ${it.text.take(40)}",
                                 fontSize = 11.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = bubbleInk.copy(alpha = 0.78f),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -1114,7 +1122,7 @@ private fun LineRow(l: ChatLine, all: List<ChatLine>, grouped: Boolean, onWork: 
                     Text(
                         text = l.text,
                         style = ChatType.user,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = bubbleInk
                     )
                 }
                 LineMenu(menu, l, onDismiss = { menu = false }, onReply = onReply, onTellWrong = {}, context = context)
