@@ -121,7 +121,7 @@ private fun DonationHero() {
             SteamingMomo(64.dp, motion = motion)
         }
         Text(L.donate.page.heroTitle, Modifier.searchableSetting(SettingsSection.DONATE, L.donate.page.heroTitle,
-            keywords = "donate sponsor support momo money tip buymemomo"), fontSize = 21.sp, lineHeight = 27.sp,
+            keywords = "donate sponsor support momo money tip"), fontSize = 21.sp, lineHeight = 27.sp,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         Text(L.donate.page.heroText, Modifier.padding(top = 8.dp, bottom = 16.dp), fontSize = 13.5.sp,
             lineHeight = 20.sp, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)

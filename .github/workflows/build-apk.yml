@@ -3,9 +3,40 @@ name: Build APK
 on:
   push:
     branches: [ main ]
+    # Only code that goes into the APK starts a build: documentation, guides and
+    # published.json edits no longer burn 15 minutes of Actions time.
+    paths:
+      - '**/*.gradle.kts'
+      - '**/*.gradle'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradle.properties'
+      - 'app/**'
+      - 'buildSrc/**'
+      - 'agy_ide_bridge/**'
+      - 'termux-am/**'
+      - 'termux-terminal-emulator/**'
+      - '.github/workflows/build-apk.yml'
   pull_request:
     branches: [ main ]
+    paths:
+      - '**/*.gradle.kts'
+      - '**/*.gradle'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'gradle.properties'
+      - 'app/**'
+      - 'buildSrc/**'
+      - 'agy_ide_bridge/**'
+      - 'termux-am/**'
+      - 'termux-terminal-emulator/**'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
+
+# A newer push to the same branch makes the older build pointless: cancel it.
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write

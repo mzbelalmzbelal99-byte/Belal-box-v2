@@ -8,7 +8,7 @@ body:
         ⚠️ **Use this only if you have no other choice.**
         Use **✨ Improve an existing feature** for every small change request. Issues that fit another form will be **closed**.
         [New feature and integration requests are paused](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/blob/main/ISSUE_GUIDE.md#feature-requests-are-paused). Please don’t submit them here.
-        Questions ("how do I…?") go to the [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV).
+        Questions ("how do I…?") go to the [app guide](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/blob/main/app-guide/README.md).
 
   - type: checkboxes
     id: checks

@@ -32,7 +32,7 @@ private data class Release(
     @SerialName("is_critical") val critical: Boolean = false
 ) {
     fun apk(suffix: String): PublishedApk {
-        val asset = assets["Belal Box v2-v$name$suffix.apk"] ?: throw IOException("Missing APK for v$name$suffix")
+        val asset = assets["BelalBox-v$name$suffix.apk"] ?: throw IOException("Missing APK for v$name$suffix")
         return PublishedApk(name, suffix, asset.size, asset.sha256)
     }
 }
@@ -44,7 +44,7 @@ class PublishedApk internal constructor(version: String, suffix: String, val siz
         require(size in 1..Int.MAX_VALUE.toLong() && shaPattern.matches(sha256))
     }
 
-    val url = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases/download/v$version/Belal Box v2-v$version$suffix.apk"
+    val url = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/releases/download/v$version/BelalBox-v$version$suffix.apk"
 
     internal suspend fun copyVerified(input: InputStream, output: OutputStream, progress: suspend (Long) -> Unit) {
         val digest = MessageDigest.getInstance("SHA-256")
@@ -77,7 +77,7 @@ internal class PublishedUpdates(
 ) {
     private fun read(url: String): JsonObject {
         val request = Request.Builder().url(url)
-            .header("User-Agent", "antiGem-Updater/$installedName")
+            .header("User-Agent", "belalBox-Updater/$installedName")
             .header("Cache-Control", "no-cache")
             .build()
         return client.newCall(request).execute().use { response ->
@@ -124,8 +124,8 @@ internal class PublishedUpdates(
         if (latest != null) return latest
         require(versionPattern.matches(installedName))
         val tag = "v$installedName"
-        val release = json.decodeFromJsonElement<Tag>(read("https://api.github.com/repos/antigem/antigem/releases/tags/$tag"))
-        val asset = release.assets.singleOrNull { it.name == "Belal Box v2-$tag-chroot.apk" }
+        val release = json.decodeFromJsonElement<Tag>(read("https://api.github.com/repos/mzbelalmzbelal99-byte/Belal-box-v2/releases/tags/$tag"))
+        val asset = release.assets.singleOrNull { it.name == "BelalBox-$tag-chroot.apk" }
         if (release.draft || release.tag != tag || asset == null || asset.state != "uploaded" ||
             !asset.digest.orEmpty().startsWith("sha256:")) {
             throw IOException("No published chroot APK for $tag")

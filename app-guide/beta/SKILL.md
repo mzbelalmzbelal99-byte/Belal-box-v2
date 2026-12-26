@@ -1,5 +1,5 @@
 ---
-name: antigem
+name: belal
 description: Answer questions about Belal Box v2 for Android, find settings, explain chat controls and guide users through common workflows.
 ---
 

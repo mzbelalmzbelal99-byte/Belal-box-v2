@@ -25,7 +25,7 @@ App version, package details, and bridge export
 Support Belal Box v2 and the people behind it
 - Buy Me a Momo
 - Free ways to help
-- Keep Belal Box v2 cooking (search terms: donate sponsor support momo money tip buymemomo)
+- Keep Belal Box v2 cooking (search terms: donate sponsor support momo money tip)
 - Made with help from 💛 — Everyone who contributed to Belal Box v2 (search terms: contributors credits thanks github)
 - Report a bug — Help make it better (search terms: issue github problem)
 - Tell a friend — Share Belal Box v2 (search terms: share recommend)

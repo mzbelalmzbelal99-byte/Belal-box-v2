@@ -84,14 +84,18 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      # The APKs download the Network Interceptor engine of netcap/release.json's version from its own release,
-      # netcap-v<version>. This publishes it the first time (built here), or checks that netcap didn't change without
-      # a version bump, and writes the published files' SHA-256 into netcap/release.json for the APK build below.
-      - name: Publish or check the Network Interceptor engine
+      # The runner image ships an Android SDK with the platforms already installed;
+      # only the NDK used to build the terminal JNI library has to be installed (pinned).
+      - name: Install pinned Android NDK
         env:
-          GH_TOKEN: ${{ github.token }}
-          NETCAP_REPO: ${{ github.repository }}
-        run: bash scripts/netcap_release/netcap_release.sh ci
+          ANDROID_HOME: /usr/local/lib/android/sdk
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -mindepth 2 -maxdepth 2 -name sdkmanager -type f | head -n1)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;27.1.12297006"
 
       - name: Restore Keystore from Secret
         env:
@@ -130,9 +134,6 @@ jobs:
       - name: Remove Keystore
         if: always()
         run: rm -f app/release.jks
-
-      - name: Prepare the changelog from this build's history
-        run: python3 scripts/changelog_history.py
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2

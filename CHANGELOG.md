@@ -4,8 +4,8 @@ Every change in every Belal Box v2 release, newest first. Prereleases are marked
 This file is made from the history of `version.json` by `scripts/changelog_history.py` after each release: don't
 edit it by hand.
 
-For what the app can do today, see the [README](README.md) and the [docs](https://antigem.github.io/docs/). The whole
-documentation as one text file, for AI tools: [llms-full.txt](https://antigem.github.io/llms-full.txt).
+For what the app can do today, see the [README](README.md), the [docs](docs/) and the
+[app guide](app-guide/README.md).
 
 ## 3.0.0-beta.7 (beta) · 2026-12-25
 

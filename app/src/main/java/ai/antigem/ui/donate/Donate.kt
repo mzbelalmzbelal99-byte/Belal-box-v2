@@ -28,7 +28,7 @@ object Donate {
 
     /** Every way to donate, in the order the Donate page shows them; the first is also the ask's button. */
     val links: List<Link> = listOf(
-        Link("🥟", { L.donate.page.buyMeAMomo }, "buymemomo.com/antigem", "https://buymemomo.com/antigem"),
+        Link("🥟", { L.donate.page.buyMeAMomo }, "GitHub Sponsors", "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2"),
     )
 
     const val CONTRIBUTORS_URL = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/graphs/contributors"

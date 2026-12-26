@@ -21,25 +21,25 @@ class AntiGemGuideTest {
     )
 
     @Test fun onlyALeadingCommandLoadsTheGuideAndPreservesTheDraft() {
-        val typed = "  /AntiGem How do I use /compact?\nKeep \"this\" & <that>."
+        val typed = "  /belal How do I use /compact?\nKeep \"this\" & <that>."
         assertEquals("How do I use /compact?\nKeep \"this\" & <that>.", AntiGemGuide.question(typed))
         val outgoing = PromptExpansion.withGuide(typed, "Read ~/guide/SKILL.md")
         assertTrue(outgoing.contains("Read ~/guide/SKILL.md"))
         assertTrue(outgoing.contains("How do I use /compact?"))
         assertEquals(typed, PromptExpansion.collapse(outgoing))
-        assertEquals(listOf(2..9), PromptExpansion.commandRanges(typed))
-        assertEquals("", AntiGemGuide.question("/antigem"))
-        for (other in listOf("What is /antigem", "/antigem-test", "/antigem/project", "x/antigem", "/antigem:other")) {
+        assertEquals(listOf(2..7), PromptExpansion.commandRanges(typed))
+        assertEquals("", AntiGemGuide.question("/belal"))
+        for (other in listOf("What is /belal", "/belal-test", "/belal/project", "x/belal", "/belal:other")) {
             assertNull(AntiGemGuide.question(other))
         }
     }
 
     @Test fun aPreexistingCustomCommandStillWins() {
-        val old = CustomSlashCommand("antigem", expansion = "old command")
+        val old = CustomSlashCommand("belal", expansion = "old command")
         CustomSlashCommands.commands.add(old)
         try {
-            assertNull(AntiGemGuide.question("/antigem hello"))
-            assertTrue(PromptExpansion.expand("/antigem hello").contains(old.expansion))
+            assertNull(AntiGemGuide.question("/belal hello"))
+            assertTrue(PromptExpansion.expand("/belal hello").contains(old.expansion))
         } finally {
             CustomSlashCommands.commands.remove(old)
         }

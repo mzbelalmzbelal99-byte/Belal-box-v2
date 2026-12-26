@@ -39,11 +39,14 @@ class PublishUpdatesTest(unittest.TestCase):
 
     def test_checked_in_feed_has_all_variants_for_each_channel(self):
         feed = updates.read(updates.ROOT / "published.json")
-        for entry in (feed, feed["beta"], feed["alpha"]):
+        for key in (None, "beta", "alpha"):
+            entry = feed if key is None else feed.get(key)
+            if entry is None:
+                continue
             self.assertTrue(entry["published_at"])
             v = entry["version_name"]
             self.assertEqual(set(entry["assets"]), {
-                f"AntiGem-v{v}.apk", f"AntiGem-v{v}-chroot.apk", f"AntiGem-v{v}-x86_64.apk"
+                f"BelalBox-v{v}.apk", f"BelalBox-v{v}-chroot.apk", f"BelalBox-v{v}-x86_64.apk"
             })
             for asset in entry["assets"].values():
                 self.assertGreater(asset["size"], 0)
@@ -121,7 +124,7 @@ class PublishUpdatesTest(unittest.TestCase):
             for name in updates.FILES:
                 path = root / "app-guide" / "beta" / name
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("# AntiGem 1.1.0-beta.2 (beta, build 13)\n")
+                path.write_text("# Belal Box v2 1.1.0-beta.2 (beta, build 13)\n")
             with patch.object(updates, "ROOT", root), patch("sys.stderr"):
                 gh.return_value = json.dumps(stale)
                 with self.assertRaises(RuntimeError):

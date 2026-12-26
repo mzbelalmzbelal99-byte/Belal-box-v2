@@ -7,10 +7,9 @@ If you can’t run the app yourself, a detailed [issue](ISSUE_GUIDE.md) is the b
 ## Ways to help without code
 
 - **Report a bug or a crash:** read the [issue guide](ISSUE_GUIDE.md), then [open an issue](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues/new/choose) with the matching template, and include what the template asks for (phone, Android version, app version, steps, logs).
-- **Translate the app:** translations live in [Belal Box v2 Languages](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2_languages), not here.
-- **Make a plugin, a mini app or a pet:** keep it in your own repository and list it in [antigem_plugins](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2_plugins), [antigem_mini_apps](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2_mini_apps) or [antigem_pets](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2_pets) (each has a `community/README.md`).
-- **Improve the docs:** every page on the [website](https://antigem.github.io/docs/) has an *Edit this page* link.
-- **Help other people** on [Discord](https://discord.gg/pJvvTDTc6G).
+- **Translate the app:** translations live in [the language repository](https://github.com/antigem/antigem_languages), not here.
+- **Make a plugin, a mini app or a pet:** keep it in your own repository and list it in [antigem_plugins](https://github.com/antigem/antigem_plugins), [antigem_mini_apps](https://github.com/antigem/antigem_mini_apps) or [antigem_pets](https://github.com/antigem/antigem_pets) (each has a `community/README.md`).
+- **Improve the docs:** edit the pages under [docs/](docs/) or the [app guide](app-guide/README.md) and open a pull request.
 
 ## What we focus on
 

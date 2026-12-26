@@ -13796,10 +13796,10 @@
     "settings.language.sendGit": "Keep languages/{code}/<id>.json as it is: it is a file path",
     "onboarding.host.stepOfTotal": "Shown in capitals above each setup page, followed by the page's name",
     "onboarding.linuxSetup.noServerText": "This phone can’t run Belal Box v2 locally. To continue, connect a server or PC, or use a 64-bit phone.",
-    "donate.ask.pitch": "A momo is a Nepali dumpling: the joke is that donations buy the maintainer momos (the donation site is buymemomo.com). Keep the light, joking tone",
-    "donate.ask.buyMomo": "Button that opens the donation page (buymemomo.com)",
+    "donate.ask.pitch": "A momo is a Nepali dumpling: the joke is that donations buy the maintainer momos. Keep the light, joking tone",
+    "donate.ask.buyMomo": "Button that opens the donation page (disabled in this build)",
     "donate.ask.brokeToo": "Joking answer to the donation request: never asks again",
-    "donate.page.buyMeAMomo": "Name of the donation website (buymemomo.com): keep it as it is or write it the way people would recognise it",
+    "donate.page.buyMeAMomo": "Name shown on the donation button: keep it as it is or write it the way people would recognise it",
     "donate.page.shareText": "Text shared to a friend; keep the link"
   }
 }
