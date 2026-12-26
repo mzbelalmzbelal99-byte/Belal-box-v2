@@ -1,6 +1,6 @@
-# AntiGem Mini Apps: guide for agents
+# Belal Box v2 Mini Apps: guide for agents
 
-A mini app is a plain folder of HTML/CSS/JS that AntiGem opens full screen like a real Android app. It gets its own
+A mini app is a plain folder of HTML/CSS/JS that Belal Box v2 opens full screen like a real Android app. It gets its own
 Recents card and home-screen icon, and native pages, dialogs, storage, files, network and notifications. The WebView
 only renders. Everything else is native and gated by permissions the user grants.
 
@@ -76,7 +76,7 @@ denied capabilities reject with a `DOMException` named `NotAllowedError`. The ap
 | `clipboard` | `true` | Read the clipboard (writing is always allowed) |
 | `camera` | `true` | Camera through getUserMedia |
 | `microphone` | `true` | Microphone |
-| `mcp` | `["notes_mcp", "theme_mcp"]` | Call AntiGem MCP tool servers. Each one is the permission `mcp:<server>` |
+| `mcp` | `["notes_mcp", "theme_mcp"]` | Call Belal Box v2 MCP tool servers. Each one is the permission `mcp:<server>` |
 
 ### Storage
 
@@ -94,7 +94,7 @@ denied capabilities reject with a `DOMException` named `NotAllowedError`. The ap
 - Each folder is its own permission (`storage:<path>`): the user can allow some folders and not others. The access
   comes from the manifest only, the user just allows or denies it: `read` (read, list), `write` (create, change,
   delete; no reading), `readwrite`.
-- `pick`: the app may call `AntiGem.fs.pickFolder()`; the user then chooses any folder in AntiGem's file explorer and
+- `pick`: the app may call `AntiGem.fs.pickFolder()`; the user then chooses any folder in Belal Box v2's file explorer and
   the app gets that access to it.
 - In the list form (`"permissions": ["storage"]`) storage is ignored: name the folders.
 - `"storage": true` (or `{"full": true, "access": "read"}`) asks for **all files**. That, a folder like `~/`, `/sdcard`,
@@ -122,14 +122,14 @@ const groups = (await AntiGem.fs.folders()).filter(f => f.source === 'shared'); 
 - The install screen and App info show which apps share data.
 
 Never reachable, whatever is granted: other mini apps' code (`~/mini-apps/`) and data (`~/.antigem/`; only its
-`shared_id` group's `data/` folders), hidden folders in home (`~/.ssh`, `~/.codex`, …), anything outside home and `/sdcard`, and AntiGem's own local ports.
+`shared_id` group's `data/` folders), hidden folders in home (`~/.ssh`, `~/.codex`, …), anything outside home and `/sdcard`, and Belal Box v2's own local ports.
 Widening a permission in the manifest (more hosts, ports or access) asks the user again; narrowing or reordering
 keeps the user's choice. Ignored or suspicious manifest entries are printed as warnings in the app's console.
 
 Ask for the least you need. Most apps need no network at all. States are `granted`, `denied` and `prompt`
 (the user hasn't decided yet: the first use or `AntiGem.permissions.request()` shows a native prompt).
 
-## The AntiGem API
+## The app JS API (`window.AntiGem`)
 
 ```js
 AntiGem.app      // {id, name, version, origin}
@@ -219,7 +219,7 @@ AntiGem.nav.back()                   // close this page
 AntiGem.nav.close()                  // close the whole app
 AntiGem.onBack(fn)                   // fn() returns true if it handled back (close your own panel, go to the first tab)
 
-// AntiGem MCP tools (need `mcp:<server>`)
+// App MCP tools (need `mcp:<server>`)
 await AntiGem.mcp.list(server)       // tools[]
 await AntiGem.mcp.call(server, tool, args)
 
@@ -364,7 +364,7 @@ Limits: at most 10 tasks per app, 48 runs per app per 24 h, 60 s per run, one ta
 battery saver (except `run()`). The handler's promise is the run: finish your work before it resolves. Timers
 (`setTimeout`) may be slowed in the invisible page; await promises instead. `every` tasks run roughly on time
 (Android batches them); use `at` when the minute matters. Runs and errors show in App info → Background and in the
-console log. Force-stopping AntiGem stops everything until it is opened again.
+console log. Force-stopping Belal Box v2 stops everything until it is opened again.
 
 ## Development apps and signed packages
 
@@ -372,7 +372,7 @@ console log. Force-stopping AntiGem stops everything until it is opened again.
   **DEV** label. It only runs with Developer mode on (Mini Apps → `</>`, on by default in the beta).
 - **Installed app:** installed from a signed package (`.agapp`). Like an Android APK: the first install records the
   developer's key; an update must be signed with the same key (else: uninstall first, which deletes its data); a lower
-  `version_code` needs the user's OK. Its files live in AntiGem's private folder and each one is checked against the
+  `version_code` needs the user's OK. Its files live in Belal Box v2's private folder and each one is checked against the
   signature when it loads: a modified installed app doesn't run. An installed app owns its id: a development folder
   with the same id doesn't run, and a package can't take a development app's id.
 - **Making a package:** App info → "Export signed package" (signed with the phone's developer key, Mini Apps → key
@@ -385,17 +385,17 @@ console log. Force-stopping AntiGem stops everything until it is opened again.
   Bump `version` (or `version_code`) for every release.
 - Packages are only ever signed: there is no way to ship a development app as an installable package.
 - **Sharing and installing** (like an APK): "Export signed package" opens the share sheet (WhatsApp, Telegram, email,
-  Drive, Nearby Share…). On the other phone, tapping the `.agapp` (in a chat, Files, a browser's downloads or AntiGem's
-  file explorer) or sharing it to "Mini app" opens AntiGem's installer: who signed it, new / update / downgrade, new
-  permissions, then Open / Done. Updates go the same way. In AntiGem: Mini Apps → install icon → "Install from a file"
+  Drive, Nearby Share…). On the other phone, tapping the `.agapp` (in a chat, Files, a browser's downloads or Belal Box v2's
+  file explorer) or sharing it to "Mini app" opens Belal Box v2's installer: who signed it, new / update / downgrade, new
+  permissions, then Open / Done. Updates go the same way. In Belal Box v2: Mini Apps → install icon → "Install from a file"
   or "Install from a link" (https:// only, e.g. a GitHub release asset). An installed app's App info → "Share app" sends
   the exact package it was installed from, still with the developer's signature.
 - Hosting packages: serve them as `application/vnd.antigem.agapp` (or `application/octet-stream`) with the `.agapp`
-  name, so phones open them in AntiGem.
+  name, so phones open them in Belal Box v2.
 
 ## UI kit
 
-Add `<link rel="stylesheet" href="/_antigem/ui.css">` for Material 3 components that follow the user's AntiGem theme
+Add `<link rel="stylesheet" href="/_antigem/ui.css">` for Material 3 components that follow the user's Belal Box v2 theme
 (light and dark) automatically. Its main classes:
 
 - **Layout:** `ag-page`, `ag-appbar` (`ag-large` for a big title that shrinks while scrolling), `ag-appbar-title`,
@@ -449,13 +449,13 @@ color in kit components, set `--ag-accent` and `--ag-on-accent`.
   (`AntiGem.dev.console()`).
 - **Data:** `~/.antigem/mini-apps/<app id>/` holds `kv.db` (localStorage + AntiGem.storage, SQLite), `idb.db`
   (IndexedDB), `cookies.db` (the cookie jar) and `files/` (the app's `data/` folder). Reminders and background tasks
-  are kept by AntiGem itself (not in this folder) and survive reboots.
+  are kept by Belal Box v2 itself (not in this folder) and survive reboots.
 
 ## Rules for building apps
 
 1. **Offline first.** Don't load CDNs or web fonts unless the app truly needs the network and declares it. Bundle
    small libraries into the app folder instead.
-2. **Use the theme variables** (or the UI kit) for every color, so the app matches AntiGem in light and dark.
+2. **Use the theme variables** (or the UI kit) for every color, so the app matches Belal Box v2 in light and dark.
    Never hard-code white or black backgrounds.
 3. **Use `AntiGem.ui`** for dialogs, sheets, pickers and toasts, and `AntiGem.device.haptic` on important taps.
    That's what makes it feel native.

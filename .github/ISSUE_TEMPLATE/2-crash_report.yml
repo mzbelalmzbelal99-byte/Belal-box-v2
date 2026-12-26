@@ -1,5 +1,5 @@
 name: 💥 Crash
-description: The app closed by itself or showed the "AntiGem stopped" crash screen.
+description: The app closed by itself or showed the "Belal Box v2 stopped" crash screen.
 title: "Crash: "
 labels: ["bug"]
 body:
@@ -14,16 +14,16 @@ body:
     attributes:
       label: Before you start
       options:
-        - label: I read the [issue guide](https://github.com/antigem/antigem/blob/main/ISSUE_GUIDE.md). I understand that missing app versions cause immediate closure and I have 7 days to reply to a request for details.
+        - label: I read the [issue guide](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/blob/main/ISSUE_GUIDE.md). I understand that missing app versions cause immediate closure and I have 7 days to reply to a request for details.
           required: true
-        - label: I searched the [existing issues](https://github.com/antigem/antigem/issues?q=is%3Aissue+crash) for this crash.
+        - label: I searched the [existing issues](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues?q=is%3Aissue+crash) for this crash.
           required: true
 
   - type: input
     id: app_version
     attributes:
       label: App version
-      description: "Enter the AntiGem version from Settings → About & Info, the crash report or the release you tried to install. Missing versions and answers like 'latest' are closed immediately."
+      description: "Enter the Belal Box v2 version from Settings → About & Info, the crash report or the release you tried to install. Missing versions and answers like 'latest' are closed immediately."
       placeholder: "2.0.9 (169)"
     validations:
       required: true

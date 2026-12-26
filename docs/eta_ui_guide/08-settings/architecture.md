@@ -62,7 +62,7 @@ Keep `ai.antigem.ui.settings.SettingsSection` at its current package. The search
 
 ## Settings localization
 
-Use `L.…` for every piece of text AntiGem writes for Settings, including text users hear through TalkBack. Apply this to new code and fix existing hardcoded text as soon as you encounter it, even in a shared component or a page scheduled for a later slice.
+Use `L.…` for every piece of text Belal Box v2 writes for Settings, including text users hear through TalkBack. Apply this to new code and fix existing hardcoded text as soon as you encounter it, even in a shared component or a page scheduled for a later slice.
 
 - Cover page titles and breadcrumbs, rows and choices, hints and placeholders, buttons, dialogs, previews, progress, errors, empty states, toasts and accessibility labels. Include conditional states and text assembled outside composables.
 - Reuse an existing key when its meaning matches. Otherwise add the user-facing text to [en.json](../../../app/src/main/assets/i18n/en.json) and use the generated `L.…` accessor. Use placeholders for values and plural forms for counts so translators can reorder the whole phrase.

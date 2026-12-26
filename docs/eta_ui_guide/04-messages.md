@@ -54,7 +54,7 @@ Use the previous and current parsed block, even across lazy items. Resolve the f
 
 Multiply these gaps by 0.75 for thinking. Inside compact list items use 5 sp for text and 8 sp adjacent to a structured block, or 3.5 and 6 sp for thinking. Preserve nesting, task state, list numbering and RTL alignment. Compare the same document both streaming and reopened.
 
-## 4. Style structured and AntiGem-specific content
+## 4. Style structured and Belal Box v2-specific content
 
 1. **Code.** In [CodeBlock](../../app/src/main/java/ai/antigem/ui/components/CodeBlock.kt), use a 12 dp squircle, `surfaceContainer` fill and 0.5 dp border at 7.5% light or 13% dark ink. Give the language and actions a 34 dp minimum header, 11.5 sp label and 0.5 dp divider. Pad code 14 dp horizontally and 11 dp vertically. Keep original whitespace, syntax spans, copy, run, expand, wrap and horizontal movement as supported. Code stays opaque.
 2. **Tables and quotes.** Size table columns between 72 and 260 dp using measured cell content. Preserve alignment and one shared horizontal scroll. Apply header ink at 3.8% light or 7.5% dark. Use a 2.5 dp start rail for a boxed quote. Keep alerts labeled and separately tinted. Links use primary. Inline code gets a 6% light or 12% dark ink wash.
@@ -75,7 +75,7 @@ Multiply these gaps by 0.75 for thinking. Inside compact list items use 5 sp for
 ## 6. Reply details and read aloud
 
 - Tap a reply’s usage counts to open a dropdown anchored to that message. Follow Eta’s [ChatStatsPopover](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/ChatStatsPopover.kt). Keep the full model ID available to copy, exact counts, estimated status, provider-reported cost, duration, call details and the raw payload action where available. Thinking is part of output.
-- Keep the compact action slot from [SpeechControls](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/SpeechControls.kt). AntiGem uses a play glyph, inline controls and a mini-player for replies or selected text. The expanded reader shares the same speech session. Changing the active word should leave sentence layout stable. Show progress in sentences and use word positions where the engine provides them.
+- Keep the compact action slot from [SpeechControls](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/SpeechControls.kt). Belal Box v2 uses a play glyph, inline controls and a mini-player for replies or selected text. The expanded reader shares the same speech session. Changing the active word should leave sentence layout stable. Show progress in sentences and use word positions where the engine provides them.
 
 **Exit check.** Compare a live and reopened answer with the same text. Scroll back during a tool stream, select across paragraphs, load older history, open a large diff, answer a question and retry once. No anchor jumps, stale duplicate text, hidden approvals or repeated actions.
 

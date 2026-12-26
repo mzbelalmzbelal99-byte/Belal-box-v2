@@ -1,4 +1,4 @@
-# AntiGem on Android, macOS, Windows and Linux
+# Belal Box v2 on Android, macOS, Windows and Linux
 
 **19 December 2026 • [15 history, navigation and workspace switching](15.md#source-handoff) added • [Evidence pending](PROGRESS.md)**
 

@@ -7,7 +7,7 @@ import android.content.SharedPreferences
 import android.net.Uri
 
 /**
- * Where donations go (Settings → Donate), and when the one-time "Is AntiGem being good to you?" ask may show.
+ * Where donations go (Settings → Donate), and when the one-time "Is Belal Box v2 being good to you?" ask may show.
  *
  * The ask comes after an agent reply finishes, never at start-up: not before [WAIT_MS] after the app first got here
  * (a fresh install and an update alike) and not before replies finished on [MIN_DAYS_USED] different days. "Maybe
@@ -16,13 +16,13 @@ import android.net.Uri
  */
 object Donate {
     /**
-     * Turn on once the donate page (buymemomo.com/antigem) is verified and public. While off, release builds show no
-     * Donate row or page in Settings and never ask; debug builds always have it, to try it out.
+     * Off: this build has no donate page of its own, so Settings shows no Donate row or page and never asks.
+     * (It used to point at the upstream project's donation page.) Turn on only once a page of our own is public.
      */
-    private const val LINK_VERIFIED = true
+    private const val LINK_VERIFIED = false
 
     /** Whether the Donate page and the ask exist in this build. */
-    val enabled: Boolean = LINK_VERIFIED || ai.antigem.BuildConfig.DEBUG
+    val enabled: Boolean = LINK_VERIFIED
 
     class Link(val emoji: String, val name: () -> String, val note: String, val url: String)
 
@@ -31,8 +31,8 @@ object Donate {
         Link("🥟", { L.donate.page.buyMeAMomo }, "buymemomo.com/antigem", "https://buymemomo.com/antigem"),
     )
 
-    const val CONTRIBUTORS_URL = "https://github.com/antigem/antigem/graphs/contributors"
-    const val ISSUES_URL = "https://github.com/antigem/antigem/issues/new"
+    const val CONTRIBUTORS_URL = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/graphs/contributors"
+    const val ISSUES_URL = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues/new"
 
     private const val FILE = "donate_ask"
     private const val K_START = "start"

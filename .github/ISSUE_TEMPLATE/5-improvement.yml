@@ -10,25 +10,25 @@ body:
         You must have personally used the requested behavior in an app or tool for **more than three months**.
         The only exception is a simple change that helps many people. Explain why below so maintainers can decide.
         If something doesn’t work as expected, use the matching bug report form.
-        [New feature and integration requests are paused](https://github.com/antigem/antigem/blob/main/ISSUE_GUIDE.md#feature-requests-are-paused).
+        [New feature and integration requests are paused](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/blob/main/ISSUE_GUIDE.md#feature-requests-are-paused).
 
   - type: checkboxes
     id: checks
     attributes:
       label: Before you start
       options:
-        - label: I read the [issue guide](https://github.com/antigem/antigem/blob/main/ISSUE_GUIDE.md). I understand that missing app versions cause immediate closure and I have 7 days to reply to a request for details.
+        - label: I read the [issue guide](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/blob/main/ISSUE_GUIDE.md). I understand that missing app versions cause immediate closure and I have 7 days to reply to a request for details.
           required: true
-        - label: I searched the [existing issues](https://github.com/antigem/antigem/issues?q=is%3Aissue) and this has not been asked yet.
+        - label: I searched the [existing issues](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues?q=is%3Aissue) and this has not been asked yet.
           required: true
-        - label: I use this feature of AntiGem myself, regularly.
+        - label: I use this feature of Belal Box v2 myself, regularly.
           required: true
 
   - type: input
     id: app_version
     attributes:
       label: App version
-      description: "Enter the AntiGem version from Settings → About & Info, the crash report or the release you tried to install. Missing versions and answers like 'latest' are closed immediately."
+      description: "Enter the Belal Box v2 version from Settings → About & Info, the crash report or the release you tried to install. Missing versions and answers like 'latest' are closed immediately."
       placeholder: "2.0.9 (169)"
     validations:
       required: true

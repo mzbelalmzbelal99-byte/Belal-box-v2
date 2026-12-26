@@ -6,7 +6,7 @@ The [workflow](../workflows/contribution-triage.yml) runs from `main`. It reads 
 
 After the workflow lands on `main`, use **Actions → Contribution triage → Run workflow** to initialize the labels and run the daily checks immediately. New reports and the daily run also initialize labels. The first sweep starts a fresh checklist for existing open PRs and fresh timers for older requests for details. It leaves unrelated existing issues alone.
 
-For a merge requirement, add **AntiGem / PR requirements** to the required status checks for `main` after its first run. The workflow publishes the status on the PR’s head commit. It cannot change the branch rule itself. Review the linked issue and device testing evidence even when the check succeeds.
+For a merge requirement, add **Belal Box v2 / PR requirements** to the required status checks for `main` after its first run. The workflow publishes the status on the PR’s head commit. It cannot change the branch rule itself. Review the linked issue and device testing evidence even when the check succeeds.
 
 ## Maintainer labels
 

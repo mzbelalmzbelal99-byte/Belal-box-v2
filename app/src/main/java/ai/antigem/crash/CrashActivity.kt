@@ -126,14 +126,14 @@ class CrashActivity : SafeComponentActivity() {
     }
 
     private fun copy(text: String): Boolean =
-        ai.antigem.data.clipboard.SafeClipboard.copy(this, "AntiGem crash report", text)
+        ai.antigem.data.clipboard.SafeClipboard.copy(this, "Belal Box v2 crash report", text)
 
     private fun share(text: String) {
         runCatching {
             startActivity(
                 Intent.createChooser(
                     Intent(Intent.ACTION_SEND).setType("text/plain")
-                        .putExtra(Intent.EXTRA_SUBJECT, "AntiGem crash report")
+                        .putExtra(Intent.EXTRA_SUBJECT, "Belal Box v2 crash report")
                         .putExtra(Intent.EXTRA_TEXT, text),
                     L.crash.activity.shareCrashReport
                 )
@@ -151,7 +151,7 @@ class CrashActivity : SafeComponentActivity() {
     private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
 
     private companion object {
-        const val ISSUES_URL = "https://github.com/antigem/antigem/issues/new"
+        const val ISSUES_URL = "https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues/new"
         const val MAX_URL_CHARS = 7500
     }
 }

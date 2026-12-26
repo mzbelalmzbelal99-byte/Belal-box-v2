@@ -16,9 +16,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** An explicit help request. Nothing is sent to the bridge until the user invokes it. */
 internal object AntiGemGuide {
-    const val COMMAND = "antigem"
-    private const val ROOT = "skills/antigem"
-    private val command = Regex("""^\s*/antigem(?=\s|$)""", RegexOption.IGNORE_CASE)
+    const val COMMAND = "belal"
+    private const val ROOT = "skills/belal"
+    private val command = Regex("""^\s*/belal(?=\s|$)""", RegexOption.IGNORE_CASE)
 
     fun question(text: String): String? {
         val match = command.find(text) ?: return null
@@ -111,7 +111,7 @@ internal object AntiGemGuide {
             null
         }
         if (path != null && host == activeHost()) {
-            "Use the AntiGem app guide for this request. Read `$path` first (expand ~ to your home directory). " +
+            "Use the Belal Box v2 app guide for this request. Read `$path` first (expand ~ to your home directory). " +
                 "Search its references for relevant labels and steps. If the file is inaccessible, use the excerpts below.\n" +
                 excerpts(docs, question, 950)
         } else excerpts(docs, question, 4600)
@@ -124,9 +124,9 @@ internal object AntiGemGuide {
         UNAVAILABLE
     }
 
-    private const val UNAVAILABLE = "The AntiGem guide is unavailable. Explain what you know and flag any uncertain steps."
+    private const val UNAVAILABLE = "The Belal Box v2 guide is unavailable. Explain what you know and flag any uncertain steps."
     private val words = Regex("""[\p{L}\p{N}]+""")
-    private val common = setOf("the", "for", "can", "how", "what", "where", "antigem", "settings", "change",
+    private val common = setOf("the", "for", "can", "how", "what", "where", "belal", "settings", "change",
         "with", "from", "this", "and", "any", "app", "do", "to", "in", "is", "my", "an", "on", "of", "it", "me")
 
     /** Keep the page path attached to every matching control, even on models with no file tools. */
@@ -152,7 +152,7 @@ internal object AntiGemGuide {
             }
         }
         return buildString {
-            appendLine("Answer about AntiGem in the user's language. These excerpts describe available features. Current values are unknown. If unsure, suggest Settings search.")
+            appendLine("Answer about Belal Box v2 in the user's language. These excerpts describe available features. Current values are unknown. If unsure, suggest Settings search.")
             if (question.isBlank()) appendLine("Offer a short tour and ask what the user wants to do.")
             val selected = hits.sortedByDescending { it.first }.map { it.second }.ifEmpty {
                 docs.getValue("references/app.md").lineSequence().filter { it.startsWith("## ") }

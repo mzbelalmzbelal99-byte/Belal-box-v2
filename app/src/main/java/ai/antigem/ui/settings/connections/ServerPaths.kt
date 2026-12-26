@@ -135,7 +135,7 @@ internal fun ServerDraft.Paths() {
                 }
             }
         } else {
-            // ----- local binaries (AntiGem's built-in environment) -----
+            // ----- local binaries (Belal Box v2's built-in environment) -----
             Card(Modifier.searchableSetting(
                 SettingsSection.SERVER_PATHS, L.settings.serversSettings.agentPathsInAntigem, hint = L.settings.serversSettings.forAdvancedUseOnlyLeaveThem,
                 keywords = "binary location claude codex"

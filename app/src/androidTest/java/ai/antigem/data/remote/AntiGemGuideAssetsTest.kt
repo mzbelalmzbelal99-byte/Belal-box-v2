@@ -9,7 +9,7 @@ import org.junit.Test
 class AntiGemGuideAssetsTest {
     @Test fun packagedSkillLinksToReadableWorkflowsAndAgentSettings() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        fun asset(name: String) = context.assets.open("skills/antigem/$name").bufferedReader().use { it.readText() }
+        fun asset(name: String) = context.assets.open("skills/belal/$name").bufferedReader().use { it.readText() }
         val skill = asset("SKILL.md")
         assertTrue(skill.startsWith("---\nname: antigem\n"))
         assertTrue(skill.contains("references/app.md"))

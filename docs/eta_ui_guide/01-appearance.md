@@ -41,7 +41,7 @@ Use the library scheme for all other values. The classic dark override applies w
 | `#4285F4` | `#7C4DFF` | `#E91E63` | `#EA4335` | `#FF5722` | `#FBBC04` | `#34A853` | `#00BCD4` |
 
 4. In light Monet, take the pane color from `surfaceContainer`. In dark Monet, keep the generated canvas and interpolate halfway from it to `surfaceContainer` for the pane. In **dark Monet with pure black enabled**, set background and surface to black and interpolate 75% from black toward `surfaceContainer` for the pane. Use Compose color interpolation. Pure black has no effect in classic or light mode.
-5. Use the platform palette only where available. On older systems verify the pinned library’s fallback. If no system seed is available, use Eta’s Blue seed for generation. This is a compatibility choice for AntiGem.
+5. Use the platform palette only where available. On older systems verify the pinned library’s fallback. If no system seed is available, use Eta’s Blue seed for generation. This is a compatibility choice for Belal Box v2.
 
 ## 3. Deprecate now and remove after the last consumer moves
 
@@ -83,7 +83,7 @@ Use Miuix’s default system family and weight unless specified. Its `body1`, `b
 | History section label | 13 / inherit | Medium |
 
 1. Reproduce Eta’s centered line-height alignment with no trimming on prose, code, bubbles and editor. Use the same non-ligature JetBrains Mono regular and bold faces with their license and system fallback for missing glyphs. Compare code containing `!=`, `->`, wide characters and emoji.
-2. Leave Android’s density and font scale intact at 100%. Eta’s optional 80–110% density preference changes both dp and sp. AntiGem’s existing text preferences are independent. Keep default density at 1.00 and avoid introducing another multiplier.
+2. Leave Android’s density and font scale intact at 100%. Eta’s optional 80–110% density preference changes both dp and sp. Belal Box v2’s existing text preferences are independent. Keep default density at 1.00 and avoid introducing another multiplier.
 3. Keep [AppFontScale](../../app/src/main/java/ai/antigem/theme/AppFontScale.kt) for header, editor, menus, sidebar and dialogs. In the message subtree keep [ChatScreen](../../app/src/main/java/ai/antigem/ui/chat/ChatScreen.kt)’s existing calculation — effective activity font scale divided by the applied app factor, multiplied by the chat factor. Apply it once. Test a popup in a separate window. Respect explicit saved sizes after an upgrade.
 4. Localize controls with existing strings where possible. Tag every new appearance control at its declaration per [AGENTS.md](../../AGENTS.md) with `SettingsSection.APPEARANCE` and its plain `L.…` title. Remove stale search results alongside retired controls. Keep the rest of Settings as it is.
 

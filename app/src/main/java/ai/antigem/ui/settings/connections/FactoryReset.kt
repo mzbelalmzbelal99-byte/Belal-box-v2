@@ -22,7 +22,7 @@ import androidx.compose.ui.window.*
 import kotlinx.coroutines.delay
 
 /**
- * "Delete all app data": a warning, the typed confirmation, a countdown, then Android wipes AntiGem's data (the app
+ * "Delete all app data": a warning, the typed confirmation, a countdown, then Android wipes Belal Box v2's data (the app
  * closes). [show] opens it; [onShown] resets the caller's flag.
  */
 @Composable

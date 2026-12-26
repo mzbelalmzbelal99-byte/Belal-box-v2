@@ -1,7 +1,7 @@
 # Agent Environment in Belal Box v2
 
 Belal Box v2 runs AI coding agents inside a secure, isolated Linux environment on the Android device.  
-This document explains **where** and **how** the agents execute, based on the architecture inherited from [AntiGem](https://github.com/antigem/antigem).
+This document explains **where** and **how** the agents execute, based on the architecture inherited from [Belal Box v2](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2).
 
 ---
 
@@ -83,4 +83,4 @@ Adding a new agent only requires:
 
 ---
 
-*For the original AntiGem documentation, see the [AntiGem repo](https://github.com/antigem/antigem).*
+*For the original Belal Box v2 documentation, see the [Belal Box v2 repo](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2).*

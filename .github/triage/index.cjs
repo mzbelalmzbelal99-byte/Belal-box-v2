@@ -1,7 +1,7 @@
 const { issueProblem, pullProblems } = require('./rules.cjs')
 
 const day = 86_400_000
-const statusName = 'AntiGem / PR requirements'
+const statusName = 'Belal Box v2 / PR requirements'
 const reports = ['needs-info', 'needs info', 'needs-reproduction', 'awaiting-author']
 const labels = {
   'incomplete-pr': ['fbca04', 'The automated PR checklist needs attention'],
@@ -37,12 +37,12 @@ module.exports = async ({ github, context, core }) => {
   const url = 'https://github.com/' + repo.owner + '/' + repo.repo
   const guide = url + '/blob/main/ISSUE_GUIDE.md'
   const contributing = url + '/blob/main/CONTRIBUTING.md'
-  const versionHelp = 'Please include your **AntiGem app version** from Settings → About & Info, the crash report or the release you tried to install. Edit the description to include a line like `App version: 2.0.9 (169)` with your actual version. “Latest” is not a version.'
+  const versionHelp = 'Please include your **Belal Box v2 app version** from Settings → About & Info, the crash report or the release you tried to install. Edit the description to include a line like `App version: 2.0.9 (169)` with your actual version. “Latest” is not a version.'
   const experienceHelp = 'Please describe where you personally used this behavior for **more than three months** and give an example. The only exception is a simple change that helps many people. Explain who benefits and why the change is simple. This rule applies to improvements, never to bug reports.'
   const decisions = {
     'untested': 'Every PR requires testing the modified app on your own real device, including small fixes. Please share your approach and risks on the issue, or open a tested PR after verifying the change.',
     'feature-paused': 'We’re pausing new features and integrations for a few months to fix bugs and finish PC and server support. We still welcome reports of broken behavior and very small improvements to existing features.',
-    'out-of-scope': 'This change falls outside AntiGem’s current priorities. We’re focusing on reliability, existing features and multiplatform support. Please see [what we focus on](' + contributing + '#what-we-focus-on).',
+    'out-of-scope': 'This change falls outside Belal Box v2’s current priorities. We’re focusing on reliability, existing features and multiplatform support. Please see [what we focus on](' + contributing + '#what-we-focus-on).',
     'duplicate': 'We’re keeping the discussion in one place. Please follow the original issue or PR linked in the discussion and add any new details there.',
     'experience-required': experienceHelp,
   }
@@ -75,7 +75,7 @@ module.exports = async ({ github, context, core }) => {
     const reopened = action === 'reopened'
     const isBot = user => user?.login === 'github-actions[bot]'
     const help = pr ? '[PR guide](' + contributing + '#test-it)' : '[Issue guide](' + guide + ')'
-    const signature = '\n\n_Automated by AntiGem · ' + help + '_'
+    const signature = '\n\n_Automated by Belal Box v2 · ' + help + '_'
     let comments
     async function thread() {
       comments ??= await github.paginate(issues.listComments, { ...item, per_page: 100 })

@@ -6,7 +6,7 @@
 
 ## Why this belongs in the redesign
 
-The supplied reports concern AntiGem 2.0.9-beta.7 (168), standalone `a8045999`, vivo V2352GA, Android 16. They describe top-level history, Settings return paths, hidden handlers and nested UI. The offscreen report appears twice. The cases below consolidate the supplied examples and include the referenced Settings stack issue. These are reported behaviors and source findings. Reproduction on the current version remains pending.
+The supplied reports concern Belal Box v2 2.0.9-beta.7 (168), standalone `a8045999`, vivo V2352GA, Android 16. They describe top-level history, Settings return paths, hidden handlers and nested UI. The offscreen report appears twice. The cases below consolidate the supplied examples and include the referenced Settings stack issue. These are reported behaviors and source findings. Reproduction on the current version remains pending.
 
 | Current source | Risk to address |
 | --- | --- |

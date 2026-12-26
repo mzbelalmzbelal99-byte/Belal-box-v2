@@ -23,19 +23,19 @@ Follow [the extraction plan](architecture.md) and [the Back contract](navigation
 
 ### What the reference actually does
 
-Pinned [Eta by Mangi-11, revision 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95), GPLv3. Paths below are relative to `.references/Eta/app/src/main/kotlin/io/github/mangi/eta/ui/`. These are reference observations and AntiGem adaptations for 16 December 2026.
+Pinned [Eta by Mangi-11, revision 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95), GPLv3. Paths below are relative to `.references/Eta/app/src/main/kotlin/io/github/mangi/eta/ui/`. These are reference observations and Belal Box v2 adaptations for 16 December 2026.
 
 | Source | Adopt or adapt |
 | --- | --- |
 | `screens/settings/SettingsScreen.kt` | Uses `ScaffoldPage`, keyed section headings and cards with 12 dp horizontal and bottom padding. Keep the grouping. Make each costly row individually lazy. |
 | `components/ScaffoldPage.kt` | `LazyColumn`, measured top inset, one nested scroll connection, haptic at scroll end, overscroll synchronized with the header, demand-based backdrop and 24 dp bottom spacer plus navigation bar clearance. `PageScaffold` is the custom-content variant. |
 | `components/AdaptiveTopAppBar.kt` | `GlassTopAppBar` with `MiuixScrollBehavior` supplied by the scaffold, expandable phone title, compact wide title, themed band brush, shader and appearance gates. |
-| `components/TopBarButtons.kt` | `GlassIconButton` with a 28 dp `ChevronBackward` symbol. Actions use the same 28 dp symbol size. Add `Symbol.Search` as AntiGem’s trailing action, following the symbol in `components/pane/ConversationPaneChrome.kt`. |
+| `components/TopBarButtons.kt` | `GlassIconButton` with a 28 dp `ChevronBackward` symbol. Actions use the same 28 dp symbol size. Add `Symbol.Search` as Belal Box v2’s trailing action, following the symbol in `components/pane/ConversationPaneChrome.kt`. |
 | `layout/AdaptivePageLayout.kt` | Compact title from 600 dp window width. Center the content up to 840 dp while keeping the scroll surface full width. Use available window bounds in floating or split windows. |
 | `components/GlassBackdrop.kt`, `components/TopBarBackdrop.kt`, `app/AgentAppShell.kt` | Use the page’s own capture, idle behavior and shared themed surfaces. The chat’s separate progressive band illustrates the material. Avoid painting a second band over the Settings app bar. |
 | `app/AgentAppRoot.kt`, `RootOpaqueSlideTransition` | Incoming page travels a full width. Previous page travels a quarter width in the opposite direction. RTL mirrors both. Opaque layers and a separate dim treatment avoid an alpha change on the old glass layer. No fixed duration is specified in this transition block. |
 
-For AntiGem reuse [ChatCircleButton](../../../app/src/main/java/ai/antigem/ui/components/ChatCircleButton.kt), [ChatBackdrop](../../../app/src/main/java/ai/antigem/ui/components/ChatBackdrop.kt), [ChatGlass](../../../app/src/main/java/ai/antigem/ui/components/ChatGlass.kt), [ChatMenu](../../../app/src/main/java/ai/antigem/ui/components/ChatMenu.kt) and [Phase 2](../02-glass-and-interactions.md) as appropriate. Keep the [Phase 6](../06-sidebar.md) sidebar solid. Use the base app scheme for Settings. The chat sample may use chat-specific overrides.
+For Belal Box v2 reuse [ChatCircleButton](../../../app/src/main/java/ai/antigem/ui/components/ChatCircleButton.kt), [ChatBackdrop](../../../app/src/main/java/ai/antigem/ui/components/ChatBackdrop.kt), [ChatGlass](../../../app/src/main/java/ai/antigem/ui/components/ChatGlass.kt), [ChatMenu](../../../app/src/main/java/ai/antigem/ui/components/ChatMenu.kt) and [Phase 2](../02-glass-and-interactions.md) as appropriate. Keep the [Phase 6](../06-sidebar.md) sidebar solid. Use the base app scheme for Settings. The chat sample may use chat-specific overrides.
 
 ### Page behavior
 
@@ -46,14 +46,14 @@ For AntiGem reuse [ChatCircleButton](../../../app/src/main/java/ai/antigem/ui/co
 | Scrolled | Text and images pass under the bar and soften continuously to the status inset. Title, clock and controls stay crisp. | Activate top glass when the list can scroll backward, header content offset is below −1 px or overscroll offset is below −1 px, following Eta. Sync `isContentScrolled` to the list. Capture the page once while active or demanded by an overlay. |
 | Returning to top | The title grows back in place. The tint clears without a jump. | Restore both list and bar offsets in the same frame. Keep short lists expanded. Account for insets once, including landscape cutouts. |
 | Wide, large type or long translation | Wide title stays compact. Long titles keep both actions reachable. | Let row labels wrap, move secondary values below and simplify the preview. For a clipped compact title expose its full name in semantics and expanded content. |
-| Glass off or unavailable | Same title path and button geometry, readable solid backing and themed fade. | Use AntiGem’s actual effects and hardware gate before touching shader implementations. Disable all samples immediately. Never blur the list, reduce foreground contrast or show content from the drawer behind Settings. |
+| Glass off or unavailable | Same title path and button geometry, readable solid backing and themed fade. | Use Belal Box v2’s actual effects and hardware gate before touching shader implementations. Disable all samples immediately. Never blur the list, reduce foreground contrast or show content from the drawer behind Settings. |
 | Search, menu or keyboard | A single focused overlay with its own correct background and bottom inset. | Stop sampling covered pages. Use the shared menu and sheet host, close overlays first and restore the exact initiating control. Keep editable text and terminal selection sharp. |
 
 Use the pinned Miuix behavior for title size, collapse range, spring and action diameter. Avoid hardcoded copies of chat’s 60 dp bar or guessed animation curves. Keep a minimum 48 dp interactive target using surrounding space where necessary. Follow the project’s API 24 fallback. Never assume a supported phone implies every window supports blur.
 
 ### Common components
 
-Follow the [Settings design rules](design.md) at every depth. From [8.alpha](alpha.md) onward, AntiGem’s title-only home sets the list geometry and colors. The pinned Eta source remains the reference for the shell and interactions.
+Follow the [Settings design rules](design.md) at every depth. From [8.alpha](alpha.md) onward, Belal Box v2’s title-only home sets the list geometry and colors. The pinned Eta source remains the reference for the shell and interactions.
 
 | Component | Specification |
 | --- | --- |
@@ -75,7 +75,7 @@ Use the same typography family, shape scale, edge treatment, bounce, focus ring,
 Start with [HistorySettingsTransition.kt](../../../app/src/main/java/ai/antigem/ui/chat/HistorySettingsTransition.kt), `ChatSettingsOverlay`, `SettingsHomeCache.kt`, `SettingsRows.kt` and `SettingsDialog.kt`. The home `LazyColumn` currently composes whole groups. Its first general group includes nine rows. `SettingsRowGroup` iterates its children eagerly, `SettingsRowList` scrolls a `Column`, and Appearance and Terminal create long scrollable columns. `AnimatedContent` can keep two bodies present. Treat these as profiling leads.
 
 1. Keep drawer idle preparation in the actual presentation slot if it helps. An unplaced page cannot own input, focus, Back or accessibility. Never hold the tap until an idle callback. Keep the history filter, scroll and current chat intact.
-2. Push a lightweight opaque destination on the first available frame. Use the same motion for home and descendants. Drive translations and optional background dim from one progress value at the graphics layer. Match the reference’s navigation defaults where available. Retain AntiGem’s separate 15% maximum dim as a starting adaptation if the existing host owns dimming. Never double-dim or fade entire pages. Back can reverse an interrupted push. At zero animation scale commit the final state synchronously.
+2. Push a lightweight opaque destination on the first available frame. Use the same motion for home and descendants. Drive translations and optional background dim from one progress value at the graphics layer. Match the reference’s navigation defaults where available. Retain Belal Box v2’s separate 15% maximum dim as a starting adaptation if the existing host owns dimming. Never double-dim or fade entire pages. Back can reverse an interrupted push. At zero animation scale commit the final state synchronously.
 3. Create the visible local rows and controls immediately. Give headings, rows, previews and footers separate lazy keys and reusable content types. Render the group’s fill, inset separators and first/last corner masks per row. Do not wrap a long group in one lazy item or nest unbounded vertical lists. Keep transient editor state outside recyclable rows.
 4. Move runtime, provider, package, disk, permission, language, plugin, SSH and network reads off the transition path. Use background dispatchers for eligible data work. Keep Compose, view attachment and main-thread-only service calls on their owning thread. Avoid synchronous preference reads in ordinary composition. Never start a permission request, install or probe from a preview.
 5. After settlement, subscribe only to real visible needs. Replace bulky live home summaries with descriptive text. Scope refreshes to one visit and target. Reserve a stable value slot for a slow response. An unknown value stays unknown until returned. Updating one quota, log line or download must leave unrelated rows and the header alone.

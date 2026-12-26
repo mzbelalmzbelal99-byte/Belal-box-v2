@@ -62,7 +62,7 @@ class BackgroundRecoveryReceiver : BroadcastReceiver() {
                 AntiGemService.restoreAfterBoot(app)
                 PetFloating.attach(app)
             } catch (e: Exception) {
-                Log.w("BackgroundRecovery", "Could not restore AntiGem after boot", e)
+                Log.w("BackgroundRecovery", "Could not restore Belal Box v2 after boot", e)
             } finally {
                 pending.finish()
             }

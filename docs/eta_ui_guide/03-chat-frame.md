@@ -56,7 +56,7 @@ The diagram shows the default hierarchy. The project chevron only appears when i
 
 ## 3. Match Eta navigation and New chat
 
-AntiGem defaults to New chat beside More. The sidebar also has a direct New chat button. Both use the outlined AddComment symbol.
+Belal Box v2 defaults to New chat beside More. The sidebar also has a direct New chat button. Both use the outlined AddComment symbol.
 
 1. Start opens history and dismisses the first-setup tip. A nonempty conversation back stack takes priority and shows Back. Preserve existing task and drawer back handling.
 2. Open More with an anchored transform. Include New chat there only when it is absent from the header. Route it to the same callback as the sidebar. Clear the conversation back stack and start a fresh draft once. Do not delete the previous draft, interrupt the running agent or carry its attachments into an unrelated conversation.

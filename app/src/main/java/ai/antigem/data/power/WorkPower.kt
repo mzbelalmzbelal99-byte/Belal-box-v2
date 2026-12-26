@@ -20,9 +20,9 @@ import kotlinx.coroutines.flow.asStateFlow
 internal object WorkPower {
     private lateinit var app: Context
     private val policy = WorkPowerPolicy()
-    private val manual = CpuLock("AntiGem:manual")
-    private val automatic = CpuLock("AntiGem:work")
-    private val wifi = WifiPerformanceLock("AntiGem:work-wifi")
+    private val manual = CpuLock("Belal Box v2:manual")
+    private val automatic = CpuLock("Belal Box v2:work")
+    private val wifi = WifiPerformanceLock("Belal Box v2:work-wifi")
     private val handler = Handler(Looper.getMainLooper())
     private val expire = Runnable { refresh() }
     private val windows = mutableSetOf<Any>()

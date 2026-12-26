@@ -32,7 +32,7 @@ For each new run, assign a device and build ID. Record actual package, channel, 
 - Antigravity P1 recorded bounded initial steps. P2 after disconnect and Claude P6 buffer continuity remain open. Distinguish a legacy PC bridge missing Claude page-size hints from a client regression. Revisit the reported DeepSeek earlier-message loader, sending during load, approvals, error handling and Jarvis reads.
 - Retained-memory soak, heap attribution, missing Codex replay inputs and live client/bridge compatibility remain gaps. A single oversized memory turn can fail sync. Preserve the last saved history. Historical Go allocation totals cannot establish phone retention. Use A2–A5 and A9.
 
-**Termux X11** — [external issue](../../notes.md) owned by antigem/termux-x11. A missing Parcelable CREATOR for ViewPager SavedState can surface in AntiGem's shared process during restore. Keep that signature separate from MainActivity failures. Record other crashes and lost state independently under A10.
+**Termux X11** — [external issue](../../notes.md) owned by antigem/termux-x11. A missing Parcelable CREATOR for ViewPager SavedState can surface in Belal Box v2's shared process during restore. Keep that signature separate from MainActivity failures. Record other crashes and lost state independently under A10.
 
 ## Reference sheet
 

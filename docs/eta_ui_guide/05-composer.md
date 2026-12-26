@@ -2,7 +2,7 @@
 
 [Plan](README.md) · [Previous · Messages](04-messages.md) · [Next · Sidebar](06-sidebar.md)
 
-**Goal.** Keep the room to type that AntiGem has today. Match Eta’s material, typography, icon weight and motion around it. The model stays within thumb reach. A long draft or queue must never cover the latest answer or hide Stop.
+**Goal.** Keep the room to type that Belal Box v2 has today. Match Eta’s material, typography, icon weight and motion around it. The model stays within thumb reach. A long draft or queue must never cover the latest answer or hide Stop.
 
 Compare [AgentChatInputBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt), [AgentChatBody](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt), [AgentChatFileAttachments](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatFileAttachments.kt), [AgentChatQueueStrip](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatQueueStrip.kt) and [AgentModelPicker](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/AgentModelPicker.kt). Start in [ChatInputBar](../../app/src/main/java/ai/antigem/ui/components/ChatInputBar.kt) and its parent [ChatScreen](../../app/src/main/java/ai/antigem/ui/chat/ChatScreen.kt).
 
@@ -22,9 +22,9 @@ Compare [AgentChatInputBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559
 | Basic paint | `surfaceContainer` with 0.5 dp outline at 50% opacity. Use `#F5F6F8` when light surface and container coincide. |
 | Interior | 10 dp horizontal and 8 dp vertical padding. Editor inset 6 dp horizontal and 5 dp vertical. |
 | Type | Hint and text share 16/22 sp, aligned center, no trim. Cursor uses primary. Hint uses summary ink. |
-| Action row | Keep AntiGem’s 48 dp minimum row. Eta’s action visual boxes are 40 dp, glyphs 24 dp and primary circle 32 dp. |
+| Action row | Keep Belal Box v2’s 48 dp minimum row. Eta’s action visual boxes are 40 dp, glyphs 24 dp and primary circle 32 dp. |
 
-**Intentional height difference.** Measure the existing AntiGem capsule as specified in Phase 0. At the same width and scale, use the larger of its one-line height and the new content’s natural height. Apply the extra space to the editor region, keeping the action row at the bottom. Start with Eta’s 36 dp minimum text area. Keep that minimum separate from queue, agent strips, attachment previews and system insets. Never enlarge the font to fill space or lock the entire capsule to a fixed height.
+**Intentional height difference.** Measure the existing Belal Box v2 capsule as specified in Phase 0. At the same width and scale, use the larger of its one-line height and the new content’s natural height. Apply the extra space to the editor region, keeping the action row at the bottom. Start with Eta’s 36 dp minimum text area. Keep that minimum separate from queue, agent strips, attachment previews and system insets. Never enlarge the font to fill space or lock the entire capsule to a fixed height.
 
 ## 3. Keep editing native
 
@@ -36,7 +36,7 @@ Compare [AgentChatInputBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559
 
 ## 4. Choose the right interaction for each control
 
-| Press | Presentation | AntiGem behavior to preserve |
+| Press | Presentation | Belal Box v2 behavior to preserve |
 | --- | --- | --- |
 | Compact new-chat agent picker | Centered dropdown anchored to the selected agent | Status, selection, hold and slide, Teams, Jarvis and the optional full badge row |
 | Prompts and context | Anchored glass dropdown from sliders or the prompt counter | Current prompt, timestamps, previous and next navigation, token breakdowns, model limits, refresh and compaction confirmation |
@@ -52,10 +52,10 @@ Compare [AgentChatInputBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559
 
 - **Empty draft.** Show the enabled voice action or an inactive send button. Distinguish dictation, voice-note recording and live call. Keep existing permission prompts.
 - **Text or attachment ready.** Use the normal send action. Check account, connectivity, upload and agent state. A failed attempt keeps the draft and gives the actual reason. Clear only after the existing handler consumes it.
-- **Agent running.** Preserve AntiGem’s separate Stop and queue behavior. When both are available, display both with clear spacing and separate accessible names. Keep warning colors for actions that change ongoing work. A transition must not change which command a tap sends.
+- **Agent running.** Preserve Belal Box v2’s separate Stop and queue behavior. When both are available, display both with clear spacing and separate accessible names. Keep warning colors for actions that change ongoing work. A transition must not change which command a tap sends.
 - **Recording and transcribing.** Keep timer, waveform, pause, resume, cancel and send. Use a primary rim for active voice and an error rim for cancellation. Eta animates border width from 0.5 to 1 dp over 160 ms, color over 180 ms and hint color over 150 ms. Keep the original draft on cancel.
 - **Action changes.** For the primary glyph use Eta’s 0.72-to-1 scale over 160 ms with 130 ms fade-in. Exit over 110 ms with 90 ms fade-out. Disable outgoing targets immediately. Honor reduced motion.
 
-**Exit check.** At one line, compare the measured editor height with the saved AntiGem baseline and the text baseline with Eta. Type three, six and twenty lines. Rotate while expanded, paste an image, change model, record and cancel, send while offline, then reconnect and queue a message during streaming. Verify the live answer, selections and draft survive all transitions.
+**Exit check.** At one line, compare the measured editor height with the saved Belal Box v2 baseline and the text baseline with Eta. Type three, six and twenty lines. Rotate while expanded, paste an image, change model, record and cancel, send while offline, then reconnect and queue a message during streaming. Verify the live answer, selections and draft survive all transitions.
 
 [Next · Sidebar →](06-sidebar.md)

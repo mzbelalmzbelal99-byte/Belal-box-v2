@@ -22,7 +22,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import ai.antigem.i18n.L
 
-/** PATH for SSH sessions; also finds the tools of AntiGem or Termux when the host is an Android phone. */
+/** PATH for SSH sessions; also finds the tools of Belal Box v2 or Termux when the host is an Android phone. */
 val UNIVERSAL_SSH_PATH =
     "export PATH=\"\$HOME/.local/bin:\$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:" +
         linkedSetOf(BuildConfig.APPLICATION_ID, "ai.antigem", "com.termux").joinToString(":") { "/data/data/$it/files/usr/bin" } +
