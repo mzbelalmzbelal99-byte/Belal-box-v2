@@ -38,8 +38,9 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      # The runner image ships an Android SDK; only the platform and NDK the build pins are missing.
-      - name: Install Android platform and NDK
+      # The runner image ships an Android SDK with the android-37 platforms already installed;
+      # only the NDK version the build pins has to be added.
+      - name: Install pinned Android NDK
         env:
           ANDROID_HOME: /usr/local/lib/android/sdk
         run: |
@@ -48,7 +49,7 @@ jobs:
             SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -mindepth 2 -maxdepth 2 -name sdkmanager -type f | head -n1)"
           fi
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-37" "ndk;27.1.12297006"
+          "$SDKMANAGER" "ndk;27.1.12297006"
 
       - name: Build debug APK
         run: |
