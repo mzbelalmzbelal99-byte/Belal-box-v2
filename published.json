@@ -1,7 +1,6 @@
 {
   "version_code": 169,
   "version_name": "2.0.9",
-  "min_supported_version_code": 2,
   "changelog": [
     "First Belal Box v2 release: the Belal YT logo, app name and launcher art replace the old branding throughout",
     "In-app update checks, downloads, crash reports and all repository links now point to the Belal Box v2 repository",
@@ -45,20 +44,21 @@
     "Fixed an error when the connection to the agent bridge closed while a request was finishing",
     "Security hardening: prevented git argument injection and diff path traversal in the bridge, added size limits and staged extraction for archive installs and conversation restores, and updated the bridge and netcap Go toolchain to 1.26.12"
   ],
+  "min_supported_version_code": 2,
   "is_critical": false,
-  "published_at": "2026-12-16T17:27:12Z",
+  "published_at": "2026-12-26T11:06:01Z",
   "assets": {
     "BelalBox-v2.0.9.apk": {
-      "size": 22787722,
-      "sha256": "5656a868ad3bf94845b270bd1fa51ee5bb75421b4fda309fedfcb8f4bf71654d"
+      "size": 28266742,
+      "sha256": "2e2fc6b7159ffcdfa49aab748b7be31fcb5c28ceace4e3952f01b82732211f4e"
     },
     "BelalBox-v2.0.9-chroot.apk": {
-      "size": 27284846,
-      "sha256": "b98e9b67165a79f581188a5f15a06cbedb88a9b2c3b30fb95032a118d418d35b"
+      "size": 34472938,
+      "sha256": "99b0d1e1b0cae895f8752ffdcaa449416de0f5df8a39c98aec4878c2c2d1a1e7"
     },
     "BelalBox-v2.0.9-x86_64.apk": {
-      "size": 28738218,
-      "sha256": "9a926f36d3962f1e511980918cadf39b352a9c2723986b4315292e99060904d7"
+      "size": 36468882,
+      "sha256": "faf35e97d3400455c916a6e771dbf8e8b7fe8ed52f74a6c26660fc7429a560a2"
     }
   },
   "alpha": {
