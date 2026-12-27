@@ -181,7 +181,7 @@ internal fun PetEditScreen(kind: PetKind, s: PetSettings, update: PetUpdate) {
             }
             kind.optionLabel?.let { label ->
                 SettingsRule()
-                SettingsChoice(label, look.option(kind), kind.optionValues.mapIndexed { i, v -> i to v }) { i ->
+                SettingsChoice(label, L.pets.packs.extraLookHint, look.option(kind), kind.optionValues.mapIndexed { i, v -> i to v }) { i ->
                     update { it.withLook(kind, it.look(kind).copy(option = i)) }
                 }
             }
@@ -266,24 +266,24 @@ internal fun PackEditScreen(packId: String, s: PetSettings, update: PetUpdate, o
                 val source = look.stateSources[state]?.takeIf { it in info.states }.orEmpty()
                 val default = if (state in info.states) L.pets.packs.own else L.pets.packs.borrowed
                 val choices = listOf("" to default) + PackStates.ALL.filter { it != state && it in info.states }.map { it to stateName(it) }
-                SettingsChoice(stateName(state), source, choices) { id ->
+                SettingsChoice(stateName(state), L.pets.packs.stateSourceHint, source, choices) { id ->
                     setLook { it.copy(stateSources = if (id.isBlank()) it.stateSources - state else it.stateSources + (state to id)) }
                 }
             }
         } else {
             SettingsCardRow {
                 PetColorsLabel()
-                SettingsChoice(L.settings.alpha.look, look.look, (listOf(L.pets.packs.original) + info.looks).mapIndexed { i, v -> i to v }) { i ->
+                SettingsChoice(L.settings.alpha.look, L.settings.alpha.lookHint, look.look, (listOf(L.pets.packs.original) + info.looks).mapIndexed { i, v -> i to v }) { i ->
                     setLook { it.copy(look = i) }
                 }
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.hue) {
+                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.hue, hint = L.pets.packs.hueHint) {
                         SliderRow(L.pets.packs.hue, look.hue, -180f..180f, 23, { "${it.roundToInt()}°" }) { v -> setLook { it.copy(hue = (v / 15f).roundToInt() * 15f) } }
                     }
-                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.saturation) {
+                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.saturation, hint = L.pets.packs.saturationHint) {
                         SliderRow(L.pets.packs.saturation, look.sat, 0f..2f, 19, { percent(it) }) { v -> setLook { it.copy(sat = (v * 10f).roundToInt() / 10f) } }
                     }
-                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.brightness) {
+                    SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.brightness, hint = L.pets.packs.brightnessHint) {
                         SliderRow(L.pets.packs.brightness, look.bright, -0.5f..0.5f, 9, { "${(it * 100).roundToInt()}" }) { v -> setLook { it.copy(bright = (v * 10f).roundToInt() / 10f) } }
                     }
                     ai.antigem.ui.settings.search.searchDependency(!look.customColor, "pets.packs.hue", L.pets.packs.hue) {
@@ -299,12 +299,12 @@ internal fun PackEditScreen(packId: String, s: PetSettings, update: PetUpdate, o
             Surface(shape = RoundedCornerShape(SettingsCorner), color = cardColor, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(vertical = 4.dp)) {
                     Box(Modifier.padding(horizontal = 14.dp)) {
-                        SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.speed) {
+                        SearchableSetting(SettingsSection.PET_EDIT, L.pets.packs.speed, hint = L.pets.packs.speedHint) {
                             SliderRow(L.pets.packs.speed, look.speed, 0.25f..3f, 10, { L.pets.settings.multiplier("%.2f".format(it)) }) { v -> setLook { it.copy(speed = (v * 4f).roundToInt() / 4f) } }
                         }
                     }
                     Box(Modifier.padding(horizontal = 14.dp)) {
-                        SearchableSetting(SettingsSection.PET_EDIT, L.pets.settings.size) {
+                        SearchableSetting(SettingsSection.PET_EDIT, L.pets.settings.size, hint = L.pets.settings.sizeHint) {
                             SliderRow(L.pets.settings.size, look.size, 0.5f..2f, 14, { L.pets.settings.multiplier("%.1f".format(it)) }) { v -> setLook { it.copy(size = (v * 10f).roundToInt() / 10f) } }
                         }
                     }

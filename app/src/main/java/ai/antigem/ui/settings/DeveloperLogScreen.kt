@@ -149,7 +149,7 @@ internal fun DeveloperLogScreen() {
         SettingsCardRow {
             OutlinedTextField(filter, { filter = it }, label = { Text(L.settings.developer.logs.filter) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(16.dp).searchableSetting(SettingsSection.DEV_LOGS, L.settings.developer.logs.filter))
-            ai.antigem.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity) {
+            ai.antigem.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity, hint = L.settings.systemPages.severityHint) {
                 SettingsChoice(L.settings.systemPages.severity, minLevel, LEVELS.map { it to it.toString() }) { minLevel = it }
             }
             SettingsRule()

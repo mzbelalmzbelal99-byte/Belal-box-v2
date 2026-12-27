@@ -58,7 +58,7 @@ internal fun WhenToSend() {
             JarvisHint(if (P.sendMode.state.collectAsState().value == "pause") L.jarvis.settings.sentAfterAFixedPauseA else L.jarvis.settings.jarvisWaitsLongerWhenYouSound)
         }
         SettingsRule()
-        SearchableSetting(SettingsSection.JARVIS_SEND, L.jarvis.settings.pauseBeforeSending, keywords = "silence delay seconds", jarvis = "jarvis_pause_seconds") {
+        SearchableSetting(SettingsSection.JARVIS_SEND, L.jarvis.settings.pauseBeforeSending, hint = L.jarvis.settings.pauseBeforeSendingHint, keywords = "silence delay seconds", jarvis = "jarvis_pause_seconds") {
             JarvisInset {
                 SettingsSlider(L.jarvis.settings.pauseBeforeSending, P.silenceMs.state.collectAsState().value.toFloat(), 600f..4000f, 0,
                     format = { L.queue.seconds("%.1f".format(it / 1000f)) }, adjustment = 100f, onChange = { P.silenceMs.set(it.roundToInt()) })
@@ -99,7 +99,7 @@ internal fun FollowUp() {
             }
         }
         SettingsRule()
-        SearchableSetting(SettingsSection.JARVIS_FOLLOW_UP, L.jarvis.settings.longestSingleMessage, keywords = "max capture length seconds", jarvis = "jarvis_max_listen_seconds") {
+        SearchableSetting(SettingsSection.JARVIS_FOLLOW_UP, L.jarvis.settings.longestSingleMessage, hint = L.jarvis.settings.longestSingleMessageHint, keywords = "max capture length seconds", jarvis = "jarvis_max_listen_seconds") {
             JarvisInset {
                 SettingsSlider(L.jarvis.settings.longestSingleMessage, P.maxListenSeconds.state.collectAsState().value.toFloat(), 15f..300f, 0,
                     format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.maxListenSeconds.set(it.roundToInt()) })

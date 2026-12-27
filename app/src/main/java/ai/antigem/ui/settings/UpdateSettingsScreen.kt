@@ -168,7 +168,7 @@ internal fun UpdateSettingsScreen(agentsFirst: Boolean = false) {
                     supportingText = if (everyValid) null else ({ Text(t.enterANumberFrom1To(BackgroundUpdateCheck.MAX_EVERY)) }),
                     keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number))
             }
-            SearchableSetting(SettingsSection.UPDATES, L.settings.systemPages.interval) {
+            SearchableSetting(SettingsSection.UPDATES, L.settings.systemPages.interval, hint = L.settings.systemPages.intervalHint) {
                 SettingsChoice(L.settings.systemPages.interval, unit, BackgroundUpdateCheck.IntervalUnit.entries.map { it to it.label }) {
                     unit = it
                     saveInterval()

@@ -106,7 +106,7 @@ internal fun TextAndCursor(prefs: AuthPreferences, writes: CoroutineScope, open:
     var adjusting by remember { mutableStateOf<Int?>(null) }
     ShellPreview(prefs, adjusting)
     SettingsCardRow {
-        SearchableSetting(SettingsSection.TERMINAL_TEXT, L.settings.dialog.fontSize, keywords = "text zoom bigger smaller") {
+        SearchableSetting(SettingsSection.TERMINAL_TEXT, L.settings.dialog.fontSize, hint = L.settings.dialog.fontSizeHint, keywords = "text zoom bigger smaller") {
             Box(Modifier.padding(16.dp)) {
                 SettingsSlider(L.settings.dialog.fontSize, (adjusting ?: font).toFloat(), 10f..24f, 13,
                     { L.settings.shell.points(it.roundToInt()) }, { adjusting = it.roundToInt() },
@@ -118,7 +118,7 @@ internal fun TextAndCursor(prefs: AuthPreferences, writes: CoroutineScope, open:
             }
         }
         SettingsRule()
-        SearchableSetting(SettingsSection.TERMINAL_TEXT, L.settings.dialog.cursorStyle, keywords = "caret block underline bar") {
+        SearchableSetting(SettingsSection.TERMINAL_TEXT, L.settings.dialog.cursorStyle, hint = L.settings.dialog.cursorStyleHint, keywords = "caret block underline bar") {
             SettingsChoice(L.settings.dialog.cursorStyle, cursor, cursors()) {
                 writes.launch { prefs.changeTerminalDisplay(cursor = it) }
             }

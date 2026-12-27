@@ -32,7 +32,7 @@ internal fun WakeJarvis(open: (SettingsSection) -> Unit) {
     }
     SettingsCardRow {
         JarvisHint(L.settings.assistants.listeningWarning)
-        SearchableSetting(SettingsSection.JARVIS_WAKE, L.jarvis.settings.trigger, keywords = "wake phrase hotword button", jarvis = "jarvis_trigger") {
+        SearchableSetting(SettingsSection.JARVIS_WAKE, L.jarvis.settings.trigger, hint = L.jarvis.settings.triggerHint, keywords = "wake phrase hotword button", jarvis = "jarvis_trigger") {
             SettingsChoice(L.jarvis.settings.trigger, P.hotword.state.collectAsState().value,
                 listOf("push" to L.jarvis.settings.buttonTileHeadset, "phrase" to L.jarvis.settings.wakePhraseToo), P.hotword::set)
         }

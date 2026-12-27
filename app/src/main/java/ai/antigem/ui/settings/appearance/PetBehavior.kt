@@ -62,12 +62,12 @@ internal fun PetBehavior(s: PetSettings, update: PetUpdate) {
         if (tab == 0) part("visibility", "sliders", "pets.settings.size", "pets.settings.opacity", "pets.settings.hideKeyboard") {
             SettingsCardRow {
                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-                    SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.size, keywords = "pet bigger smaller scale") {
+                    SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.size, hint = L.pets.settings.sizeHint, keywords = "pet bigger smaller scale") {
                         SettingsSlider(L.pets.settings.size, size, PetSettings.SIZES, 9, { L.pets.settings.multiplier("%.1f".format(it)) },
                             { size = (it * 10).roundToInt() / 10f }, onFinished = { update { it.copy(size = size) } })
                     }
                     SettingsRule(0.dp)
-                    SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.opacity, keywords = "pet transparent fade") {
+                    SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.opacity, hint = L.pets.settings.opacityHint, keywords = "pet transparent fade") {
                         SettingsSlider(L.pets.settings.opacity, opacity, PetSettings.OPACITIES, 12, ::percent,
                             { opacity = it }, onFinished = { update { it.copy(opacity = opacity) } })
                     }
@@ -82,7 +82,7 @@ internal fun PetBehavior(s: PetSettings, update: PetUpdate) {
         }
         if (tab == 1) part("activity", "choices", "pets.settings.activity", "pets.settings.wander", "pets.settings.sleepAfter", "pets.settings.agentReact") {
             SettingsCardRow {
-                SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.activity, keywords = "pet activity idle animations") {
+                SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.activity, hint = L.pets.settings.activityHint, keywords = "pet activity idle animations") {
                     val labels = listOf(L.common.off, L.pets.settings.activityRare, L.pets.settings.activityNormal, L.pets.settings.activityOften)
                     SettingsChoice(L.pets.settings.activity, s.activity, labels.mapIndexed { i, label -> i to label }) { v ->
                         update { it.copy(activity = v) }
@@ -93,7 +93,7 @@ internal fun PetBehavior(s: PetSettings, update: PetUpdate) {
                     SettingsSwitch(L.pets.settings.wander, s.wander, { v -> update { it.copy(wander = v) } }, hint = L.pets.settings.wanderSub)
                 }
                 SettingsRule()
-                SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.sleepAfter, keywords = "pet idle nap timeout") {
+                SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.sleepAfter, hint = L.pets.settings.sleepAfterHint, keywords = "pet idle nap timeout") {
                     SettingsChoice(L.pets.settings.sleepAfter, s.sleepAfterS, PetSettings.SLEEP_AFTER.map { it to secondsLabel(it) }) { v ->
                         update { it.copy(sleepAfterS = v) }
                     }
@@ -109,7 +109,7 @@ internal fun PetBehavior(s: PetSettings, update: PetUpdate) {
                 SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.speech, keywords = "pet talk text lines") {
                     SettingsSwitch(L.pets.settings.speech, s.speech, { v -> update { it.copy(speech = v) } })
                 }
-                if (s.speech) SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.bubbleTime, keywords = "pet speech duration seconds") {
+                if (s.speech) SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.bubbleTime, hint = L.pets.settings.bubbleTimeHint, keywords = "pet speech duration seconds") {
                     Box(Modifier.padding(horizontal = 16.dp)) {
                         SliderRow(L.pets.settings.bubbleTime, s.bubbleTime, .5f..2.5f, 7,
                             { L.pets.settings.multiplier("%.2f".format(it)) }) { v -> update { it.copy(bubbleTime = (v * 4).roundToInt() / 4f) } }
@@ -201,7 +201,7 @@ internal fun PetOutside(s: PetSettings, enabled: Boolean, update: PetUpdate) {
         if (s.outside) {
             Spacer(Modifier.height(SettingsGap))
             SettingsCardRow {
-                SearchableSetting(SettingsSection.PET_OUTSIDE, L.pets.settings.showOutsideWhen, keywords = "pet overlay agent") {
+                SearchableSetting(SettingsSection.PET_OUTSIDE, L.pets.settings.showOutsideWhen, hint = L.pets.settings.showOutsideWhenHint, keywords = "pet overlay agent") {
                     SettingsChoice(L.pets.settings.showOutsideWhen, s.outsideWhen,
                         listOf(PetSettings.OUTSIDE_ALWAYS to L.common.always, PetSettings.OUTSIDE_WORKING to L.pets.settings.whileAgentWorks)) { v ->
                         update { it.copy(outsideWhen = v) }
@@ -253,19 +253,19 @@ internal fun PetPowerPage(s: PetSettings, update: PetUpdate) {
             }
         }
         SettingsCardRow {
-            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.goStill, keywords = "pet stop moving") {
+            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.goStill, hint = L.pets.settings.goStillHint, keywords = "pet stop moving") {
                 SettingsChoice(L.pets.settings.goStill, s.restAfterS, PetSettings.REST_AFTER.map { it to secondsLabel(it) }) { v ->
                     update { it.copy(restAfterS = v) }
                 }
             }
             SettingsRule()
-            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.idleFps, keywords = "pet idle fps") {
+            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.idleFps, hint = L.pets.settings.idleFpsHint, keywords = "pet idle fps") {
                 SettingsChoice(L.pets.settings.idleFps, s.idleFps, PetSettings.IDLE_FPS.map { it to L.pets.settings.fps(it) }) { v ->
                     update { it.copy(idleFps = v) }
                 }
             }
             SettingsRule()
-            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.moveFps, keywords = "pet motion fps") {
+            SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.moveFps, hint = L.pets.settings.moveFpsHint, keywords = "pet motion fps") {
                 SettingsChoice(L.pets.settings.moveFps, s.moveFps, PetSettings.MOVE_FPS.map {
                     it to if (it == 0) L.pets.settings.screenRate else L.pets.settings.fps(it)
                 }) { v -> update { it.copy(moveFps = v) } }

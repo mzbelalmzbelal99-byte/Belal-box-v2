@@ -50,7 +50,7 @@ internal fun BottomNavigationPage(prefs: AuthPreferences) {
         verticalArrangement = Arrangement.spacedBy(SettingsGap)
     ) {
         SettingsCardRow {
-            SearchableSetting(SettingsSection.BOTTOM_NAVIGATION, L.settings.bottomNav.style,
+            SearchableSetting(SettingsSection.BOTTOM_NAVIGATION, L.settings.bottomNav.style, hint = L.settings.bottomNav.styleHint,
                 keywords = "enable disable floating pills bottom bar both dock") {
                 SettingsChoice(t.style, config.style, listOf(NavigationStyle.PILLS to t.pills,
                     NavigationStyle.BOTTOM to t.bar, NavigationStyle.BOTH to t.both)) { style ->
@@ -71,7 +71,7 @@ internal fun BottomNavigationPage(prefs: AuthPreferences) {
             }
         }
         SettingsCardRow {
-            SearchableSetting(SettingsSection.BOTTOM_NAVIGATION, L.settings.bottomNav.size,
+            SearchableSetting(SettingsSection.BOTTOM_NAVIGATION, L.settings.bottomNav.size, hint = L.settings.bottomNav.sizeHint,
                 keywords = "compact default large height") {
                 SettingsChoice(t.size, config.size, listOf(NavigationSize.COMPACT to L.settings.modern.compact,
                     NavigationSize.DEFAULT to L.settings.dialog.defaultMode, NavigationSize.LARGE to L.settings.dialog.large)) { size ->

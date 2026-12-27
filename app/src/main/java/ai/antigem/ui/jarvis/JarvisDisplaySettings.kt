@@ -62,7 +62,7 @@ internal fun ConversationDisplay() {
         }
         JarvisHint(L.jarvis.settings.whileItsActiveWhileJarvisListens)
         SettingsRule()
-        SearchableSetting(SettingsSection.JARVIS_CONVERSATION, L.settings.assistants.display, jarvis = "jarvis_orb_style") {
+        SearchableSetting(SettingsSection.JARVIS_CONVERSATION, L.settings.assistants.display, hint = L.settings.assistants.displayHint, jarvis = "jarvis_orb_style") {
             SettingsChoice(L.settings.assistants.display, P.orbStyle.state.collectAsState().value,
                 listOf("floating" to L.jarvis.settings.floatingCard, "fullscreen" to L.jarvis.settings.fullScreen), P.orbStyle::set)
         }
@@ -255,7 +255,7 @@ internal fun JarvisAvatarSection() {
                 Box(Modifier.searchableSetting(SettingsSection.JARVIS_AVATAR, L.jarvis.settings.avatarSize, keywords = "avatar scale").weight(1f)) {
                     SettingsSlider(L.jarvis.settings.avatarSize, fill, 0.6f..1f, 0,
                         format = { L.settings.shell.percent((it * 100).roundToInt()) },
-                        adjustment = .01f, onChange = P.avatarScale::set)
+                        adjustment = .01f, onChange = P.avatarScale::set, hint = L.jarvis.settings.avatarSizeHint)
                 }
                 Spacer(Modifier.width(12.dp))
                 IdleOrb(54.dp, 0, false)

@@ -353,7 +353,7 @@ fun LocalChatSettingsPanel(prefs: LocalAgentPreferences, model: LocalLlmModel?, 
             }
         }
         if (s.autoCompact && settingsPage) {
-            SearchableSetting(SettingsSection.LOCAL_DEFAULTS, L.settings.agents.compactAt) {
+            SearchableSetting(SettingsSection.LOCAL_DEFAULTS, L.settings.agents.compactAt, hint = L.settings.agents.compactAtHint) {
                 SettingsSlider(L.settings.agents.compactAt, s.compactAtPercent.toFloat(), 50f..95f, 8,
                     { "${it.toInt()}%" }, { v -> set { it.copy(compactAtPercent = v.toInt()) } }, adjustment = 5f)
             }

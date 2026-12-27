@@ -174,7 +174,7 @@ private fun WallpaperAdjustments(selection: String, dark: Boolean) {
                 WallpaperPreview(name, fade)
             }
         }
-        SearchableSetting(SettingsSection.CHAT_WALLPAPER, L.settings.chatWallpaper.fade,
+        SearchableSetting(SettingsSection.CHAT_WALLPAPER, L.settings.chatWallpaper.fade, hint = L.settings.chatWallpaper.fadeHint,
             keywords = "wallpaper dim opacity brightness contrast") {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
                 SettingsSlider(L.settings.chatWallpaper.fade, fade, 0f..0.95f, 18,

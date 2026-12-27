@@ -74,7 +74,7 @@ internal fun FreshChatsPage(vm: ChatViewModel, nav: SettingsNavigation) {
         }
         part("new", "add", "teams.settings.addACardForOneModel") {
             SettingsCardRow {
-                SearchableSetting(SettingsSection.TEAMS_FRESH, L.teams.settings.addACardForOneModel, keywords = "fresh chats per model") {
+                SearchableSetting(SettingsSection.TEAMS_FRESH, L.teams.settings.addACardForOneModel, hint = L.teams.settings.addACardForOneModelHint, keywords = "fresh chats per model") {
                     if (agents.isEmpty()) Text(L.settings.assistants.noAgents, Modifier.padding(16.dp))
                     else SettingsChoice(L.teams.settings.addACardForOneModel, "", agents.map { it.name to MemberHealth.agentName(it) },
                         L.settings.assistants.agent) { agent ->
@@ -128,9 +128,9 @@ internal fun ModelRule(vm: ChatViewModel, visit: SettingsVisit, nav: SettingsNav
                     nav.teamRules[visit.editor] = TeamRuleDraft(key.substringBefore(':'), key, saved, saved ?: FreshCard())
                 }
                 val choices = keys.map { it to ruleTitle(it) }
-                if (carry) SearchableSetting(SettingsSection.TEAMS_CARRY, L.settings.assistants.selectRule) {
+                if (carry) SearchableSetting(SettingsSection.TEAMS_CARRY, L.settings.assistants.selectRule, hint = L.settings.assistants.selectRuleHint) {
                     SettingsChoice(label, "", choices, L.jarvis.settings.notSet, select)
-                } else SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.selectRule) {
+                } else SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.selectRule, hint = L.settings.assistants.selectRuleHint) {
                     SettingsChoice(label, "", choices, L.jarvis.settings.notSet, select)
                 }
             }
@@ -186,7 +186,7 @@ internal fun ModelRule(vm: ChatViewModel, visit: SettingsVisit, nav: SettingsNav
             val models = agent?.let { MemberHealth.modelsOf(vm, it) }.orEmpty()
             searchDependency(models.isEmpty(), "teams.settings.modelId", L.teams.settings.modelId) { it == "settings.assistants.pickModel" }
             SettingsCardRow {
-                if (models.isNotEmpty()) SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.pickModel) {
+                if (models.isNotEmpty()) SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.pickModel, hint = L.settings.assistants.pickModelHint) {
                     SettingsChoice(L.settings.assistants.pickModel, draft.model,
                         models.map { it.id to it.displayName.ifBlank { it.id } }, L.jarvis.settings.notSet) { draft.model = it }
                 }
@@ -241,7 +241,7 @@ private fun RuleControls(draft: TeamRuleDraft) {
             (card.mode == "continue" && it == "teams.settings.idleMinutes")
     }
     SettingsCardRow {
-        SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.mode) {
+        SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.mode, hint = L.settings.assistants.modeHint) {
             SettingsChoice(L.settings.assistants.mode, card.mode, listOf("smart" to L.teams.settings.smart,
                 "continue" to L.teams.settings.alwaysContinue, "fresh" to L.teams.settings.alwaysStartFresh)) {
                 draft.card = card.copy(mode = it, rules = card.rules.ifEmpty { listOf(FreshRule()) })

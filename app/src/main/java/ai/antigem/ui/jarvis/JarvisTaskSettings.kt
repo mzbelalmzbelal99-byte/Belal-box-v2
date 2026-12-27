@@ -34,7 +34,7 @@ internal fun TaskResults(open: (SettingsSection) -> Unit) {
         }
         JarvisHint(if (P.taskApprovals.state.collectAsState().value == "jarvis") L.jarvis.settings.jarvisApprovesWhatClearlyServesThe else L.settings.assistants.approvalRules)
         SettingsRule()
-        SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.reportATaskWithNoProgress, keywords = "stall stuck minutes", jarvis = "jarvis_stall_minutes") {
+        SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.reportATaskWithNoProgress, hint = L.jarvis.settings.reportATaskWithNoProgressHint, keywords = "stall stuck minutes", jarvis = "jarvis_stall_minutes") {
             SettingsChoice(L.jarvis.settings.reportATaskWithNoProgress, P.stallMinutes.state.collectAsState().value.toString(),
                 listOf("0" to L.common.never, "5" to L.vscreen.settingsCard.minutes(5), "10" to L.vscreen.settingsCard.minutes(10), "20" to L.vscreen.settingsCard.minutes(20), "45" to L.vscreen.settingsCard.minutes(45)), P.stallMinutes.value.toString()) { P.stallMinutes.set(it.toInt()) }
         }

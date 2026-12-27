@@ -175,7 +175,7 @@ private fun AgentModel(statuses: List<AgentStatusEntry>, open: (SettingsSection)
         }).collectAsState()
         val model by P.modelId.state.collectAsState()
         SettingsCardRow {
-            SearchableSetting(SettingsSection.JARVIS_AGENT, L.settings.assistants.model, jarvis = "jarvis_model") {
+            SearchableSetting(SettingsSection.JARVIS_AGENT, L.settings.assistants.model, hint = L.settings.assistants.modelHint, jarvis = "jarvis_model") {
                 SettingsChoice(L.settings.assistants.model, model,
                     listOf("" to L.jarvis.settings.defaultModel) + models.map { it.id to it.displayName.ifBlank { it.id } },
                     model, P.modelId::set)

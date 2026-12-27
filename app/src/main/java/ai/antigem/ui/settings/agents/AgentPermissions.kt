@@ -141,11 +141,11 @@ private fun ReviewPolicy(
             PolicyOption(L.settings.dialog.customGranularMode, L.settings.dialog.configureTerminalCommandExecutionAnd, custom) { expanded = true }
             if (custom) {
                 SettingsRule()
-                SearchableSetting(SettingsSection.COMMANDS, L.settings.dialog.terminalCommandExecution) {
+                SearchableSetting(SettingsSection.COMMANDS, L.settings.dialog.terminalCommandExecution, hint = L.settings.dialog.terminalCommandExecutionHint) {
                     SettingsChoice(L.settings.dialog.terminalCommandExecution, current.autoExecutionPolicy,
                         listOf(ASK_COMMAND to L.settings.dialog.askEveryTime, AUTO_COMMAND to L.settings.dialog.autoRunEager), terminal)
                 }
-                SearchableSetting(SettingsSection.COMMANDS, L.settings.dialog.filesOutsideWorkspace) {
+                SearchableSetting(SettingsSection.COMMANDS, L.settings.dialog.filesOutsideWorkspace, hint = L.settings.dialog.filesOutsideWorkspaceHint) {
                     SettingsChoice(L.settings.dialog.filesOutsideWorkspace, current.nonWorkspaceFileAccessPolicy,
                         listOf(ASK_FILE to L.settings.agents.ask, ALLOW_FILE to L.common.allow, DENY_FILE to L.settings.agents.deny), files)
                 }

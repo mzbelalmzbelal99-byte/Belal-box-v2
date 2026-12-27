@@ -83,9 +83,9 @@ internal fun VoiceSettings(store: VoiceProfiles, chat: Boolean) {
                 store.select(it)
             }
         }
-        if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.settings.targets.voiceEngine,
+        if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.settings.targets.voiceEngine, hint = L.settings.targets.voiceEngineHint,
             keywords = "speech text to speech tts android fish audio elevenlabs openai google custom", content = choice)
-        else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.settings.targets.voiceEngine,
+        else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.settings.targets.voiceEngine, hint = L.settings.targets.voiceEngineHint,
             keywords = "text to speech tts android fish audio elevenlabs openai google custom",
             jarvis = "jarvis_voice_engine", content = choice)
         if (p.online) VoiceInset {
@@ -160,14 +160,14 @@ internal fun VoiceSettings(store: VoiceProfiles, chat: Boolean) {
                         edit { it.copy(bitrate = rate) }
                     }
                 }
-                if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.speech.bitrate, keywords = "mp3 quality kbps", content = bitrate)
-                else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.speech.bitrate, keywords = "mp3 quality kbps", content = bitrate)
+                if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.speech.bitrate, hint = L.speech.bitrateHint, keywords = "mp3 quality kbps", content = bitrate)
+                else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.speech.bitrate, hint = L.speech.bitrateHint, keywords = "mp3 quality kbps", content = bitrate)
                 if (provider == VoiceProvider.ELEVEN && p.bitrate == 192) VoiceInset { VoiceHint(L.speech.creator) }
             }
         }
         if (custom) CustomRequest(store, p, chat)
         if (chat) SettingsCardRow {
-            SearchableSetting(SettingsSection.READ_ALOUD, L.components.readAloud.playbackSpeed, keywords = "speech rate") {
+            SearchableSetting(SettingsSection.READ_ALOUD, L.components.readAloud.playbackSpeed, hint = L.components.readAloud.playbackSpeedHint, keywords = "speech rate") {
                 SettingsChoice(L.components.readAloud.playbackSpeed, speed,
                     ChatReadAloud.SPEEDS.map { it to ChatReadAloud.formatSpeed(it) }, ChatReadAloud.formatSpeed(speed)) {
                     ChatReadAloud.setSpeed(context, it)
@@ -175,7 +175,7 @@ internal fun VoiceSettings(store: VoiceProfiles, chat: Boolean) {
             }
             if (p.hasPitch) {
                 SettingsRule()
-                SearchableSetting(SettingsSection.READ_ALOUD, L.jarvis.settings.pitch, keywords = "voice tone high low") {
+                SearchableSetting(SettingsSection.READ_ALOUD, L.jarvis.settings.pitch, hint = L.jarvis.settings.pitchHint, keywords = "voice tone high low") {
                     VoiceInset {
                         SettingsSlider(L.jarvis.settings.pitch, pitch, .5f..2f, 14, format = { "%.1f".format(it) },
                             adjustment = .1f, numericButtons = true, onChange = { value -> edit { it.copy(pitch = value) } })
@@ -210,8 +210,8 @@ private fun VoiceModel(store: VoiceProfiles, p: VoiceProfile, chat: Boolean) {
             }
         }
     }
-    if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.speech.model, keywords = "tts-1 flash multilingual s3 pro", content = model)
-    else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.speech.model, keywords = "tts-1 flash multilingual s3 pro", content = model)
+    if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.speech.model, hint = L.speech.modelHint, keywords = "tts-1 flash multilingual s3 pro", content = model)
+    else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.speech.model, hint = L.speech.modelHint, keywords = "tts-1 flash multilingual s3 pro", content = model)
     if (custom && LocalSettingsPresented.current) {
         var value by remember { mutableStateOf(p.modelId) }
         AlertDialog(onDismissRequest = { custom = false }, title = { Text(L.speech.otherModel) },

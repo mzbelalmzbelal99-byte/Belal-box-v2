@@ -49,7 +49,7 @@ internal fun Personality() {
 @Composable
 internal fun Visibility() {
     SettingsCardRow {
-        SearchableSetting(SettingsSection.JARVIS_VISIBILITY, L.jarvis.settings.jarvisChatsInTheChatList, keywords = "show hide all chats") {
+        SearchableSetting(SettingsSection.JARVIS_VISIBILITY, L.jarvis.settings.jarvisChatsInTheChatList, hint = L.jarvis.settings.jarvisChatsInTheChatListHint, keywords = "show hide all chats") {
             SettingsChoice(L.jarvis.settings.jarvisChatsInTheChatList, P.jarvisInAll.state.collectAsState().value,
                 listOf("none" to L.jarvis.settings.onlyUnderJarvis, "text" to L.jarvis.settings.myJarvisChatsInAllToo, "all" to L.jarvis.settings.allJarvisChatsInAllToo), P.jarvisInAll::set)
         }
@@ -89,12 +89,12 @@ internal fun JarvisContext(open: (SettingsSection) -> Unit) {
 @Composable
 internal fun FreshChat() {
     SettingsCardRow {
-        SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterIdle, keywords = "new session rotate minutes", jarvis = "jarvis_rotate_idle_minutes") {
+        SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterIdle, hint = L.jarvis.settings.startAFreshChatAfterIdleHint, keywords = "new session rotate minutes", jarvis = "jarvis_rotate_idle_minutes") {
             SettingsChoice(L.jarvis.settings.startAFreshChatAfterIdle, P.rotateIdleMinutes.state.collectAsState().value.toString(),
                 listOf("0" to L.common.never, "5" to L.vscreen.settingsCard.minutes(5), "15" to L.vscreen.settingsCard.minutes(15), "30" to L.vscreen.settingsCard.minutes(30), "60" to L.privateSpace.settings.hours(1), "180" to L.privateSpace.settings.hours(3)), P.rotateIdleMinutes.value.toString()) { P.rotateIdleMinutes.set(it.toInt()) }
         }
         SettingsRule()
-        SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterThis, keywords = "new session rotate messages", jarvis = "jarvis_rotate_max_messages") {
+        SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterThis, hint = L.jarvis.settings.startAFreshChatAfterThisHint, keywords = "new session rotate messages", jarvis = "jarvis_rotate_max_messages") {
             SettingsChoice(L.jarvis.settings.startAFreshChatAfterThis, P.rotateMaxMessages.state.collectAsState().value.toString(),
                 listOf("0" to L.common.never, "10" to "10", "20" to "20", "40" to "40", "80" to "80"), P.rotateMaxMessages.value.toString()) { P.rotateMaxMessages.set(it.toInt()) }
         }

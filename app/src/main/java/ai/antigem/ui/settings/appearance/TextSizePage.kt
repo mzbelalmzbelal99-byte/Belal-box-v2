@@ -139,7 +139,7 @@ internal fun TextSizePage(chatScale: Float, changeChat: (Float) -> Unit, startCh
                     }
                 }
                 SettingsRule()
-                SearchableSetting(SettingsSection.TEXT_SIZE, L.settings.eta.presets, keywords = "chat size small medium large huge") {
+                SearchableSetting(SettingsSection.TEXT_SIZE, L.settings.eta.presets, hint = L.settings.eta.presetsHint, keywords = "chat size small medium large huge") {
                     SettingsChoice(L.settings.eta.presets, scale, listOf(
                         .85f to L.settings.dialog.small, 1f to L.settings.dialog.normal, 1.15f to L.settings.dialog.medium,
                         1.30f to L.settings.dialog.large, 1.50f to L.settings.dialog.huge), L.settings.alpha.custom, ::selectChat)

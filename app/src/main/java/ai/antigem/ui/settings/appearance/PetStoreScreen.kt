@@ -189,7 +189,7 @@ internal fun PetStoreScreen(edit: (String) -> Unit) {
                         2 to L.pets.store.tabUpdates(updates.size))) { scope.launch { pager.animateScrollToPage(it) } }
                     }
                     SettingsRule()
-                    SearchableSetting(SettingsSection.PET_STORE, L.settings.alpha.sources, keywords = "catalog filter") {
+                    SearchableSetting(SettingsSection.PET_STORE, L.settings.alpha.sources, hint = L.settings.alpha.sourcesHint, keywords = "catalog filter") {
                         SettingsChoice(L.settings.alpha.sources, sourceFilter,
                             listOf("" to L.pets.store.allSources) + sources.map { it.key to it.name }) { sourceFilter = it }
                     }

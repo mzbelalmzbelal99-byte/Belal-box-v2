@@ -86,7 +86,7 @@ internal fun FloatingPillsSubScreen(
                         }
                     },
                     behavior = {
-                        SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.dialog.layoutOrientation,
+                        SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.dialog.layoutOrientation, hint = L.settings.dialog.layoutOrientationHint,
                             keywords = "switcher vertical horizontal direction") {
                             SettingsChoice(L.settings.dialog.layoutOrientation, floatingSwitcherOrientation.uppercase(),
                                 listOf("VERTICAL" to L.settings.dialog.vertical, "HORIZONTAL" to L.settings.dialog.horizontal),
@@ -400,7 +400,7 @@ private fun PositionTrial(handle: String, edgeStyle: Boolean, separate: Boolean)
     SettingsCardRow {
         SettingsGroupLabel(L.settings.alpha.trial)
         if (separate) {
-            SearchableSetting(SettingsSection.PILL_POSITION, L.settings.personal.trialPill,
+            SearchableSetting(SettingsSection.PILL_POSITION, L.settings.personal.trialPill, hint = L.settings.personal.trialPillHint,
                 keywords = "preview move main overview second position") {
                 SettingsChoice(L.settings.personal.trialPill, own,
                     listOf(false to L.settings.personal.mainPill, true to L.settings.personal.overviewPill)) { own = it }

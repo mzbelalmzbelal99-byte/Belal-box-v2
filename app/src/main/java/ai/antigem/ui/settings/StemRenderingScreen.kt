@@ -318,7 +318,7 @@ private fun StemGuideDialog(initial: RenderComponent, active: Set<RenderComponen
                     item {
                         SettingsCardRow {
                             CompositionLocalProvider(ai.antigem.ui.components.LocalChatOverlays provides null) {
-                                SettingsChoice(L.settings.alpha.diagram, format, RenderComponent.entries.map { it to it.title }) {
+                                SettingsChoice(L.settings.alpha.diagram, L.settings.alpha.diagramHint, format, RenderComponent.entries.map { it to it.title }) {
                                     format = it
                                 }
                             }

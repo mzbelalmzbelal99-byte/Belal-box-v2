@@ -32,13 +32,13 @@ internal fun ThemeGallery(cardBg: Color) {
             }
             if (state.monet) {
                 if (inSettingsPage()) SettingsRule()
-                SearchableSetting(SettingsSection.THEMES, L.settings.eta.palette, keywords = "monet tonal spot monochrome cmf") {
+                SearchableSetting(SettingsSection.THEMES, L.settings.eta.palette, hint = L.settings.eta.paletteHint, keywords = "monet tonal spot monochrome cmf") {
                     SettingsChoice(L.settings.eta.palette, state.palette, Palette.entries.map { it to it.label }) {
                         ThemeManager.update(state.copy(palette = it))
                     }
                 }
                 if (inSettingsPage()) SettingsRule()
-                SearchableSetting(SettingsSection.THEMES, L.settings.eta.accent, keywords = "monet seed color") {
+                SearchableSetting(SettingsSection.THEMES, L.settings.eta.accent, hint = L.settings.eta.accentHint, keywords = "monet seed color") {
                     SettingsChoice(L.settings.eta.accent, state.accent, Accent.entries.map { it to it.label }) {
                         ThemeManager.update(state.copy(accent = it))
                     }

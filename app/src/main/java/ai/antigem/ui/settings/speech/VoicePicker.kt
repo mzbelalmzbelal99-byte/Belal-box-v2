@@ -100,8 +100,8 @@ internal fun LanguageSelection(store: VoiceProfiles, p: VoiceProfile, chat: Bool
             if (it == "*") manual = true else setLanguage(it)
         }
     }
-    if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.common.language, keywords = "voice locale accent", content = choice)
-    else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.common.language, keywords = "voice locale accent", content = choice)
+    if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.common.language, hint = L.common.languageHint, keywords = "voice locale accent", content = choice)
+    else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.common.language, hint = L.common.languageHint, keywords = "voice locale accent", content = choice)
     if (manual && LocalSettingsPresented.current) {
         var code by remember { mutableStateOf(p.language) }
         val valid = if (short) code.trim().matches(Regex("[a-zA-Z]{2}"))

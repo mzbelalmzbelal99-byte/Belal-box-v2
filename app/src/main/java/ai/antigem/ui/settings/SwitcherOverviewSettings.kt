@@ -127,13 +127,13 @@ internal fun SwitcherStyleAndSizeOptions(
     preview()
     SettingsCardRow {
         if (isRightEdge) {
-            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.edgeDesign,
+            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.edgeDesign, hint = L.settings.switcherOverviewSettings.edgeDesignHint,
                 keywords = "sidepill skin capsule compact pill slim notch half moon dual line android edge bar") {
                 SettingsChoice(L.settings.switcherOverviewSettings.edgeDesign, appearance.design,
                     EdgeHandleDesign.entries.map { it to it.label() }) { scope.launch { prefs.saveEdgeDesign(it) } }
             }
             SettingsRule()
-            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.idleOpacity,
+            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.idleOpacity, hint = L.settings.switcherOverviewSettings.idleOpacityHint,
                 keywords = "sidepill closed transparency fade edge handle") {
                 PercentSetting(L.settings.switcherOverviewSettings.idleOpacity, appearance.idleOpacity, .1f..1f, 89,
                     { setDraft(appearance.copy(idleOpacity = it)) }) {
@@ -151,7 +151,7 @@ internal fun SwitcherStyleAndSizeOptions(
         } else {
             symbol()
             SettingsRule()
-            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.switcherPillSize,
+            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.switcherPillSize, hint = L.settings.switcherOverviewSettings.switcherPillSizeHint,
                 keywords = "scale bigger smaller floating") {
                 ScaleSetting(L.settings.switcherOverviewSettings.switcherPillSize, appearance.pillScale, false,
                     { setDraft(appearance.copy(pillScale = it)) }) {
@@ -166,14 +166,14 @@ internal fun SwitcherStyleAndSizeOptions(
                 SettingsGroupLabel(L.settings.personal.pageIcons)
             }
             if (isRightEdge) {
-                SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.expansionLayout,
+                SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.expansionLayout, hint = L.settings.switcherOverviewSettings.expansionLayoutHint,
                     keywords = "sidepill open inline anchored dock detached floating unified strip closer") {
                     SettingsChoice(L.settings.switcherOverviewSettings.expansionLayout, appearance.expansion,
                         EdgeExpansion.entries.map { it to it.label() }) { scope.launch { prefs.saveEdgeExpansion(it) } }
                 }
                 SettingsRule()
             }
-            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.iconSize,
+            SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.switcherOverviewSettings.iconSize, hint = L.settings.switcherOverviewSettings.iconSizeHint,
                 keywords = "switcher sidebar page icons panel scale size") {
                 ScaleSetting(L.settings.switcherOverviewSettings.iconSize, appearance.iconScale, false,
                     { setDraft(appearance.copy(iconScale = it)) }) {

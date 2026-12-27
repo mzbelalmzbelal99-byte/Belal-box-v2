@@ -192,7 +192,7 @@ internal fun ChatNavigationPage(
         }
         if (section == CHAT_SIDEBAR) part("filterMenu", "choice", "settings.modern.filterIcons") {
             SettingsCardRow {
-                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.filterIcons, keywords = "sidebar agent filters dropdown color monochrome black white grayscale logos") {
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.filterIcons, hint = L.settings.modern.filterIconsHint, keywords = "sidebar agent filters dropdown color monochrome black white grayscale logos") {
                     SettingsChoice(
                         L.settings.modern.filterIcons, ModernUi.monochromeFilters,
                         listOf(false to L.settings.modern.color, true to L.settings.modern.mono),
@@ -209,7 +209,7 @@ internal fun ChatNavigationPage(
                 }
                 if (groupAgentSteps) {
                     SettingsRule()
-                    SearchableSetting(SettingsSection.AGENT_STEPS, L.settings.dialog.foldAfterStepsInARow,
+                    SearchableSetting(SettingsSection.AGENT_STEPS, L.settings.dialog.foldAfterStepsInARow, hint = L.settings.dialog.foldAfterStepsInARowHint,
                         keywords = "group agent minimum pill", jarvis = "group_steps_min") {
                         SettingsChoice(L.settings.dialog.foldAfterStepsInARow, groupStepsMin,
                             (0..6).map { it to when (it) { 0 -> L.settings.alpha.zero; 1 -> L.settings.alpha.single; else -> L.settings.alpha.folds(it) } }, onSetGroupStepsMin)

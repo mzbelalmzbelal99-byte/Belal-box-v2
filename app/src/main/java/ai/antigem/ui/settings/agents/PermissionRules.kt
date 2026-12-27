@@ -55,7 +55,7 @@ internal fun PermissionRules(
         }
     }
     SettingsCardRow {
-        SearchableSetting(SettingsSection.AGY_RULES, L.settings.agents.filter) {
+        SearchableSetting(SettingsSection.AGY_RULES, L.settings.agents.filter, hint = L.settings.agents.filterHint) {
             SettingsChoice(L.settings.agents.filter, filter, options) { filter = it }
         }
     }
@@ -70,7 +70,7 @@ internal fun PermissionRules(
                 Text(rule.actionLabel, style = MaterialTheme.typography.titleMedium)
                 Text(rule.pattern, fontFamily = FontFamily.Monospace)
             }
-            SettingsChoice(L.settings.agents.decision, rule.decision, decisions) {
+            SettingsChoice(L.settings.agents.decision, L.settings.agents.decisionHint, rule.decision, decisions) {
                 if (it != rule.decision) change(rule.rawString, it)
             }
             TextButton(onClick = { removing = rule }, modifier = Modifier.padding(horizontal = 8.dp)) {

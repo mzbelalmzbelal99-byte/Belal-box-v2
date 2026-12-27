@@ -109,6 +109,7 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                         value = config.sideOffsetDp.toFloat(),
                         valueRange = 0f..48f,
                         steps = 23,
+                        hint = L.settings.personal.edgeHint,
                         onValueChange = { v ->
                             val snapped = ((v / 2f).roundToInt() * 2).coerceIn(0, 48)
                             ai.antigem.data.preferences.JumpButtonSetting.update(config.copy(sideOffsetDp = snapped))
@@ -125,7 +126,8 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     value = config.bottomOffsetDp.toFloat(),
                     valueRange = 0f..48f,
                     steps = 23,
-                    onValueChange = { v ->
+                    hint = L.settings.dialog.jumpButtonBottomGapHint,
+                                        onValueChange = { v ->
                         val snapped = ((v / 2f).roundToInt() * 2).coerceIn(0, 48)
                         ai.antigem.data.preferences.JumpButtonSetting.update(config.copy(bottomOffsetDp = snapped))
                     }
@@ -142,7 +144,8 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     value = config.defaultOpacity,
                     valueRange = 0.5f..1f,
                     steps = 9,
-                    onValueChange = { v ->
+                    hint = L.settings.dialog.jumpButtonBackgroundOpacityHint,
+                                        onValueChange = { v ->
                         previewIdle = false
                         val snapped = ((v * 20f).roundToInt() / 20f).coerceIn(0.5f, 1f)
                         ai.antigem.data.preferences.JumpButtonSetting.update(config.copy(defaultOpacity = snapped))
@@ -158,7 +161,8 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     value = config.idleOpacity,
                     valueRange = 0.25f..1f,
                     steps = 14,
-                    onValueChange = { v ->
+                    hint = L.settings.dialog.jumpButtonIdleOpacityHint,
+                                        onValueChange = { v ->
                         val snapped = ((v * 20f).roundToInt() / 20f).coerceIn(0.25f, 1f)
                         previewIdle = snapped < 1f && config.idleDelayMs > 0L
                         ai.antigem.data.preferences.JumpButtonSetting.update(config.copy(idleOpacity = snapped))
@@ -176,7 +180,8 @@ internal fun JumpButtonPage(onDismiss: () -> Unit) {
                     value = delayHalfSeconds.toFloat(),
                     valueRange = 0f..20f,
                     steps = 19,
-                    onValueChange = { v ->
+                    hint = L.settings.dialog.jumpButtonFadeAfterHint,
+                                        onValueChange = { v ->
                         val units = v.roundToInt().coerceIn(0, 20)
                         val ms = units * 500L
                         if (ms == 0L) previewIdle = false
@@ -245,6 +250,6 @@ internal fun JumpDiagram(opacity: Float, handle: String? = null, edge: Boolean =
 
 @Composable
 private fun JumpSliderControl(modifier: Modifier, label: String, valueText: String, value: Float,
-    valueRange: ClosedFloatingPointRange<Float>, steps: Int, onValueChange: (Float) -> Unit) {
-    Box(modifier) { SettingsSlider(label, value, valueRange, steps, { valueText }, onValueChange) }
+    valueRange: ClosedFloatingPointRange<Float>, steps: Int, onValueChange: (Float) -> Unit, hint: String? = null) {
+    Box(modifier) { SettingsSlider(label, value, valueRange, steps, { valueText }, onValueChange, hint = hint) }
 }

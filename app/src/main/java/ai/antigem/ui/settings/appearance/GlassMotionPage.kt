@@ -91,7 +91,7 @@ internal fun GlassMotionPage() {
         if (enabled) part("adjustments", "sliders", "settings.alpha.strength", "settings.glass.saturation",
             "settings.glass.refraction", "settings.glass.tint", "settings.glass.reset") {
             SettingsCardRow {
-                SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.strength, keywords = "glass blur radius percent") {
+                SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.strength, hint = L.settings.alpha.strengthHint, keywords = "glass blur radius percent") {
                     GlassSlider(L.settings.alpha.strength, blurPercent, GlassStrength.STRONG.percent,
                         { L.settings.shell.percent(it) }, {
                             detail = GlassDetail.BLUR
@@ -101,7 +101,7 @@ internal fun GlassMotionPage() {
                 if (liquid != null) {
                     val commit = { ModernUi.adjustLiquid(draft) }
                     SettingsRule()
-                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.saturation, keywords = "glass color intensity") {
+                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.saturation, hint = L.settings.glass.saturationHint, keywords = "glass color intensity") {
                         GlassSlider(L.settings.glass.saturation, draft.saturation, LiquidGlass.MAX_SATURATION,
                             { L.settings.shell.percent(it) }, {
                                 detail = GlassDetail.SATURATION
@@ -109,7 +109,7 @@ internal fun GlassMotionPage() {
                             }, commit)
                     }
                     SettingsRule()
-                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.refraction, keywords = "glass bend lens distortion") {
+                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.refraction, hint = L.settings.glass.refractionHint, keywords = "glass bend lens distortion") {
                         GlassSlider(L.settings.glass.refraction, draft.refractionDp, LiquidGlass.MAX_REFRACTION,
                             { L.settings.glass.distance(it) }, {
                                 detail = GlassDetail.REFRACTION
@@ -117,7 +117,7 @@ internal fun GlassMotionPage() {
                             }, commit)
                     }
                     SettingsRule()
-                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.tint, keywords = "glass surface opacity") {
+                    SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.glass.tint, hint = L.settings.glass.tintHint, keywords = "glass surface opacity") {
                         GlassSlider(L.settings.glass.tint, draft.tint, LiquidGlass.MAX_TINT,
                             { L.settings.shell.percent(it) }, {
                                 detail = GlassDetail.TINT
@@ -146,7 +146,7 @@ internal fun GlassMotionPage() {
                 }
                 SettingsRule()
                 var trial by remember { mutableStateOf("SYSTEM") }
-                SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.tryMenu) {
+                SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.tryMenu, hint = L.settings.alpha.tryMenuHint) {
                     SettingsChoice(L.settings.alpha.tryMenu, trial, listOf("SYSTEM" to L.settings.eta.system,
                         "LIGHT" to L.settings.themeQuick.light, "DARK" to L.settings.themeQuick.dark)) { trial = it }
                 }

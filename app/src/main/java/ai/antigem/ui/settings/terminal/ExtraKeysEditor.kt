@@ -212,7 +212,7 @@ private fun LayoutStrip(draft: KeyDraft, prefs: AuthPreferences, writes: Corouti
                 TextButton({ shift(r, i, 1) }, enabled = !saving && r < rows.lastIndex) { Text(L.settings.extraKeys.moveDown) }
             }
         }
-        if (i >= 0 && rows.size > 1) SearchableSetting(SettingsSection.TERMINAL_KEYS, L.settings.terminal.moveKey) {
+        if (i >= 0 && rows.size > 1) SearchableSetting(SettingsSection.TERMINAL_KEYS, L.settings.terminal.moveKey, hint = L.settings.terminal.moveKeyHint) {
             SettingsChoice(L.settings.terminal.moveKey, r,
             rows.indices.map { it to L.settings.extraKeys.rowNumber(it + 1) }) { target ->
             if (!saving && target != r) {

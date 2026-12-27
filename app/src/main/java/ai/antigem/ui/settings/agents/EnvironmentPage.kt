@@ -171,7 +171,7 @@ private fun EnvironmentEditor(
         title = { Text(if (initial == null) L.settings.environment.add else L.settings.environment.edit) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                SearchableSetting(SettingsSection.ENVIRONMENT, L.settings.environment.scope, keywords = "global per agent") {
+                SearchableSetting(SettingsSection.ENVIRONMENT, L.settings.environment.scope, hint = L.settings.environment.scopeHint, keywords = "global per agent") {
                     // Anchor the popup to this dialog's window. The Settings overlay is behind it.
                     CompositionLocalProvider(LocalChatOverlays provides null) {
                         SettingsChoice(L.settings.environment.scope, scope, scopes) { if (!saving) scope = it }
