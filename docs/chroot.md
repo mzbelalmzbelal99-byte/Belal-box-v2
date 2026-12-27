@@ -19,11 +19,11 @@ what the Ubuntu chroot is, when it is worth it, every setting with the recommend
 2. [Should you use it?](#2-should-you-use-it)
 3. [What you need](#3-what-you-need)
 4. [Installing it: the setup page, step by step](#4-installing-it-the-setup-page-step-by-step)
-5. [Switching between Belal Box v2, the Ubuntu chroot and a server](#5-switching-between-antigem-the-ubuntu-chroot-and-a-server)
+5. [Switching between Belal Box v2, the Ubuntu chroot and a server](#5-switching-between-belal-box-v2-the-ubuntu-chroot-and-a-server)
 6. [The Ubuntu chroot page](#6-the-ubuntu-chroot-page)
 7. [Shared folders, phone storage and USB devices](#7-shared-folders-phone-storage-and-usb-devices)
 8. [Agents inside the chroot](#8-agents-inside-the-chroot)
-9. [Closing Belal Box v2: does the chroot keep running?](#9-closing-antigem-does-the-chroot-keep-running)
+9. [Closing Belal Box v2: does the chroot keep running?](#9-closing-belal-box-v2-does-the-chroot-keep-running)
 10. [Backup, restore and the clean image](#10-backup-restore-and-the-clean-image)
 11. [Risks and safety](#11-risks-and-safety)
 12. [How it works inside](#12-how-it-works-inside)
@@ -77,7 +77,7 @@ what the Ubuntu chroot is, when it is worth it, every setting with the recommend
 Choose **a server** when the phone itself is too weak or you want the agents to work while the phone is off.
 
 Both phone environments can be installed at the same time. One of them is in use; switching takes one tap
-([section 5](#5-switching-between-antigem-the-ubuntu-chroot-and-a-server)).
+([section 5](#5-switching-between-belal-box-v2-the-ubuntu-chroot-and-a-server)).
 
 ---
 
@@ -291,7 +291,7 @@ Set the password, and choose whether `sudo` asks for it.
 
 ### When Belal Box v2 exits
 
-See [section 9](#9-closing-antigem-does-the-chroot-keep-running).
+See [section 9](#9-closing-belal-box-v2-does-the-chroot-keep-running).
 
 ### Processes
 

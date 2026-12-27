@@ -168,10 +168,10 @@ sudo apt install -y nodejs
 Create the user (skip if you already have one) and make sure it can log in over SSH:
 
 ```bash
-sudo adduser antigem
+sudo adduser belalbox
 ```
 
-Everything below is done **as that user** (`su - antigem` or SSH in as `antigem`).
+Everything below is done **as that user** (`su - belalbox` or SSH in as `belalbox`).
 
 ---
 
@@ -186,7 +186,7 @@ You need Go. Use the version in `agy_ide_bridge/go.mod` (the `go` line) or newer
 
 ```bash
 git clone <this repository>
-cd antiGem/agy_ide_bridge
+cd Belal-box-v2/agy_ide_bridge
 
 # 64-bit Intel/AMD server (x86_64), the usual VPS:
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o agy_ide_bridge_linux_amd64 .
@@ -212,9 +212,9 @@ The app looks for the bridge at `~/.antigem/agy_ide_bridge` by default (`~` is t
 
 ```bash
 # from your PC
-ssh antigem@your.server 'mkdir -p ~/.antigem'
-scp agy_ide_bridge_linux_amd64 antigem@your.server:~/.antigem/agy_ide_bridge
-ssh antigem@your.server 'chmod +x ~/.antigem/agy_ide_bridge'
+ssh belalbox@your.server 'mkdir -p ~/.antigem'
+scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.antigem/agy_ide_bridge
+ssh belalbox@your.server 'chmod +x ~/.antigem/agy_ide_bridge'
 ```
 
 `chmod +x` is required: a file copied with `scp` is often not executable.
@@ -300,12 +300,12 @@ The app logs in over SSH to start and stop the bridge. A **private key** is bett
 On your PC (or on the phone with any SSH app):
 
 ```bash
-ssh-keygen -t ed25519 -f ~/.ssh/antigem_server -C "antigem-phone"
-ssh-copy-id -i ~/.ssh/antigem_server.pub antigem@your.server
-ssh -i ~/.ssh/antigem_server antigem@your.server        # must log in without a password
+ssh-keygen -t ed25519 -f ~/.ssh/belalbox_server -C "belalbox-phone"
+ssh-copy-id -i ~/.ssh/belalbox_server.pub belalbox@your.server
+ssh -i ~/.ssh/belalbox_server belalbox@your.server        # must log in without a password
 ```
 
-Then get the **private** key (`~/.ssh/antigem_server`, the file without `.pub`) to the phone: copy its text and use
+Then get the **private** key (`~/.ssh/belalbox_server`, the file without `.pub`) to the phone: copy its text and use
 *Paste key* in the app, or save the file on the phone and use *Choose key file*. Keep it private; delete it from
 shared places afterwards.
 
@@ -381,7 +381,7 @@ them, on the loopback.
 
 ### nginx
 
-Save as `/etc/nginx/conf.d/antigem.conf`, then `sudo nginx -t && sudo systemctl reload nginx`.
+Save as `/etc/nginx/conf.d/belalbox.conf`, then `sudo nginx -t && sudo systemctl reload nginx`.
 
 ```nginx
 map $http_upgrade $connection_upgrade { default upgrade; '' close; }
@@ -505,11 +505,11 @@ forward / a VPN.
 ## 8b. Second layer: a secret header checked by the proxy (recommended)
 
 The bridge's own token is one lock. This adds a second, independent one **in front** of it: the app adds a header such
-as `X-Belal Box v2-Key: <20 random characters>` to every request, and the reverse proxy closes the connection for any request
+as `X-BelalBox-Key: <20 random characters>` to every request, and the reverse proxy closes the connection for any request
 without exactly that value. A stranger who finds your sub-domains (certificate names are public) gets nothing from the
 bridge or from agy, even if one of them had a bug.
 
-1. In the app, **Settings > Servers > Proxy access header**: keep the name `X-Belal Box v2-Key` (letters, digits and dashes
+1. In the app, **Settings > Servers > Proxy access header**: set the name to `X-BelalBox-Key` (letters, digits and dashes
    only), tap **Generate** for the value, and tap **Copy nginx rule**. Leave the value empty to turn the feature off.
 2. Put the same value in the proxy, in **every** server block of the bridge **and** of the hub, on **every** port that
    reaches them (443, and 80 or 8081 if you serve them there too):
@@ -517,11 +517,11 @@ bridge or from agy, even if one of them had a bug.
    nginx (a `map` once in `http { }`, the `if` in each `server { }`):
 
    ```nginx
-   map $http_x_antigem_key $antigem_key_ok { default 0; "PASTE-THE-VALUE-HERE" 1; }
+   map $http_x_belalbox_key $belalbox_key_ok { default 0; "PASTE-THE-VALUE-HERE" 1; }
 
    server {
        server_name bridge.example.com;
-       if ($antigem_key_ok = 0) { return 444; }      # 444 = close the connection without an answer
+       if ($belalbox_key_ok = 0) { return 444; }      # 444 = close the connection without an answer
        ...
    }
    ```
@@ -529,7 +529,7 @@ bridge or from agy, even if one of them had a bug.
    Caddy (inside each site block):
 
    ```caddyfile
-   @nokey not header X-Belal Box v2-Key "PASTE-THE-VALUE-HERE"
+   @nokey not header X-BelalBox-Key "PASTE-THE-VALUE-HERE"
    abort @nokey
    ```
 
@@ -537,7 +537,7 @@ bridge or from agy, even if one of them had a bug.
 
    ```apache
    RewriteEngine On
-   RewriteCond %{HTTP:X-Belal Box v2-Key} !^PASTE-THE-VALUE-HERE$
+   RewriteCond %{HTTP:X-BelalBox-Key} !^PASTE-THE-VALUE-HERE$
    RewriteRule ^ - [F]
    ```
 3. Reload the proxy, then in the app tap **Test Bridge** and **Test Hub**: both send the header. If you set it in the app
@@ -719,8 +719,8 @@ The app never updates anything on the server. You update these yourself:
 * **The bridge** (after you update the app or the source): build the new binary (step 3.1), then in the app tap
   **Stop**, copy it over, **Start**:
   ```bash
-  scp agy_ide_bridge_linux_amd64 antigem@your.server:~/.antigem/agy_ide_bridge.new
-  ssh antigem@your.server 'chmod +x ~/.antigem/agy_ide_bridge.new && mv -f ~/.antigem/agy_ide_bridge.new ~/.antigem/agy_ide_bridge'
+  scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.antigem/agy_ide_bridge.new
+  ssh belalbox@your.server 'chmod +x ~/.antigem/agy_ide_bridge.new && mv -f ~/.antigem/agy_ide_bridge.new ~/.antigem/agy_ide_bridge'
   ```
   Copying to `.new` and then `mv` avoids "Text file busy" and half-written files. Tap **Restart server** (or **Start**)
   in the app afterwards. The app compares the bridge's version with its own on every launch and shows an
@@ -904,46 +904,46 @@ Apache: `403`. If you get `{"status":"ok",...}` the check is **not active** for 
 
 **2. A wrong value is refused too**
 ```bash
-curl -i -H "X-Belal Box v2-Key: not-the-value" https://bridge.example.com/api/health
+curl -i -H "X-BelalBox-Key: not-the-value" https://bridge.example.com/api/health
 ```
 Same expectation as above. If it answers, the proxy checks that the header exists, not its value.
 
 **3. The right value gets through**
 ```bash
-curl -i -H "X-Belal Box v2-Key: KEY" https://bridge.example.com/api/health
+curl -i -H "X-BelalBox-Key: KEY" https://bridge.example.com/api/health
 ```
 Expected: `200` and a small JSON with `"status":"ok"` and a `"version"`.
 
 **4. The token is required** (the bridge itself, behind the proxy)
 ```bash
-curl -i -H "X-Belal Box v2-Key: KEY" https://bridge.example.com/api/server/info
+curl -i -H "X-BelalBox-Key: KEY" https://bridge.example.com/api/server/info
 ```
 Expected: `401` (`unauthorized`). **If this answers 200, authentication is broken. Stop and fix it.**
 
 **5. A wrong token is refused**
 ```bash
-curl -i -H "X-Belal Box v2-Key: KEY" -H "x-agWRONGWRONG1_9qx: true" https://bridge.example.com/api/server/info
+curl -i -H "X-BelalBox-Key: KEY" -H "x-agWRONGWRONG1_9qx: true" https://bridge.example.com/api/server/info
 ```
 Expected: `401`.
 
 **6. The token in the URL is not accepted**
 ```bash
-curl -i -H "X-Belal Box v2-Key: KEY" "https://bridge.example.com/api/server/info?token=TOKEN"
+curl -i -H "X-BelalBox-Key: KEY" "https://bridge.example.com/api/server/info?token=TOKEN"
 ```
 Expected: `401`.
 
 **7. The right token works**
 ```bash
-curl -i -H "X-Belal Box v2-Key: KEY" -H "x-agTOKEN_9qx: true" https://bridge.example.com/api/server/info
+curl -i -H "X-BelalBox-Key: KEY" -H "x-agTOKEN_9qx: true" https://bridge.example.com/api/server/info
 ```
 Expected: `200` with `os`, `arch`, `home`. If it is `401` with the right token, the proxy removes headers with an
 underscore (nginx: `underscores_in_headers on;` in `http { }`).
 
 **8. The secret never comes back in an answer**
 ```bash
-curl -si -X OPTIONS -H "X-Belal Box v2-Key: KEY" https://bridge.example.com/anything
-curl -si -H "X-Belal Box v2-Key: KEY" https://bridge.example.com/api/file/read
-curl -si -H "X-Belal Box v2-Key: KEY" https://bridge.example.com/does-not-exist
+curl -si -X OPTIONS -H "X-BelalBox-Key: KEY" https://bridge.example.com/anything
+curl -si -H "X-BelalBox-Key: KEY" https://bridge.example.com/api/file/read
+curl -si -H "X-BelalBox-Key: KEY" https://bridge.example.com/does-not-exist
 ```
 Read all the response headers and bodies: the token (and `x-ag…_9qx`) must appear **nowhere**. An old bridge did leak it
 here, so check this on every bridge you run.
@@ -951,7 +951,7 @@ here, so check this on every bridge you run.
 **9. The hub**
 ```bash
 curl -i https://hub.example.com/                              # expected: no answer / 403 (no access header)
-curl -i -H "X-Belal Box v2-Key: KEY" https://hub.example.com/      # expected: 200, an HTML page (public by design)
+curl -i -H "X-BelalBox-Key: KEY" https://hub.example.com/      # expected: 200, an HTML page (public by design)
 ```
 `agy` itself refuses calls without the secret header; the app's **Test Hub** button and a real chat are the real test.
 
@@ -981,7 +981,7 @@ checking it.
 
 **14. The proxy really runs your file**
 ```bash
-sudo nginx -T | grep -n antigem_key        # your map and your checks must be in the loaded configuration
+sudo nginx -T | grep -n belalbox_key        # your map and your checks must be in the loaded configuration
 sudo systemctl status nginx                 # when did it last reload?
 ```
 

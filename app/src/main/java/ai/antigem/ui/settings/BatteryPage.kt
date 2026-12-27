@@ -64,12 +64,12 @@ internal fun BatteryPage(open: (SettingsSection) -> Unit) {
                 }
             }
             SettingsRule()
-            SearchableSetting(SettingsSection.BATTERY, L.settings.power.manual) {
+            SearchableSetting(SettingsSection.BATTERY, L.settings.power.manual,
+                hint = if (status.automatic) t.automaticActive else null) {
                 SettingsSwitch(t.manual, status.manual, { enable ->
                     WorkPower.setManual(enable)
                     if (enable && !WorkPower.manualHeld) Toast.makeText(context, t.failed, Toast.LENGTH_SHORT).show()
-                },
-                    hint = if (status.automatic) t.automaticActive else null)
+                })
             }
         }
         SettingsCardRow {

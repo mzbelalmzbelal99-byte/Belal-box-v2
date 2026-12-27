@@ -188,4 +188,4 @@ The expected path is `/data/data/io.mycoder/files/usr`. Substitute your own pack
 | The name changes but there is no second app | Set a distinct `--app-id` as well as `--app-name`. |
 | A later build uses the default ID or name | Pass the flags again on each build. |
 | Android reports an incompatible update or shared user | Use the signing key of the installed app, or choose a new ID for a separate installation. |
-| The bridge fails while another build is running | Compare the [port assignments](#6-running-next-to-the-real-antigem-on-one-phone). |
+| The bridge fails while another build is running | Compare the [port assignments](#6-running-next-to-the-real-belal-box-v2-on-one-phone). |

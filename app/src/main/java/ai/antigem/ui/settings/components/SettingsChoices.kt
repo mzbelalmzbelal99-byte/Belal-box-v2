@@ -45,7 +45,7 @@ internal fun SettingsSwitch(
     ) {
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(if (compact) 2.dp else 4.dp)) {
             Text(title, fontSize = if (compact) 14.sp else 16.sp, lineHeight = if (compact) 19.sp else 21.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium)
-            if (hint != null) Text(hint, fontSize = if (compact) 12.sp else 13.sp, lineHeight = if (compact) 16.sp else 18.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // The description itself is shown once, by SearchableSetting, for every control kind.
         }
         Switch(checked = checked, enabled = enabled, onCheckedChange = null)
     }
@@ -56,7 +56,16 @@ internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, S
     SettingsChoice(title, value, options, L.common.loading, onChoose)
 
 @Composable
-internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, String>>, fallback: String, onChoose: (T) -> Unit) {
+internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, String>>, fallback: String, onChoose: (T) -> Unit) =
+    SettingsChoiceRow(title, hint = null, value, options, fallback, onChoose)
+
+/** The same row with a one-line description under the title (Belal Box v2 option help). */
+@Composable
+internal fun <T> SettingsChoice(title: String, hint: String, value: T, options: List<Pair<T, String>>, onChoose: (T) -> Unit) =
+    SettingsChoiceRow(title, hint, value, options, L.common.loading, onChoose)
+
+@Composable
+private fun <T> SettingsChoiceRow(title: String, hint: String?, value: T, options: List<Pair<T, String>>, fallback: String, onChoose: (T) -> Unit) {
     val anchor = rememberChatAnchor(title)
     val visible = ai.antigem.ui.settings.LocalSettingsPresented.current
     val sheet = inSettingsPage() && options.size > 6
@@ -80,7 +89,13 @@ internal fun <T> SettingsChoice(title: String, value: T, options: List<Pair<T, S
         }.heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, Modifier.weight(1f).padding(end = 8.dp), fontSize = 16.sp, lineHeight = 21.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium)
+        Column(Modifier.weight(1f).padding(end = 8.dp)) {
+            Text(title, fontSize = 16.sp, lineHeight = 21.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium)
+            if (!hint.isNullOrBlank()) {
+                Text(hint, fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = 0.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         Row(Modifier.weight(1f, fill = false).chatAnchorValue(anchor), verticalAlignment = Alignment.CenterVertically) {
             Text(options.firstOrNull { it.first == value }?.second ?: fallback, Modifier.weight(1f, fill = false),
                 fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)

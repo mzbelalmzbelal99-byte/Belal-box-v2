@@ -72,7 +72,7 @@ internal fun SettingsSlider(
     title: String, value: Float, range: ClosedFloatingPointRange<Float>, steps: Int,
     format: (Float) -> String, onChange: (Float) -> Unit, onReset: (() -> Unit)? = null,
     onFinished: (() -> Unit)? = null, typography: Boolean = false, adjustment: Float? = null,
-    numericButtons: Boolean = false
+    numericButtons: Boolean = false, hint: String? = null
 ) {
     val c = MaterialTheme.colorScheme
     val fraction = ((value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
@@ -100,6 +100,10 @@ internal fun SettingsSlider(
                 color = c.primary, textAlign = androidx.compose.ui.text.style.TextAlign.End,
                 style = MaterialTheme.typography.bodyMedium.copy(fontFeatureSettings = "tnum"))
             if (onReset != null) TextButton(onClick = onReset) { Text(L.settings.dialog.reset) }
+        }
+        if (!hint.isNullOrBlank()) {
+            Text(hint, Modifier.padding(bottom = 2.dp), fontSize = 13.sp, lineHeight = 18.sp,
+                letterSpacing = 0.sp, color = c.onSurfaceVariant)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (typography || adjustment != null) adjust(false)

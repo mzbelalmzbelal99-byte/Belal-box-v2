@@ -533,9 +533,9 @@ private fun WebsitesCard(state: ReaManager.State, cardBg: Color, cardBorder: Bor
         if (!state.usable) Hint(L.settings.rea.installReaAndTheMcpLauncher)
         Hint(L.settings.rea.reaServersYouAlreadyAddedOnly)
 
-        SearchableSetting(SettingsSection.REA, L.settings.setup.browserConnection, keywords = "browser port devtools") {
-            SettingsSwitch(L.settings.setup.browserConnection, bridge.reaOn, { ReaManager.setBrowserConnection(context, it) },
-                hint = L.settings.rea.opensEndpointSoReaCanReach)
+        SearchableSetting(SettingsSection.REA, L.settings.setup.browserConnection,
+            hint = L.settings.rea.opensEndpointSoReaCanReach, keywords = "browser port devtools") {
+            SettingsSwitch(L.settings.setup.browserConnection, bridge.reaOn, { ReaManager.setBrowserConnection(context, it) })
         }
         Hint(L.settings.rea.browserConnectionPortPort(bridge.port))
         Surface(shape = RoundedCornerShape(10.dp), color = Amber.copy(alpha = 0.12f)) {

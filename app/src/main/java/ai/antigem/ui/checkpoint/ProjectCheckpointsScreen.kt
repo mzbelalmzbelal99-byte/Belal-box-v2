@@ -246,8 +246,10 @@ private fun ProjectCard(
     }
     SettingsCardRow {
         Column {
-            SettingsSwitch(p.name, switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists && p.isGit,
-                hint = p.path)
+            SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, p.name, hint = p.path,
+                keywords = "project repository path folder") {
+                SettingsSwitch(p.name, switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists && p.isGit)
+            }
             Spacer(Modifier.height(8.dp))
             FlowRow(Modifier.padding(horizontal = 16.dp)) {
                 Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(color))

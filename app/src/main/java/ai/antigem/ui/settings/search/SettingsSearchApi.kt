@@ -13,8 +13,11 @@ import ai.antigem.ui.settings.SettingsSection
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -27,6 +30,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import ai.antigem.ui.components.talkBackFocusMark
 
 /*
@@ -71,7 +75,18 @@ fun SearchableSetting(
     jarvis: String? = null,
     content: @Composable () -> Unit,
 ) {
-    Box(Modifier.searchTarget(section, title, page = page, keywords = keywords)) { content() }
+    // The row's one-line description: the same text the index reads at build time
+    // (it was never shown before). It sits under the control, above the card's divider.
+    Column(Modifier.searchTarget(section, title, page = page, keywords = keywords)) {
+        content()
+        if (!hint.isNullOrBlank()) {
+            Text(
+                hint, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = 0.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
 }
 
 /** A lazy owner resolves the stable key first. Only its mounted, placed control

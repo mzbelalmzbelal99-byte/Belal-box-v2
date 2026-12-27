@@ -155,7 +155,7 @@ await AntiGem.fs.mkdir(path) · delete(path, {recursive}?) · move(from, to)
 AntiGem.fs.url(path)             // URL for <img>, <video> or fetch, streamed natively
 await AntiGem.fs.pick({accept: 'image/*', multiple}?)   // native picker → [{name, path, size, type}], copied into data/imports/
 AntiGem.fs.url(path, {thumb: 320}) // a native JPEG thumbnail (photos, HEIC, video frames), cached: use it for grids
-await AntiGem.fs.pickFolder()        // AntiGem's file explorer → {path, access} | null (needs "pick" in the manifest)
+await AntiGem.fs.pickFolder()        // Belal Box v2's file explorer → {path, access} | null (needs "pick" in the manifest)
 await AntiGem.fs.folders()           // [{path, access, source: "own" | "shared" | "manifest" | "picked"}]
 await AntiGem.fs.forgetFolder(path?) // give back a picked folder
 

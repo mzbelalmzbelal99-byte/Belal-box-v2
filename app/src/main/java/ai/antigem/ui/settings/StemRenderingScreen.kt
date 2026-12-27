@@ -76,21 +76,12 @@ internal fun StemRenderingScreen(section: SettingsSection, open: (SettingsSectio
                         SettingsCardRow {
                             RenderComponent.entries.filter { it.fromBundle == bundled }.forEachIndexed { i, c ->
                                 if (i > 0) SettingsRule()
-                                val target = when (c) {
-                                    RenderComponent.CHEM -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.chemicalEquations)
-                                    RenderComponent.SMILES -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.moleculeStructures)
-                                    RenderComponent.FUNCTION_PLOT -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.functionPlots)
-                                    RenderComponent.JSXGRAPH -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.interactiveGeometry)
-                                    RenderComponent.MATTER -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.physicsSimulations)
-                                    RenderComponent.TIKZ -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.tikzCircuitsFigures)
-                                    RenderComponent.MERMAID -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.offlineMermaid)
-                                }
-                                Box(target) {
+                                SearchableSetting(SettingsSection.STEM_RENDERING, c.title,
+                                    hint = if (bundled && !installed) L.settings.stemRendering.libraryVersionNeedsTheBundle(c.library, c.version) else null) {
                                     SettingsSwitch(c.title, c in active, {
                                         format = c
                                         RenderBundle.setEnabled(c, it)
-                                    }, enabled = !bundled || installed,
-                                        hint = if (bundled && !installed) L.settings.stemRendering.libraryVersionNeedsTheBundle(c.library, c.version) else null)
+                                    }, enabled = !bundled || installed)
                                 }
                             }
                         }
