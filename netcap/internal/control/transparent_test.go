@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/service"
+	"belalbox/netcap/internal/service"
 )
 
 // connectApp opens a control channel to a fake app and runs it.

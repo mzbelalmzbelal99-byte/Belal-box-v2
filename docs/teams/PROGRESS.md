@@ -54,7 +54,7 @@ first when picking the work up.
 - Bridge: `go build ./...`, `go vet ./pkg/claude ./pkg/opencode`, `go test ./pkg/claude ./pkg/opencode` pass (new
   `pkg/claude/crew_test.go`, `TestCrewAgentsAndServerGoIntoTheConfig` incl. policies + permissions side by side).
   The bridge helper agent stopped without writing anything (interrupted turn); the port was done by hand.
-- App: `:app:compileDebugKotlin` OK; `TeamsPhase0Test` 8/8 pass; `:app:assembleDebug` installed on the phone (ai.antidev).
+- App: `:app:compileDebugKotlin` OK; `TeamsPhase0Test` 8/8 pass; `:app:assembleDebug` installed on the phone (ai.beldev2).
 - Phone (`/team/admin` via `adb forward tcp:18768 tcp:8768`, helper scripts in /tmp/teams_test/): one member per agent
   answered "[Name] …" (persona) and used `team_info` (state lines only the tool knows) — OpenCode 9 s, Codex 12 s,
   Claude (haiku) 8 s, Antigravity 19 s, DeepSeek Harness 27 s. `team_note` wrote Lin's MEMORY.md. A dsh session
@@ -71,7 +71,7 @@ first when picking the work up.
   start MainActivity, else the app talks to the old bridge ("unknown opencode endpoint").
 - DeepSeek Harness asks approval for MCP tools: `EngineSession.approveTeamTools()` answers team tool calls (dsh).
 - The local server cut a ~5 min HTTP call; long admin calls should poll in later tests.
-- Test data left on the phone (debug app): members Raj/Lin/Ola/Ava/Dee with 1 DM session each; `antigem_team` global
+- Test data left on the phone (debug app): members Raj/Lin/Ola/Ava/Dee with 1 DM session each; `Belal Box v2_team` global
   MCP entries in the debug app's Antigravity and dsh configs; `crew-s_…` agent in its OpenCode crew.json.
 
 ### Next
@@ -121,7 +121,7 @@ first when picking the work up.
 - Not yet: chat ⋮ "Continue with a member…" / "Make this chat X's" UI (core `adoptChat` exists), Needs-you sheet
   (DM approvals use the normal chat panel + notifications), "Start fresh now" by hand, fresh line shown in the chat.
 
-### Phone test (2026-12-05, ai.antidev)
+### Phone test (2026-12-05, ai.beldev2)
 - Empty chat → "or chat with a team member" faces → Raj → strip "New chat with Raj: your first message starts it" →
   first message runs in the core, the chat opens on screen, Raj answers in persona.
 - Raj did something in another topic (admin DM "codename BLUE FALCON", saved with `team_note`), then on screen
@@ -181,7 +181,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
   (lines with faces, markdown, digests, replies, long-press Reply / Copy, working row + Stop, queue strip, @ suggestions,
   holds dialog, side-chat banner).
 
-### Phone test (2026-12-05, ai.antidev)
+### Phone test (2026-12-05, ai.beldev2)
 - Team "Core" (lead Raj · Claude, Lin · Codex, Ola · OpenCode, Ava · Antigravity) made with `team_admin_create_team`:
   team chat created, People tab shows the team section with "Team chat ●".
 - `@all` → Raj (lead) first, then Lin, Ola, Ava, each one line, ~8 s per member; levels L2 for Raj, L1 for the rest.
@@ -334,7 +334,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Unit tests: TeamsPhase5Test (3).
 - Unit tests: 27/27 for Teams (Phases 0–5).
 
-### Phone test (2026-12-05, ai.antidev)
+### Phone test (2026-12-05, ai.beldev2)
 - Core chat: 👎 on Raj's "Tuesday.", "Tell Raj what was wrong" on "Blue." ("also say why you picked it"), 👍 on
   "Hello!" → `team_admin_feedback` listed all three → a plain DM to Raj ("what colour would you paint the office?") got
   them: Raj answered with a reason and saved ONE lesson ("When asked for a colour, always add a few words on why I picked
@@ -398,7 +398,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
   you, Settings → Teams → Morning summary. Admin tools `team_admin_routine_*`, `_held`, `_held_do`, `_company`.
 - Unit tests TeamsPhase6Test (3).
 
-### Phone test (2026-12-05, ai.antidev)
+### Phone test (2026-12-05, ai.beldev2)
 - Background: routine "Clock" (once, 14:06) for Raj; Belal Box v2 swiped from recents (process + service alive), screen
   off → ran at 14:06:05, posted "It is 14:06." once in "⏰ Raj · Routines"; next: none.
 - Missed: routine due 14:09, app force-stopped 14:06:47, started 14:09:32 → "missed while Belal Box v2 was closed", no run.
@@ -412,7 +412,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 ### Phase 6 leftovers
 - Not phone-tested: the Routines page and dialog by hand (made over adb), "Run a missed routine later" on, morning
   summary, low-power rules, Drop, 3 failures in a row.
-- Belal Box v2's service notification line "Teams: 2 working · 1 needs you" (02-runtime.md) not built: `AntiGemService.kt`
+- Belal Box v2's service notification line "Teams: 2 working · 1 needs you" (02-runtime.md) not built: `BelalBoxService.kt`
   is being changed by another session.
 - Test data on the phone: routines "Quiet check" and "Core open questions" (paused), "Clock" and "Missed test" (done).
 
@@ -422,9 +422,9 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - Templates pre-fill each member with the user's new-chat agent and **the agent's default model** (what the user
   already uses), not "strongest / fastest" (user, 2026-12-05: who picks models? → the user, nothing silent). Startup
   (Chief of staff + 2 teams) left out.
-- Export file: front matter + readable body + one ```` ```json antigem-team ```` block (`TeamPlan`), not YAML data.
+- Export file: front matter + readable body + one ```` ```json Belal Box v2-team ```` block (`TeamPlan`), not YAML data.
 - Jarvis gets Teams tools; Jarvis' own "teams" are **kept** (removing a working feature is the user's call).
-- Website: one draft page `antigem_website/src/content/docs/05-power-features/17-teams.md` (`draft: true`; Teams is
+- Website: one draft page `Belal Box v2_website/src/content/docs/05-power-features/17-teams.md` (`draft: true`; Teams is
   not released yet).
 
 ### Built
@@ -449,11 +449,11 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 - The system file picker showed "No items" in a folder that had files (Pictures/JarvisAvatarTest/edge): a picker
   quirk, not ours; the import filter is now `*/*` anyway (shared files often come with odd types).
 
-### Phone test (2026-12-05, ai.antidev)
+### Phone test (2026-12-05, ai.beldev2)
 - Template: New → From a template → chips Dev squad / Research desk / Review pair; members pre-set to the new-chat
   agent (Antigravity) and "Agent's default"; switched Ben and Vera to Claude Code → Create → team "Review pair" (lead
   Ben) with their faces; Ben answered in persona naming Vera.
-- Export: team ⋮ → Export team → dialog (Include memory and lessons off) → system picker → `Review-pair.antigem-team.md`
+- Export: team ⋮ → Export team → dialog (Include memory and lessons off) → system picker → `Review-pair.belalbox-team.md`
   (front matter, body, data block, no memory).
 - Import: Teams ⋮ → Import a team → the file (from Download) → review with taken names as Ben2 / Vera2, agents kept →
   Create → "Review pair 2", access edit. Then deleted again (team, Ben2, Vera2, the files).
@@ -471,7 +471,7 @@ Group, team and side chats use overlapping 60-line windows. The member activity 
 
 ## After Phase 7 (2026-12-05, user: "add those worth adding")
 - **Belal Box v2's own notification** gets "Teams: 2 working · 1 needs you" while members work or something waits on the
-  user (`TeamCore.statusLine`, observed in `AntiGemService.observeTeams`; only the text changes, only when it differs;
+  user (`TeamCore.statusLine`, observed in `BelalBoxService.observeTeams`; only the text changes, only when it differs;
   nothing shown when Teams is idle).
 - **Member chats in the chat list** show the member's face and "Raj · <title>" (`TeamCore.memberOfListedChat`, an
   in-memory map refreshed with the hidden-chat gate; other chats unchanged). Fixes the Phase 1 leftover "drawer rows

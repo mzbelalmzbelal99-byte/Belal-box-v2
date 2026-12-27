@@ -7,8 +7,8 @@ If you can’t run the app yourself, a detailed [issue](ISSUE_GUIDE.md) is the b
 ## Ways to help without code
 
 - **Report a bug or a crash:** read the [issue guide](ISSUE_GUIDE.md), then [open an issue](https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/issues/new/choose) with the matching template, and include what the template asks for (phone, Android version, app version, steps, logs).
-- **Translate the app:** translations live in [the language repository](https://github.com/antigem/antigem_languages), not here.
-- **Make a plugin, a mini app or a pet:** keep it in your own repository and list it in [antigem_plugins](https://github.com/antigem/antigem_plugins), [antigem_mini_apps](https://github.com/antigem/antigem_mini_apps) or [antigem_pets](https://github.com/antigem/antigem_pets) (each has a `community/README.md`).
+- **Translate the app:** translations live in `app/src/main/assets/i18n/` in this repository (`en.json` is the source language; `bn.json` shows the shape a language file has).
+- **Make a plugin, a mini app or a pet:** keep it in your own repository and describe it there; this repository takes contributions to the app itself.
 - **Improve the docs:** edit the pages under [docs/](docs/) or the [app guide](app-guide/README.md) and open a pull request.
 
 ## What we focus on
@@ -61,7 +61,7 @@ Either way, you are the author. Read every line before you submit it, and be rea
 
 **Build your branch, install it and run Belal Box v2 on your own physical device before opening a PR. No exceptions.** This includes draft PRs, one-line fixes and documentation changes. A build, an emulator run, an automated test or someone else’s test alone cannot satisfy this requirement.
 
-- Build and install a debug build (see *Building from source* in the [README](README.md#building-from-source)): `./gradlew installDebug`. It installs as **Belal Box v2 Dev** (`ai.antidev`), next to the release app.
+- Build and install a debug build (see *Building from source* in the [README](README.md#building-from-source)): `./gradlew installDebug`. It installs as **Belal Box v2 Dev** (`ai.beldev2`), next to the release app.
 - **Test on a real phone,** with the agent, setting or screen you changed, and the normal use around it. Say in the pull request which phone and Android version you used and what you tried.
 - **Bridge changes:** also run `go vet ./...` and `go test ./...` in `agy_ide_bridge/`.
 - **Check you didn't make things slower:** app start, chat scrolling, long chats.
@@ -101,4 +101,4 @@ By contributing, you agree that your contribution is licensed under the [GNU Gen
 
 ## Be kind
 
-Be respectful and patient with everyone: other contributors, people asking for help, and maintainers. Harassment or abuse gets you removed from the project's spaces. The full rules, and how to report a problem privately, are in our [Code of Conduct](https://github.com/antigem/.github/blob/main/CODE_OF_CONDUCT.md).
+Be respectful and patient with everyone: other contributors, people asking for help, and maintainers. Harassment or abuse gets you removed from the project's spaces. The full rules, and how to report a problem privately, are in our Code of Conduct — open an issue to reach the maintainers.

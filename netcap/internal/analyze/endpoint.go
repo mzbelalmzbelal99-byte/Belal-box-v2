@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"antigem/netcap/internal/flow"
+	"belalbox/netcap/internal/flow"
 )
 
 var (

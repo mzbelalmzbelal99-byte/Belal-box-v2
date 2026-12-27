@@ -17,17 +17,17 @@ import (
 	"sync"
 	"time"
 
-	"antigem/netcap/internal/analyze"
-	"antigem/netcap/internal/apis"
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/intercept"
-	"antigem/netcap/internal/netsim"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/resolve"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/script"
-	"antigem/netcap/internal/store"
-	"antigem/netcap/internal/tlsx"
+	"belalbox/netcap/internal/analyze"
+	"belalbox/netcap/internal/apis"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/intercept"
+	"belalbox/netcap/internal/netsim"
+	"belalbox/netcap/internal/query"
+	"belalbox/netcap/internal/resolve"
+	"belalbox/netcap/internal/rules"
+	"belalbox/netcap/internal/script"
+	"belalbox/netcap/internal/store"
+	"belalbox/netcap/internal/tlsx"
 )
 
 // Platform is what the device side provides (Android: the app over the control socket). Nil on a PC.
@@ -64,7 +64,7 @@ type Options struct {
 	// Resolver looks up names for the engine's own connections (nil = resolve.Default, whose servers the control
 	// channel sets).
 	Resolver *resolve.Resolver
-	// APIsDir is the APIs tab's folder (default: "apis" next to DataDir, i.e. ~/.antigem/apis).
+	// APIsDir is the APIs tab's folder (default: "apis" next to DataDir, i.e. ~/.belalbox/apis).
 	APIsDir string
 	// Version of the engine (shown by the GUI).
 	Version string

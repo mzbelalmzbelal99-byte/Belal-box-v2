@@ -1,10 +1,10 @@
-#!/data/data/ai.antigem/files/usr/bin/bash
+#!/data/data/ai.belalv2/files/usr/bin/bash
 # If invoked by a different shell or missing shebang interpreter, auto-detect and switch to bash
 if [ -z "${BASH_VERSION:-}" ]; then
     if [ -n "${PREFIX:-}" ] && [ -x "$PREFIX/bin/bash" ]; then
         exec "$PREFIX/bin/bash" "$0" "$@"
-    elif [ -x "/data/data/ai.antigem/files/usr/bin/bash" ]; then
-        exec "/data/data/ai.antigem/files/usr/bin/bash" "$0" "$@"
+    elif [ -x "/data/data/ai.belalv2/files/usr/bin/bash" ]; then
+        exec "/data/data/ai.belalv2/files/usr/bin/bash" "$0" "$@"
     elif command -v bash >/dev/null 2>&1; then
         exec bash "$0" "$@"
     fi
@@ -15,11 +15,11 @@ fi
 #
 # Usage: backup_bootstrap [--include-secrets] [output.zip | output-folder]
 #   --include-secrets  also back up SSH keys, sign-ins (agent and GitHub logins) and shell history
-#   output-folder      save bootrapz_<time>.zip in this folder (default: Download/Antigem/backups)
+#   output-folder      save bootrapz_<time>.zip in this folder (default: Download/Belal Box v2/backups)
 #
 # The zip is written as <output>.partial, tested entry by entry (unzip -t), and only then renamed to <output>:
 # a file named *.zip in the backups folder is always a complete, readable backup. Restore it in Belal Box v2's
-# installer ("From a ZIP file"); a backup made in the com.termux app is rewritten for ai.antigem there.
+# installer ("From a ZIP file"); a backup made in the com.termux app is rewritten for ai.belalv2 there.
 # Works in both apps: paths come from $PREFIX/$HOME, else from where this script is installed.
 # ==============================================================================
 set -euo pipefail
@@ -39,7 +39,7 @@ for arg in "$@"; do
     esac
 done
 
-BACKUP_DIR="/sdcard/Download/Antigem/backups"
+BACKUP_DIR="/sdcard/Download/Belal Box v2/backups"
 TIMESTAMP="$(date +"%Y-%m-%d-%H-%M-%S")"
 OUTPUT_ZIP="${OUTPUT_ZIP:-${BACKUP_DIR}/bootrapz_${TIMESTAMP}.zip}"
 # a folder (the one picked in Settings → Backups): the backup gets its usual name in it
@@ -122,11 +122,11 @@ if [ "$INCLUDE_SECRETS" != 1 ]; then
         # Belal Box v2's own keys: ADB key, bridge token, root-exec key, provider API keys
         "home/.android/adbkey"
         "home/.android/adbkey.pub"
-        "home/.antigem_bridge/csrf_token.txt"
-        "home/.antigem_bridge/phone_tools_key.txt"
-        "home/.antigem_bridge/opencode/custom_providers.json"
-        "home/.antigem_bridge/opencode/opencode.json"
-        "home/.config/antigem/device-access"
+        "home/.belalbox_bridge/csrf_token.txt"
+        "home/.belalbox_bridge/phone_tools_key.txt"
+        "home/.belalbox_bridge/opencode/custom_providers.json"
+        "home/.belalbox_bridge/opencode/opencode.json"
+        "home/.config/belalbox/device-access"
         "home/.claude/agy_providers*.json"
         "home/.claude/agy_providers/*.settings.json"
         # agent configs with this phone's tools key (X-Device-Id) in their MCP entries

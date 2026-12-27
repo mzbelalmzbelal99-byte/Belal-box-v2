@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-const store = ".antigem_bridge/storage"
+const store = ".belalbox_bridge/storage"
 
 type Sample struct{ Time, Bytes int64 }
 type baseline struct {
@@ -32,7 +32,7 @@ func (h *Host) state() (*os.Root, error) {
 	if e != nil {
 		return nil, e
 	}
-	for _, dir := range []string{".antigem_bridge", store} {
+	for _, dir := range []string{".belalbox_bridge", store} {
 		if e = r.Mkdir(dir, 0700); e != nil && !errors.Is(e, os.ErrExist) {
 			r.Close()
 			return nil, e

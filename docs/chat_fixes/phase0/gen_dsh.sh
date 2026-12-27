@@ -1,13 +1,13 @@
 #!/bin/bash
 # Builds the DeepSeek Harness test chat through the dev app's bridge (adb forward tcp:18238 → 1238), like the app does.
-H="x-ag$(cat /tmp/.antidev_tok)_9qx: 1"; B=http://127.0.0.1:18238/api/dsh
+H="x-ag$(cat /tmp/.beldev2_tok)_9qx: 1"; B=http://127.0.0.1:18238/api/dsh
 LOG=/tmp/phonescripts/gen_dsh.log
 ID=$(cat /tmp/phonescripts/gen_dsh.id 2>/dev/null)
 post() { curl -s -m ${3:-120} -H "$H" -H 'Content-Type: application/json' --data "$2" "$B$1"; }
 if [ -z "$ID" ]; then
   ID="session-$(uuidgen | tr A-Z a-z)"; echo $ID > /tmp/phonescripts/gen_dsh.id
   post /start '{}' 300 >> $LOG; echo >> $LOG
-  post /rpc "{\"method\":\"session/working-directory/set\",\"params\":{\"sessionId\":\"$ID\",\"path\":\"/data/user/0/ai.antidev/files/home/projects/perftest\"}}" >> $LOG; echo >> $LOG
+  post /rpc "{\"method\":\"session/working-directory/set\",\"params\":{\"sessionId\":\"$ID\",\"path\":\"/data/user/0/ai.beldev2/files/home/projects/perftest\"}}" >> $LOG; echo >> $LOG
   post /approvals "{\"session_id\":\"$ID\",\"mode\":\"full\"}" >> $LOG; echo >> $LOG
 fi
 n=0

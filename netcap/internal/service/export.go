@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/redact"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/query"
+	"belalbox/netcap/internal/redact"
+	"belalbox/netcap/internal/view"
 )
 
 type mirrorItem struct {
@@ -405,7 +405,7 @@ func (s *Service) har(sess *Session, flows []*flow.Flow, secrets bool) map[strin
 		}
 		entries = append(entries, e)
 	}
-	return map[string]any{"log": map[string]any{"version": "1.2", "creator": map[string]string{"name": "AntiGem Network Interceptor", "version": "1"},
+	return map[string]any{"log": map[string]any{"version": "1.2", "creator": map[string]string{"name": "BelalBox Network Interceptor", "version": "1"},
 		"entries": entries}}
 }
 

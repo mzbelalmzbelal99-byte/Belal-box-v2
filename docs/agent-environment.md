@@ -9,9 +9,9 @@ This document explains **where** and **how** the agents execute, based on the ar
 
 | Component | Role | Typical location |
 |-----------|------|------------------|
-| **Android App** | Provides the UI (chat, editor, terminal, settings) and manages user sessions. | Installed as `ai.antigem` (or a custom package name). |
+| **Android App** | Provides the UI (chat, editor, terminal, settings) and manages user sessions. | Installed as `ai.belalv2` (or a custom package name). |
 | **Go Bridge (`agy_ide_bridge`)** | Acts as a middleware that starts agent processes, relays their output, and exposes tools via MCP. | Compiled into the APK; runs in the background when an agent is active. |
-| **Termux Environment** | Supplies a full Linux userland (`pkg`, `bash`, `python`, `node`, `git`, etc.). | `/data/data/ai.antigem/files/usr` (inside the app’s private storage). |
+| **Termux Environment** | Supplies a full Linux userland (`pkg`, `bash`, `python`, `node`, `git`, etc.). | `/data/data/ai.belalv2/files/usr` (inside the app’s private storage). |
 | **Agent CLIs** | Actual coding assistants (`agy`, `claude`, `codex`, `dsh`, `opencode`). | Installed in the Termux environment under `~/.local/bin`. |
 | **MCP Servers** | Provide tools such as Android automation, network capture, file system access, notes, etc. | Launched on demand by the bridge; communicate via stdio or HTTP. |
 
@@ -78,7 +78,7 @@ Adding a new agent only requires:
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | Agent never starts | Missing API key or network error. | Verify the key in **Settings → Agents** and check the bridge log. |
-| Tools not available | MCP server failed to launch. | Inspect the bridge log (`~/.antigem/bridge.log`) for error messages. |
+| Tools not available | MCP server failed to launch. | Inspect the bridge log (`~/.belalbox/bridge.log`) for error messages. |
 | Slow response | Large context or high latency. | Reduce the prompt size or switch to a faster model. |
 
 ---

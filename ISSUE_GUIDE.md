@@ -22,7 +22,7 @@ Please don’t use another form to request a new feature. Thanks for helping us 
 - **A question** ("How do I…?", "Why does…?") is not an issue. Look in the [docs](docs/) and the [app guide](app-guide/README.md) first; if you still need help, open an issue and say clearly that it is a question.
 - **Read the docs first.** The [guides](docs/) explain every screen and setting, and the [app guide](app-guide/README.md) covers the common problems.
 - **File and permission bugs** usually belong in a normal issue. If someone could use the details to access private data or act without permission, [report it privately](SECURITY.md). The guide gives examples of both.
-- **A translation** goes to [the language repository](https://github.com/antigem/antigem_languages). A **plugin, mini app or pet** goes to its own repository.
+- **A translation** goes to `app/src/main/assets/i18n/` in this repository. A **plugin, mini app or pet** goes to its own repository.
 
 ## 2. Check before you write
 

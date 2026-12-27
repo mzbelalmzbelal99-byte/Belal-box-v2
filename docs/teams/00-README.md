@@ -5,7 +5,7 @@ model + thinking level, a memory, notes about colleagues, and a life log. Member
 in groups and team chats, talk to each other, hand each other tasks, and slowly grow from what happens. Members can run
 on Claude Code, Codex, OpenCode, Antigravity or DeepSeek Harness, mixed freely.
 
-Android app first. The VS Code extension keeps its Crew (antigem-vscode/docs/crew/) until this design has been used on
+Android app first. The VS Code extension keeps its Crew (BelalBox-vscode/docs/crew/) until this design has been used on
 the phone; then it moves to this design.
 
 ## Read in this order
@@ -70,9 +70,9 @@ at, silently** (06-notifications.md).
 
 | From | What |
 |---|---|
-| Belal Box v2 app | `JarvisTasks` screenless chats for all agents, agent health states, `effortLevelsFor`, `AttentionHub` + bridge attention feed, `AgentNotifier` patterns, `AntiGemService`, the local MCP server, pets (`PetPreview`, `PetSim`, `PetAttentionEffects`, glance panel), `HomeLinks`, i18n `L`, A11y helpers |
-| VS Code Crew (antigem-vscode/docs/crew) | the verified per-agent setup table (ENGINES.md), bridge `CrewSpawn` + OpenCode crew handler (to port), brief / report formats, loop guards, outward-action rules, memory file format |
-| OpenMausBot (studied 2026-12-05 at 9105c89f6, notes in antigem-vscode/docs/crew/OPENMAUSBOT_NOTES.md) | ideas: provenance labels, ACK-free reports, check before done, dependency-aware tasks (`needs`), engine unavailability as data with fix hints, quiet 👎 feedback, nightly "dream" reflection (about the user only there) |
+| Belal Box v2 app | `JarvisTasks` screenless chats for all agents, agent health states, `effortLevelsFor`, `AttentionHub` + bridge attention feed, `AgentNotifier` patterns, `BelalBoxService`, the local MCP server, pets (`PetPreview`, `PetSim`, `PetAttentionEffects`, glance panel), `HomeLinks`, i18n `L`, A11y helpers |
+| VS Code Crew (BelalBox-vscode/docs/crew) | the verified per-agent setup table (ENGINES.md), bridge `CrewSpawn` + OpenCode crew handler (to port), brief / report formats, loop guards, outward-action rules, memory file format |
+| OpenMausBot (studied 2026-12-05 at 9105c89f6, notes in BelalBox-vscode/docs/crew/OPENMAUSBOT_NOTES.md) | ideas: provenance labels, ACK-free reports, check before done, dependency-aware tasks (`needs`), engine unavailability as data with fix hints, quiet 👎 feedback, nightly "dream" reflection (about the user only there) |
 | New here | person model with life log continuity, single mailbox engine, one Task entity, org-routed work, growth of Self and relationships, talk vs work models, noise levels with who-asked / being-there rules, pets as faces and messenger |
 
 ## Noticed while studying (not part of Teams, not changed)

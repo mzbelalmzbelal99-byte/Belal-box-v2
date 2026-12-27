@@ -209,12 +209,12 @@ The settings row badge displays `<N> skills · <M> plugins`. Tapping it opens th
 - **Backup Linux Environment Card**:
   - Title: **Linux environment** (*"Installed packages, binaries and your home folder"*)
   - Description: *"A full, portable copy of the Linux system (/usr) and $HOME dotfiles. Sockets, caches and auth tokens are left out."*
-  - Saves to: `Download/Antigem/backups/bootrapz_<time>.zip`
+  - Saves to: `Download/Belal Box v2/backups/bootrapz_<time>.zip`
   - Button: **Back up environment**
 - **Backup Chats & Credentials Card**:
   - Title: **Chats & credentials** (*"Conversations, transcripts, skills and login"*)
   - Description: *"Archives your ~/.gemini folder: chat history databases, transcripts, summaries, custom skills and the auth token. Can be password-protected."*
-  - Saves to: `Download/Antigem/backups/agy_chats_backup_<time>.zip`
+  - Saves to: `Download/Belal Box v2/backups/agy_chats_backup_<time>.zip`
   - Note: *"Includes your login token. Don't share this file: anyone who has it can sign in as you."*
   - Button: **Back up chats**
   - Password Dialog: Titled **"Back up chats"** with input **"Encryption Password (Optional)"** (*"Optionally enter a password to encrypt your backup zip archive. Leave empty for an unencrypted standard zip."*) and warning note *"Don't share this file: anyone who has it can sign in as you."*.
@@ -460,7 +460,7 @@ Allows AI agents to interact with your phone's Android operating system (inspect
 Bridges Android hardware capabilities (battery level, camera, clipboard, notifications, vibrate, location) to command-line shell scripts.
 ### Modes (one at a time):
 1. **Built-in** (Default, *No app needed*): Belal Box v2 handles clipboard, toast, torch, vibration, text to speech, battery, volume and notifications. Other commands (location, camera, sensors, SMS, …) say they need Belal Box v2's Termux:API app.
-2. **Belal Box v2's Termux:API app**: every `termux-*` command goes to the app (`ai.antigem.api`, built for Belal Box v2 and sharing its Linux user). It can be chosen once the app is installed; if it is removed later, the commands say so until it is installed again or Built-in is chosen.
+2. **Belal Box v2's Termux:API app**: every `termux-*` command goes to the app (`ai.belalbox.api`, built for Belal Box v2 and sharing its Linux user). It can be chosen once the app is installed; if it is removed later, the commands say so until it is installed again or Built-in is chosen.
 ### Status:
 - **termux-api package**: the `termux-*` commands themselves. Belal Box v2 installs it during setup (or on the next start of an older install); **Install** runs `pkg install termux-api` when it is missing.
 - **Belal Box v2's Termux:API app**: installed or not; **Get the app** opens its releases page.

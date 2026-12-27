@@ -14,11 +14,11 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/script"
-	"antigem/netcap/internal/store"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/query"
+	"belalbox/netcap/internal/rules"
+	"belalbox/netcap/internal/script"
+	"belalbox/netcap/internal/store"
 )
 
 // External hooks are separate programs (any language) that see traffic as JSON lines over a WebSocket at

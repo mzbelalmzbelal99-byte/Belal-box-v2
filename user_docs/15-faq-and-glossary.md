@@ -10,7 +10,7 @@ This guide answers the most frequently asked questions about Belal Box v2 and pr
 **A:** Yes, for local coding and terminal tasks! The built-in Linux environment, code editor, terminal, file manager, and notes work 100% offline. If you want AI assistance while offline, you can connect Belal Box v2 to an offline local model (e.g. Ollama running on your local network) using OpenCode. Cloud models require an active internet connection.
 
 ### Q: Where are my code files actually stored on my phone?
-**A:** Your files live in Belal Box v2’s secure internal storage directory (`/data/user/0/ai.antigem/files/home/antigem` or `~/projects`). You can also link Belal Box v2 directly to your phone's public `Downloads` or `Documents` folder by running `termux-setup-storage` in the terminal.
+**A:** Your files live in Belal Box v2’s secure internal storage directory (`/data/user/0/ai.belalv2/files/home/Belal Box v2` or `~/projects`). You can also link Belal Box v2 directly to your phone's public `Downloads` or `Documents` folder by running `termux-setup-storage` in the terminal.
 
 ### Q: Will Belal Box v2 drain my phone's battery?
 **A:** Normal chatting, editing code, and browsing use very little battery—comparable to reading a web page. However, running heavy build scripts (like compiling C++ or building large projects) will use more CPU power. If battery life is a concern, use **Remote Server Mode** (see [Guide 12](12-server-mode-and-remote-access.md)) to let your computer do the heavy lifting while your phone stays cool.
@@ -37,7 +37,7 @@ Here is what all the technical terms in the app mean in plain, everyday language
 - **Rootfs / PRoot**: A self-contained Linux file system that runs on your Android phone without needing to root or hack your device.
 - **Termux**: The open-source Android terminal emulator environment upon which Belal Box v2’s shell is built.
 - **MCP (Model Context Protocol)**: An open standard that lets AI models plug into external tools, databases, web browsers, and device sensors.
-- **Trajectory (`.antigem`)**: The complete history of an AI conversation, including all thoughts, tool calls, command outputs, and user prompts, saved into an interactive replay file.
+- **Trajectory (`.belalbox`)**: The complete history of an AI conversation, including all thoughts, tool calls, command outputs, and user prompts, saved into an interactive replay file.
 - **Tmux**: A terminal utility that keeps your terminal tabs running in the background even if you close the app or switch screens.
 - **SSH (Secure Shell)**: A secure network protocol used to log in and run commands on an external computer over the network.
 - **ADB (Android Debug Bridge)**: A tool used to communicate with, test, and install apps on Android devices over USB or Wi-Fi.

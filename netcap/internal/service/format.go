@@ -7,9 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/redact"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/redact"
+	"belalbox/netcap/internal/view"
 )
 
 // Size formats bytes as 312, 1.1k, 14.2k, 3.4M.
@@ -87,7 +87,7 @@ func RowText(f *flow.Flow, count int, showApp, secrets bool) string {
 		case flow.TLSPassthrough:
 			b.WriteString("not decrypted (passthrough)")
 		case flow.TLSUntrusted:
-			b.WriteString("not decrypted: the app does not trust the AntiGem certificate")
+			b.WriteString("not decrypted: the app does not trust the BelalBox certificate")
 		default:
 			b.WriteString("TLS failed")
 		}

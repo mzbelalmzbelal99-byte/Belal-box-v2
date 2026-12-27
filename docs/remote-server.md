@@ -208,13 +208,13 @@ bridge ("matches the app" in green).
 
 ### 3.2 Copy it to the default location
 
-The app looks for the bridge at `~/.antigem/agy_ide_bridge` by default (`~` is the SSH user's home).
+The app looks for the bridge at `~/.belalbox/agy_ide_bridge` by default (`~` is the SSH user's home).
 
 ```bash
 # from your PC
-ssh belalbox@your.server 'mkdir -p ~/.antigem'
-scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.antigem/agy_ide_bridge
-ssh belalbox@your.server 'chmod +x ~/.antigem/agy_ide_bridge'
+ssh belalbox@your.server 'mkdir -p ~/.belalbox'
+scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.belalbox/agy_ide_bridge
+ssh belalbox@your.server 'chmod +x ~/.belalbox/agy_ide_bridge'
 ```
 
 `chmod +x` is required: a file copied with `scp` is often not executable.
@@ -222,7 +222,7 @@ ssh belalbox@your.server 'chmod +x ~/.antigem/agy_ide_bridge'
 ### 3.3 Check it
 
 ```bash
-~/.antigem/agy_ide_bridge --help
+~/.belalbox/agy_ide_bridge --help
 ```
 
 You should see the list of flags. If you see `cannot execute binary file` you copied the wrong CPU build (compare
@@ -285,7 +285,7 @@ else, find it with `command -v claude` and put that path in the app.
 ### Quick check of everything
 
 ```bash
-ls -l ~/.antigem/agy_ide_bridge ~/.local/bin/agy ~/.local/bin/claude
+ls -l ~/.belalbox/agy_ide_bridge ~/.local/bin/agy ~/.local/bin/claude
 ```
 
 The bridge must exist and have an `x` in the permissions. `agy` and `claude` can also be installed later from the app
@@ -345,7 +345,7 @@ The rest of section 6 is about **Server mode**.
 | Bridge | **1234** | REST + WebSocket: files, git, chats relay, Claude, plugins |
 | Hub (`agy`) | **1235** | gRPC over HTTP/2: Antigravity chats |
 
-Belal Box v2 (`ai.antigem`) uses **1236 / 1237** by default; the old `com.termux` build used 1234 / 1235. The app shows the numbers under the address boxes and as placeholders in *Ports on the
+Belal Box v2 (`ai.belalv2`) uses **1236 / 1237** by default; the old `com.termux` build used 1234 / 1235. The app shows the numbers under the address boxes and as placeholders in *Ports on the
 server*. Use those numbers wherever this guide says 1234 / 1235.
 
 How the app starts the services depends on the address you type:
@@ -605,10 +605,10 @@ Open **Settings > Servers**.
 
    | Field | Default | Meaning |
    |---|---|---|
-   | Bridge binary on the server | `~/.antigem/agy_ide_bridge` | where you copied the bridge (step 3) |
+   | Bridge binary on the server | `~/.belalbox/agy_ide_bridge` | where you copied the bridge (step 3) |
    | agy binary on the server | `~/.local/bin/agy` | your Antigravity CLI (step 4) |
    | claude binary on the server | `~/.local/bin/claude` | your Claude Code CLI (step 4) |
-   | Bridge folder (in the server home) | `.antigem` | the bridge's folder; its log is `<folder>/bridge.log`. Changing it moves the default bridge path with it |
+   | Bridge folder (in the server home) | `.belalbox` | the bridge's folder; its log is `<folder>/bridge.log`. Changing it moves the default bridge path with it |
 
    `~` means the SSH user's home on the server. The agy path is only used when Antigravity is enabled in the app, and the
    claude path only when Claude Code is enabled. If an agent file does not exist at its path, the bridge still starts and
@@ -636,7 +636,7 @@ servers.
 
 ## 10. First start and sign-in
 
-After **Reopen** the app connects over SSH and starts the bridge in a tmux session named `antigem-bridge`.
+After **Reopen** the app connects over SSH and starts the bridge in a tmux session named `Belal Box v2-bridge`.
 **Settings > Servers > Server control** shows the state, the SSH connection, the tunnels and the server log. You can
 also use **Start**, **Restart** and **Stop** there.
 
@@ -719,8 +719,8 @@ The app never updates anything on the server. You update these yourself:
 * **The bridge** (after you update the app or the source): build the new binary (step 3.1), then in the app tap
   **Stop**, copy it over, **Start**:
   ```bash
-  scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.antigem/agy_ide_bridge.new
-  ssh belalbox@your.server 'chmod +x ~/.antigem/agy_ide_bridge.new && mv -f ~/.antigem/agy_ide_bridge.new ~/.antigem/agy_ide_bridge'
+  scp agy_ide_bridge_linux_amd64 belalbox@your.server:~/.belalbox/agy_ide_bridge.new
+  ssh belalbox@your.server 'chmod +x ~/.belalbox/agy_ide_bridge.new && mv -f ~/.belalbox/agy_ide_bridge.new ~/.belalbox/agy_ide_bridge'
   ```
   Copying to `.new` and then `mv` avoids "Text file busy" and half-written files. Tap **Restart server** (or **Start**)
   in the app afterwards. The app compares the bridge's version with its own on every launch and shows an
@@ -740,8 +740,8 @@ Work from the bottom up. Each layer must work before the next one can.
 | # | Check | Where | Expected |
 |---|---|---|---|
 | 1 | **Test SSH** in the app | phone | "SSH works" |
-| 2 | binary is there | server: `ls -l ~/.antigem/agy_ide_bridge` | has `x`, right CPU |
-| 3 | bridge is running | server: `tmux ls` | session `antigem-bridge` |
+| 2 | binary is there | server: `ls -l ~/.belalbox/agy_ide_bridge` | has `x`, right CPU |
+| 3 | bridge is running | server: `tmux ls` | session `Belal Box v2-bridge` |
 | 4 | bridge answers locally | server: `curl -s http://127.0.0.1:1234/api/health` | `{"status":"ok",…}` |
 | 5 | ports are open locally | server: `ss -ltnp \| grep -E '1234\|1235'` | both listening |
 | 6 | proxy reaches it | anywhere: `curl -s https://bridge.example.com/api/health` | same JSON |
@@ -753,8 +753,8 @@ If step 4 works but 6 does not, the problem is DNS, the firewall, TLS or the pro
 ### 14.2 Logs
 
 * **In the app:** Settings > Servers > Server control > **Server log** (Refresh to update).
-* **On the server:** `tail -f ~/.antigem/bridge.log` (or `<Bridge folder>/bridge.log`).
-* **Live:** `tmux attach -t antigem-bridge` (leave with `Ctrl-b` then `d`, never `Ctrl-c`, which stops the bridge).
+* **On the server:** `tail -f ~/.belalbox/bridge.log` (or `<Bridge folder>/bridge.log`).
+* **Live:** `tmux attach -t Belal Box v2-bridge` (leave with `Ctrl-b` then `d`, never `Ctrl-c`, which stops the bridge).
 * **nginx:** `/var/log/nginx/error.log` and `access.log`. **sshd:** `journalctl -u ssh` (or `sshd`).
 
 ### 14.3 Messages and what to do
@@ -762,7 +762,7 @@ If step 4 works but 6 does not, the problem is DNS, the firewall, TLS or the pro
 | What the app says | Cause and fix |
 |---|---|
 | *The bridge is not on the server. Copy agy_ide_bridge_linux_… there yourself* | The file is missing at the configured path. Do step 3 (or fix the path in Advanced). |
-| *The bridge on the server is not executable* | `chmod +x ~/.antigem/agy_ide_bridge` |
+| *The bridge on the server is not executable* | `chmod +x ~/.belalbox/agy_ide_bridge` |
 | *The bridge path on the server is a folder* | The path points to a directory; point it at the file. |
 | Settings > Agents: *agy was not found on the server* | Tap **Install agy**, or run the installer from step 4 on the server. If it is installed elsewhere, set *agy binary on the server*. |
 | Settings > Agents: *The bridge is older than the app (no agy support)* | Update the bridge (step 13). |
@@ -770,7 +770,7 @@ If step 4 works but 6 does not, the problem is DNS, the firewall, TLS or the pro
 | *The bridge stopped right after it was started* + last log lines | It crashed. Read the lines. Common: port already in use, cannot write the `agy` file, wrong CPU. |
 | *The bridge did not come up on the server in time* | Slow server or hung start; read the log, then Restart. |
 | *The bridge is running on the server but the app cannot reach https://…* | The bridge is fine; the path from the phone is not. Check DNS, firewall, certificate and the proxy (`curl` from your PC). Start does not kill it; Restart does. |
-| *The bridge is still running on the server after the stop request* | Something keeps it alive. `pgrep -af agy_ide_bridge`, then `kill` it, or `tmux kill-session -t antigem-bridge`. |
+| *The bridge is still running on the server after the stop request* | Something keeps it alive. `pgrep -af agy_ide_bridge`, then `kill` it, or `tmux kill-session -t Belal Box v2-bridge`. |
 | *Could not stop the bridge: SSH is not connected* | Fix SSH first (Test SSH), then Stop again. |
 | *SSH login failed* | Wrong user, password or key (or passphrase). Try the same login from a PC. |
 | *SSH connection timed out / refused* | Wrong host or port, firewall, or sshd not running. |
@@ -789,7 +789,7 @@ If the log says `address already in use`, something else holds the port (often a
 ```bash
 ss -ltnp | grep -E '1234|1235'          # who holds it
 pgrep -af agy_ide_bridge                # old bridges
-tmux kill-session -t antigem-bridge     # the app's session
+tmux kill-session -t Belal Box v2-bridge     # the app's session
 pkill -f 'agy --hub-port'               # a leftover hub
 ```
 
@@ -809,8 +809,8 @@ Token card). A `401` with the right token almost always means the proxy dropped 
 ### 14.6 Start from scratch
 
 1. In the app: **Stop**.
-2. On the server: `tmux kill-session -t antigem-bridge; pkill -f agy_ide_bridge; pkill -f 'agy --hub-port'`.
-3. Check `~/.antigem/agy_ide_bridge --help` works, then **Start** in the app.
+2. On the server: `tmux kill-session -t Belal Box v2-bridge; pkill -f agy_ide_bridge; pkill -f 'agy --hub-port'`.
+3. Check `~/.belalbox/agy_ide_bridge --help` works, then **Start** in the app.
 
 Your chats and projects are not touched by any of this.
 
@@ -1011,7 +1011,7 @@ and it can be wrong in both directions. If you find a real problem, please repor
 
 ### 15.7 If you think the server was hacked
 
-1. Stop the bridge: `tmux kill-session -t antigem-bridge; pkill -f agy_ide_bridge; pkill -f 'agy --hub-port'`.
+1. Stop the bridge: `tmux kill-session -t Belal Box v2-bridge; pkill -f agy_ide_bridge; pkill -f 'agy --hub-port'`.
 2. Remove the SSH keys you used from `~/.ssh/authorized_keys` and change the passwords; check that file, `crontab -l`
    and `~/.bashrc` for things you did not add.
 3. On the phone: forget the paired computer in *Developer options > Wireless debugging* and turn adb off.
@@ -1033,7 +1033,7 @@ and it can be wrong in both directions. If you find a real problem, please repor
 The app does this for you inside tmux, but the command is:
 
 ```bash
-~/.antigem/agy_ide_bridge -f --token <12 chars> -p 1234 --hub-port 1235 --bind 127.0.0.1 \
+~/.belalbox/agy_ide_bridge -f --token <12 chars> -p 1234 --hub-port 1235 --bind 127.0.0.1 \
     --bin ~/.local/bin/agy --claude-bin ~/.local/bin/claude
 ```
 
@@ -1047,5 +1047,5 @@ The app does this for you inside tmux, but the command is:
 | `--no-hub`, `--no-claude` | do not run Antigravity / Claude Code (the app adds these when you turn an agent off) |
 | `--tz-offset` | timezone offset in seconds (the app sends the phone's) |
 
-Run it by hand only to debug (stop the app's session first: `tmux kill-session -t antigem-bridge`), and read its output
+Run it by hand only to debug (stop the app's session first: `tmux kill-session -t Belal Box v2-bridge`), and read its output
 directly. The exact command the app uses is visible in `ps aux | grep agy_ide_bridge` while it runs.

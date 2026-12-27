@@ -3,7 +3,7 @@ package service
 import (
 	"sync"
 
-	"antigem/netcap/internal/flow"
+	"belalbox/netcap/internal/flow"
 )
 
 // Event: a flow finished.

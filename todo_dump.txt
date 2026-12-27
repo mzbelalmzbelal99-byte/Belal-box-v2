@@ -1,4 +1,4 @@
---- app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt:127 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/checkpoint/ProjectCheckpointsScreen.kt:127 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 SettingsCardRow {
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.deleteCheckpointsOlderThan, hint = L.checkpoint.projectCheckpoints.oldCheckpointsAreRemovedAutomaticallyThe, keywords = "retention days age cleanup") {
   |                         SettingsChoice(L.checkpoint.projectCheckpoints.deleteCheckpointsOlderThan, s.retentionDays, listOf(7 to L.settings.systemPages.days(7), 30 to L.settings.systemPages.days(30), 90 to L.settings.systemPages.days(90), 0 to L.common.never)) {
@@ -8,7 +8,7 @@
   |                     SettingsRule()
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.atMostPerChat, keywords = "limit count maximum") {
   > SettingsChoice(L.checkpoint.projectCheckpoints.atMostPerChat, s.maxPerChat, listOf(50 to "50", 100 to "100", 200 to "200", 0 to L.checkpoint.projectCheckpoints.noLimit))
---- app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt:133 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/checkpoint/ProjectCheckpointsScreen.kt:133 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     SettingsRule()
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.atMostPerChat, keywords = "limit count maximum") {
   |                         SettingsChoice(L.checkpoint.projectCheckpoints.atMostPerChat, s.maxPerChat, listOf(50 to "50", 100 to "100", 200 to "200", 0 to L.checkpoint.projectCheckpoints.noLimit)) {
@@ -18,7 +18,7 @@
   |                     SettingsRule()
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.spacePerProject, keywords = "storage size limit disk") {
   > SettingsChoice(L.checkpoint.projectCheckpoints.spacePerProject, s.maxProjectMb, listOf(200 to "200 MB", 500 to "500 MB", 1024 to "1 GB", 2048 to "2 GB", 0 to L.checkpoint.projectCheckpoints.noLimit))
---- app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt:139 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/checkpoint/ProjectCheckpointsScreen.kt:139 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     SettingsRule()
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.spacePerProject, keywords = "storage size limit disk") {
   |                         SettingsChoice(L.checkpoint.projectCheckpoints.spacePerProject, s.maxProjectMb, listOf(200 to "200 MB", 500 to "500 MB", 1024 to "1 GB", 2048 to "2 GB", 0 to L.checkpoint.projectCheckpoints.noLimit)) {
@@ -28,7 +28,7 @@
   |                     SettingsRule()
   |                     SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, L.checkpoint.projectCheckpoints.skipFilesLargerThan, keywords = "file size limit big") {
   > SettingsChoice(L.checkpoint.projectCheckpoints.skipFilesLargerThan, s.maxFileMb, listOf(5 to "5 MB", 20 to "20 MB", 50 to "50 MB", 100 to "100 MB"))
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt:53 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisChatSettings.kt:53 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         }
   |     }
   | }
@@ -39,7 +39,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_VISIBILITY, L.jarvis.settings.jarvisChatsInTheChatList, keywords = "show hide all chats") {
   > SettingsChoice(L.jarvis.settings.jarvisChatsInTheChatList, P.jarvisInAll.state.collectAsState().value,
   >                 listOf("none" to L.jarvis.settings.onlyUnderJarvis, "text" to L.jarvis.settings.myJarvisChatsInAllToo, "all" to L.jarvis.settings.allJarvisChatsInAllToo), P.jarvisInAll::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt:93 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisChatSettings.kt:93 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     }
   |     DirectoryLinks(SettingsSection.AGENT_MEMORY to Icons.Outlined.Psychology, open = open)
   | }
@@ -50,7 +50,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterIdle, keywords = "new session rotate minutes", jarvis = "jarvis_rotate_idle_minutes") {
   > SettingsChoice(L.jarvis.settings.startAFreshChatAfterIdle, P.rotateIdleMinutes.state.collectAsState().value.toString(),
   >                 listOf("0" to L.common.never, "5" to L.vscreen.settingsCard.minutes(5), "15" to L.vscreen.settingsCard.minutes(15), "30" to L.vscreen.settingsCard.minutes(30), "60" to L.privateSpace.settings.hours(1), "180" to L.privateSpace.settings.hours(3)), P.rotateIdleMinutes.value.toString())
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt:98 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisChatSettings.kt:98 [SettingsChoice] wraps=[['SearchableSetting', False]]
   | internal fun FreshChat() {
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterIdle, keywords = "new session rotate minutes", jarvis = "jarvis_rotate_idle_minutes") {
@@ -61,7 +61,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_FRESH, L.jarvis.settings.startAFreshChatAfterThis, keywords = "new session rotate messages", jarvis = "jarvis_rotate_max_messages") {
   > SettingsChoice(L.jarvis.settings.startAFreshChatAfterThis, P.rotateMaxMessages.state.collectAsState().value.toString(),
   >                 listOf("0" to L.common.never, "10" to "10", "20" to "20", "40" to "40", "80" to "80"), P.rotateMaxMessages.value.toString())
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt:66 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisDisplaySettings.kt:66 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_CONVERSATION, L.jarvis.settings.keepTheScreenOn, hint = L.jarvis.settings.whileItsActiveWhileJarvisListens, keywords = "awake display wake lock", jarvis = "jarvis_keep_screen_on") {
   |             SettingsChoice(L.jarvis.settings.keepTheScreenOn, P.keepScreenOn.state.collectAsState().value,
@@ -72,7 +72,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_CONVERSATION, L.settings.assistants.display, jarvis = "jarvis_orb_style") {
   > SettingsChoice(L.settings.assistants.display, P.orbStyle.state.collectAsState().value,
   >                 listOf("floating" to L.jarvis.settings.floatingCard, "fullscreen" to L.jarvis.settings.fullScreen), P.orbStyle::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt:256 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisDisplaySettings.kt:256 [SettingsSlider] wraps=[]
   |         JarvisHint(L.jarvis.settings.avatarSlotsHint)
   |         if (on && JarvisAvatar.Slot.IDLE !in previews) JarvisHint(L.jarvis.settings.avatarNoIdleHint)
   |         searchDependency(!on || (loaded && previews.isEmpty()), "jarvis.settings.customAvatar", L.jarvis.settings.customAvatar) {
@@ -84,7 +84,7 @@
   > SettingsSlider(L.jarvis.settings.avatarSize, fill, 0.6f..1f, 0,
   >                         format = { L.settings.shell.percent((it * 100).roundToInt()) },
   >                         adjustment = .01f, onChange = P.avatarScale::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:55 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:55 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     }
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_SEND, L.jarvis.settings.sendAutomaticallyWhenIPause, hint = L.jarvis.settings.offNothingIsSentWhileYou, keywords = "auto send silence", jarvis = "jarvis_auto_send") {
@@ -95,7 +95,7 @@
   |             SearchableSetting(SettingsSection.JARVIS_SEND, L.settings.assistants.pauseType, jarvis = "jarvis_auto_send_style") {
   > SettingsChoice(L.settings.assistants.pauseType, if (P.sendMode.state.collectAsState().value == "pause") "pause" else "smart",
   >                     listOf("smart" to L.jarvis.settings.smartPause, "pause" to L.jarvis.settings.fixedPause), P.sendMode::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:63 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:63 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                 SettingsChoice(L.settings.assistants.pauseType, if (P.sendMode.state.collectAsState().value == "pause") "pause" else "smart",
   |                     listOf("smart" to L.jarvis.settings.smartPause, "pause" to L.jarvis.settings.fixedPause), P.sendMode::set)
   |             }
@@ -106,7 +106,7 @@
   |             JarvisInset {
   > SettingsSlider(L.jarvis.settings.pauseBeforeSending, P.silenceMs.state.collectAsState().value.toFloat(), 600f..4000f, 0,
   >                     format = { L.queue.seconds("%.1f".format(it / 1000f)) }, adjustment = 100f, onChange = { P.silenceMs.set(it.roundToInt()) })
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:69 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:69 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         SearchableSetting(SettingsSection.JARVIS_SEND, L.jarvis.settings.pauseBeforeSending, keywords = "silence delay seconds", jarvis = "jarvis_pause_seconds") {
   |             JarvisInset {
   |                 SettingsSlider(L.jarvis.settings.pauseBeforeSending, P.silenceMs.state.collectAsState().value.toFloat(), 600f..4000f, 0,
@@ -117,7 +117,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_SEND, L.jarvis.settings.answersToJarvisQuestions, keywords = "reply send pause", jarvis = "jarvis_answer_send") {
   > SettingsChoice(L.jarvis.settings.answersToJarvisQuestions, P.answerSend.state.collectAsState().value,
   >                 listOf("same" to L.jarvis.settings.likeEverythingElse, "auto" to L.jarvis.settings.sendOnPause), P.answerSend::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:84 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:84 [SettingsChoice] wraps=[['SearchableSetting', False]]
   | 
   | @Composable
   | internal fun FollowUp() {
@@ -128,7 +128,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_FOLLOW_UP, L.jarvis.settings.afterJarvisSpeaksListenForYour, keywords = "follow up microphone reply", jarvis = "jarvis_listen_after") {
   > SettingsChoice(L.jarvis.settings.afterJarvisSpeaksListenForYour, P.listenAfter.state.collectAsState().value,
   >                 listOf("auto" to L.jarvis.settings.whenItExpectsAnAnswer, "always" to L.common.always, "never" to L.common.never), P.listenAfter::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:104 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:104 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                     SettingsSlider(L.jarvis.settings.waitForAReply, P.followUpSeconds.state.collectAsState().value.toFloat(), 2f..30f, 0,
   |                         format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.followUpSeconds.set(it.roundToInt()) })
   |                 }
@@ -139,7 +139,7 @@
   |             JarvisInset {
   > SettingsSlider(L.jarvis.settings.longestSingleMessage, P.maxListenSeconds.state.collectAsState().value.toFloat(), 15f..300f, 0,
   >                     format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.maxListenSeconds.set(it.roundToInt()) })
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:111 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:111 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             JarvisInset {
   |                 SettingsSlider(L.jarvis.settings.longestSingleMessage, P.maxListenSeconds.state.collectAsState().value.toFloat(), 15f..300f, 0,
   |                     format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.maxListenSeconds.set(it.roundToInt()) })
@@ -150,7 +150,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_FOLLOW_UP, L.jarvis.settings.talkingToOtherPeopleNearby, keywords = "side talk ignore conversation", jarvis = "jarvis_side_talk") {
   > SettingsChoice(L.jarvis.settings.talkingToOtherPeopleNearby, P.sideTalk.state.collectAsState().value,
   >                 listOf("off" to L.common.off, "smart" to L.jarvis.settings.smart, "strict" to L.jarvis.settings.strict), P.sideTalk::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt:130 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisListeningSettings.kt:130 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         }
   |     }
   | }
@@ -161,7 +161,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_INTERRUPTIONS, L.jarvis.settings.speakingWhileJarvisIsStillWorking, keywords = "interrupt queue busy", jarvis = "jarvis_busy_behavior") {
   > SettingsChoice(L.jarvis.settings.speakingWhileJarvisIsStillWorking, P.busyBehavior.state.collectAsState().value,
   >                 listOf("queue" to L.jarvis.settings.waitForIt, "interrupt" to L.jarvis.settings.alwaysInterrupt, "smart" to L.jarvis.settings.myInterruptPhrases), P.busyBehavior::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisPhraseSettings.kt:36 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisPhraseSettings.kt:36 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     val enabled by P.enabled.state.collectAsState()
   |     val phraseMode = P.hotword.state.collectAsState().value == "phrase"
   |     searchDependency(!phraseMode, "jarvis.settings.trigger", L.jarvis.settings.trigger) {
@@ -172,7 +172,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_WAKE, L.jarvis.settings.trigger, keywords = "wake phrase hotword button", jarvis = "jarvis_trigger") {
   > SettingsChoice(L.jarvis.settings.trigger, P.hotword.state.collectAsState().value,
   >                 listOf("push" to L.jarvis.settings.buttonTileHeadset, "phrase" to L.jarvis.settings.wakePhraseToo), P.hotword::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisPhraseSettings.kt:48 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisPhraseSettings.kt:48 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             SettingsRule()
   |             SearchableSetting(SettingsSection.JARVIS_WAKE, L.settings.targets.wake, jarvis = "jarvis_wake_phrase") {
   |                 val raw by P.wakePhrase.state.collectAsState()
@@ -183,7 +183,7 @@
   |             SearchableSetting(SettingsSection.JARVIS_WAKE, L.settings.assistants.match, jarvis = "jarvis_wake_match") {
   > SettingsChoice(L.settings.assistants.match, P.wakeMatch.state.collectAsState().value,
   >                     listOf("phrase" to L.jarvis.settings.wholePhrase, "name" to L.jarvis.settings.theNameAlone), P.wakeMatch::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisSettingsScreen.kt:149 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisSettingsScreen.kt:149 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     val enabled by vm.enabledAgents.collectAsState()
   |     val name by P.agent.state.collectAsState()
   |     val agent = AgentKind.entries.firstOrNull { it.name == name && it != AgentKind.LOCAL }
@@ -193,7 +193,7 @@
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_AGENT, L.settings.assistants.agent, jarvis = "jarvis_agent") {
   > SettingsChoice(L.settings.assistants.agent, name, options.map { it.first.name to it.second }, L.jarvis.settings.notSet)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisSettingsScreen.kt:179 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisSettingsScreen.kt:179 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             AgentKind.OPENCODE -> vm.openCodeBackend.availableModels
   |             AgentKind.CODEX -> vm.codexBackend.availableModels
   |             AgentKind.DSH -> vm.dshBackend.availableModels
@@ -205,7 +205,7 @@
   > SettingsChoice(L.settings.assistants.model, model,
   >                     listOf("" to L.jarvis.settings.defaultModel) + models.map { it.id to it.displayName.ifBlank { it.id } },
   >                     model, P.modelId::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt:26 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisTaskSettings.kt:26 [SettingsChoice] wraps=[['SearchableSetting', False]]
   | import androidx.compose.foundation.selection.selectableGroup
   | import androidx.compose.ui.Alignment
   | import androidx.compose.ui.semantics.Role
@@ -216,7 +216,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.whenATaskFinishesFailsOr, keywords = "task news announce routing", jarvis = "jarvis_event_routing") {
   > SettingsChoice(L.jarvis.settings.whenATaskFinishesFailsOr, P.eventRouting.state.collectAsState().value,
   >                 listOf("model" to L.jarvis.settings.jarvisDecides, "speak" to L.jarvis.settings.justTellMe), P.eventRouting::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt:32 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisTaskSettings.kt:32 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.whenATaskFinishesFailsOr, keywords = "task news announce routing", jarvis = "jarvis_event_routing") {
   |             SettingsChoice(L.jarvis.settings.whenATaskFinishesFailsOr, P.eventRouting.state.collectAsState().value,
@@ -227,7 +227,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.approvalsInsideTasks, keywords = "permission allow", jarvis = "jarvis_task_approvals") {
   > SettingsChoice(L.jarvis.settings.approvalsInsideTasks, P.taskApprovals.state.collectAsState().value,
   >                 listOf("policy" to L.jarvis.settings.useMyApprovalRules, "jarvis" to L.jarvis.settings.jarvisDecides), P.taskApprovals::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt:38 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisTaskSettings.kt:38 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         SettingsRule()
   |         SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.approvalsInsideTasks, keywords = "permission allow", jarvis = "jarvis_task_approvals") {
   |             SettingsChoice(L.jarvis.settings.approvalsInsideTasks, P.taskApprovals.state.collectAsState().value,
@@ -238,7 +238,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_RESULTS, L.jarvis.settings.reportATaskWithNoProgress, keywords = "stall stuck minutes", jarvis = "jarvis_stall_minutes") {
   > SettingsChoice(L.jarvis.settings.reportATaskWithNoProgress, P.stallMinutes.state.collectAsState().value.toString(),
   >                 listOf("0" to L.common.never, "5" to L.vscreen.settingsCard.minutes(5), "10" to L.vscreen.settingsCard.minutes(10), "20" to L.vscreen.settingsCard.minutes(20), "45" to L.vscreen.settingsCard.minutes(45)), P.stallMinutes.value.toString())
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt:83 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisTaskSettings.kt:83 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         SearchableSetting(SettingsSection.JARVIS_COMMAND_CENTER, L.jarvis.settings.commandCenter, hint = L.jarvis.settings.openTheJarvisTabInThe, keywords = "manager autopilot") {
   |             SettingsGroupLabel(L.jarvis.settings.commandCenter)
   |         }
@@ -249,7 +249,7 @@
   |         SearchableSetting(SettingsSection.JARVIS_COMMAND_CENTER, L.jarvis.settings.whenJarvisSleepsOrPollsWhile, keywords = "wait guard") {
   > SettingsChoice(L.jarvis.settings.whenJarvisSleepsOrPollsWhile, P.waitGuard.state.collectAsState().value,
   >                 listOf("interrupt" to L.jarvis.settings.stopItHandItTheNews, "remind" to L.jarvis.settings.onlyRemindIt, "off" to L.jarvis.settings.leaveIt), P.waitGuard::set)
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisVoiceSettings.kt:43 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisVoiceSettings.kt:43 [SettingsSlider] wraps=[['SearchableSetting', False]]
   | 
   | @Composable
   | internal fun Delivery() {
@@ -257,10 +257,10 @@
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.JARVIS_DELIVERY, L.common.speed, keywords = "voice rate talking fast slow", jarvis = "jarvis_voice_speed") {
   |             JarvisInset {
-  |                 if (profile.provider == ai.antigem.data.audio.speech.VoiceProvider.ELEVEN) JarvisHint(L.speech.elevenSpeed)
+  |                 if (profile.provider == ai.belalbox.data.audio.speech.VoiceProvider.ELEVEN) JarvisHint(L.speech.elevenSpeed)
   > SettingsSlider(L.common.speed, P.ttsRate.state.collectAsState().value.toFloat(), 0.5f..2f, 0,
   >                     format = { L.settings.assistants.speedValue("%.1f".format(it)) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsRate.set(it) })
---- app/src/main/java/ai/antigem/ui/jarvis/JarvisVoiceSettings.kt:51 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/jarvis/JarvisVoiceSettings.kt:51 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                 SettingsSlider(L.common.speed, P.ttsRate.state.collectAsState().value.toFloat(), 0.5f..2f, 0,
   |                     format = { L.settings.assistants.speedValue("%.1f".format(it)) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsRate.set(it) })
   |             }
@@ -271,7 +271,7 @@
   |                 if (!profile.hasPitch) JarvisHint(L.speech.pitchFallback)
   > SettingsSlider(L.jarvis.settings.pitch, P.ttsPitch.state.collectAsState().value.toFloat(), 0.5f..2f, 0,
   >                     format = { "%.1f".format(it) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsPitch.set(it) })
---- app/src/main/java/ai/antigem/ui/local/LocalChatUi.kt:239 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/local/LocalChatUi.kt:239 [SettingsSlider] wraps=[]
   |     value: Float?,
   |     modelDefault: Float?,
   |     range: ClosedFloatingPointRange<Float>,
@@ -279,12 +279,12 @@
   |     format: (Float) -> String,
   |     onChange: (Float?) -> Unit
   | ) {
-  |     if (ai.antigem.ui.settings.components.inSettingsPage()) {
+  |     if (ai.belalbox.ui.settings.components.inSettingsPage()) {
   > SettingsSlider(title, value ?: range.start, range, steps,
   >             format = { if (value == null) L.common.default else format(it) },
   >             onChange = { onChange(it) }, onReset = if (value == null) null else ({ onChange(null) }),
   >             adjustment = (range.endInclusive - range.start) / (steps + 1))
---- app/src/main/java/ai/antigem/ui/local/LocalChatUi.kt:357 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/local/LocalChatUi.kt:357 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                     L.local.chatUi.autoCompact,
   |                     L.local.chatUi.whenTheChatFillsCompactatpercentOf(s.compactAtPercent),
   |                     s.autoCompact
@@ -295,7 +295,7 @@
   |             SearchableSetting(SettingsSection.LOCAL_DEFAULTS, L.settings.agents.compactAt) {
   > SettingsSlider(L.settings.agents.compactAt, s.compactAtPercent.toFloat(), 50f..95f, 8,
   >                     { "${it.toInt()}%" }, { v -> set { it.copy(compactAtPercent = v.toInt()) } }, adjustment = 5f)
---- app/src/main/java/ai/antigem/ui/settings/BatteryPage.kt:100 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/BatteryPage.kt:100 [SettingsSlider] wraps=[]
   |     }
   | }
   | 
@@ -316,7 +316,7 @@
   >                 }
   >             }, adjustment = 1f, numericButtons = true
   >         )
---- app/src/main/java/ai/antigem/ui/settings/ChatWallpaperCard.kt:180 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/ChatWallpaperCard.kt:180 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |             Column {
   |                 SettingsGroupLabel(L.settings.alpha.preview)
   |                 WallpaperPreview(name, fade)
@@ -328,7 +328,7 @@
   > SettingsSlider(L.settings.chatWallpaper.fade, fade, 0f..0.95f, 18,
   >                     { L.settings.shell.percent((it * 100).roundToInt()) }, { fade = it },
   >                     onFinished = { ChatWallpaper.changeFade(fade) }, adjustment = .05f, numericButtons = true)
---- app/src/main/java/ai/antigem/ui/settings/DeveloperLogScreen.kt:153 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/DeveloperLogScreen.kt:153 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     LaunchedEffect(shown, follow) {
   |         if (follow && !listState.isScrollInProgress && shown.isNotEmpty()) listState.scrollToItem(shown.lastIndex)
   |     }
@@ -336,9 +336,9 @@
   |         SettingsCardRow {
   |             OutlinedTextField(filter, { filter = it }, label = { Text(L.settings.developer.logs.filter) }, singleLine = true,
   |                 modifier = Modifier.fillMaxWidth().padding(16.dp).searchableSetting(SettingsSection.DEV_LOGS, L.settings.developer.logs.filter))
-  |             ai.antigem.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity) {
+  |             ai.belalbox.ui.settings.search.SearchableSetting(SettingsSection.DEV_LOGS, L.settings.systemPages.severity) {
   > SettingsChoice(L.settings.systemPages.severity, minLevel, LEVELS.map { it to it.toString() })
---- app/src/main/java/ai/antigem/ui/settings/StemRenderingScreen.kt:307 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/StemRenderingScreen.kt:307 [SettingsChoice] wraps=[]
   |                     Spacer(Modifier.width(6.dp))
   |                     Text(L.settings.stemRendering.stemDiagramsGuide, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
   |                 }
@@ -346,9 +346,9 @@
   |                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
   |                     item {
   |                         SettingsCardRow {
-  |                             CompositionLocalProvider(ai.antigem.ui.components.LocalChatOverlays provides null) {
+  |                             CompositionLocalProvider(ai.belalbox.ui.components.LocalChatOverlays provides null) {
   > SettingsChoice(L.settings.alpha.diagram, format, RenderComponent.entries.map { it to it.title })
---- app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt:132 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/SwitcherOverviewSettings.kt:132 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             }
   |         }
   |     }
@@ -359,7 +359,7 @@
   |                 keywords = "sidepill skin capsule compact pill slim notch half moon dual line android edge bar") {
   > SettingsChoice(L.settings.switcherOverviewSettings.edgeDesign, appearance.design,
   >                     EdgeHandleDesign.entries.map { it to it.label() })
---- app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt:171 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/SwitcherOverviewSettings.kt:171 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     if (panel) {
   |         SettingsCardRow {
   |             SearchableSetting(SettingsSection.PILL_HANDLE, L.settings.personal.pageIcons, keywords = "expanded panel strip") {
@@ -370,7 +370,7 @@
   |                     keywords = "sidepill open inline anchored dock detached floating unified strip closer") {
   > SettingsChoice(L.settings.switcherOverviewSettings.expansionLayout, appearance.expansion,
   >                         EdgeExpansion.entries.map { it to it.label() })
---- app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt:201 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/SwitcherOverviewSettings.kt:201 [SettingsSlider] wraps=[]
   | }
   | 
   | @Composable
@@ -382,7 +382,7 @@
   > SettingsSlider(title, value, range, steps, { L.settings.shell.percent((it * 100).roundToInt()) },
   >             { latest = (it * 100).roundToInt() / 100f; change(latest) }, onReset = { save(1f) },
   >             onFinished = { save(latest) }, adjustment = increment, numericButtons = true)
---- app/src/main/java/ai/antigem/ui/settings/ThemeGallery.kt:36 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/ThemeGallery.kt:36 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             }
   |             SearchableSetting(SettingsSection.THEMES, L.settings.eta.monet, hint = L.settings.eta.monetHint, keywords = "dynamic colors material you") {
   |                 SettingsSwitch(L.settings.eta.monet, state.monet,
@@ -392,7 +392,7 @@
   |                 if (inSettingsPage()) SettingsRule()
   |                 SearchableSetting(SettingsSection.THEMES, L.settings.eta.palette, keywords = "monet tonal spot monochrome cmf") {
   > SettingsChoice(L.settings.eta.palette, state.palette, Palette.entries.map { it to it.label })
---- app/src/main/java/ai/antigem/ui/settings/ThemeGallery.kt:42 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/ThemeGallery.kt:42 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 if (inSettingsPage()) SettingsRule()
   |                 SearchableSetting(SettingsSection.THEMES, L.settings.eta.palette, keywords = "monet tonal spot monochrome cmf") {
   |                     SettingsChoice(L.settings.eta.palette, state.palette, Palette.entries.map { it to it.label }) {
@@ -402,7 +402,7 @@
   |                 if (inSettingsPage()) SettingsRule()
   |                 SearchableSetting(SettingsSection.THEMES, L.settings.eta.accent, keywords = "monet seed color") {
   > SettingsChoice(L.settings.eta.accent, state.accent, Accent.entries.map { it to it.label })
---- app/src/main/java/ai/antigem/ui/settings/UpdateSettingsScreen.kt:172 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/UpdateSettingsScreen.kt:172 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                         saveInterval()
   |                     }
   |                 }, modifier = Modifier.fillMaxWidth().padding(16.dp), label = { Text(t.every) },
@@ -412,7 +412,7 @@
   |             }
   |             SearchableSetting(SettingsSection.UPDATES, L.settings.systemPages.interval) {
   > SettingsChoice(L.settings.systemPages.interval, unit, BackgroundUpdateCheck.IntervalUnit.entries.map { it to it.label })
---- app/src/main/java/ai/antigem/ui/settings/agents/EnvironmentPage.kt:177 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/agents/EnvironmentPage.kt:177 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         onDismissRequest = close,
   |         properties = DialogProperties(securePolicy = SecureFlagPolicy.SecureOn),
   |         title = { Text(if (initial == null) L.settings.environment.add else L.settings.environment.edit) },
@@ -422,7 +422,7 @@
   |                     // Anchor the popup to this dialog's window. The Settings overlay is behind it.
   |                     CompositionLocalProvider(LocalChatOverlays provides null) {
   > SettingsChoice(L.settings.environment.scope, scope, scopes)
---- app/src/main/java/ai/antigem/ui/settings/agents/PermissionRules.kt:59 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/agents/PermissionRules.kt:59 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             Text(L.settings.dialog.explicitAllowDenyAndAskRules, style = MaterialTheme.typography.bodySmall)
   |             SearchableSetting(SettingsSection.AGY_RULES, L.settings.dialog.addRule) {
   |                 TextButton(onClick = { adding = true }) { Text(L.settings.dialog.addRule) }
@@ -432,7 +432,7 @@
   |     SettingsCardRow {
   |         SearchableSetting(SettingsSection.AGY_RULES, L.settings.agents.filter) {
   > SettingsChoice(L.settings.agents.filter, filter, options)
---- app/src/main/java/ai/antigem/ui/settings/agents/PermissionRules.kt:73 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/agents/PermissionRules.kt:73 [SettingsChoice] wraps=[]
   |         if (rules.isEmpty()) Text(L.settings.dialog.toolsAndFileAccessesWillUse)
   |     }
   |     shown.forEach { rule ->
@@ -442,7 +442,7 @@
   |                 Text(rule.pattern, fontFamily = FontFamily.Monospace)
   |             }
   > SettingsChoice(L.settings.agents.decision, rule.decision, decisions)
---- app/src/main/java/ai/antigem/ui/settings/appearance/GlassMotionPage.kt:150 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/GlassMotionPage.kt:150 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.menuExpansion, hint = L.settings.alpha.motionHint,
   |                     keywords = "menu animations dropdown popup transitions miuix") {
   |                     SettingsSwitch(L.settings.alpha.menuExpansion, config.motionSupported && config.menuMotion, ModernUi::animateMenus,
@@ -453,7 +453,7 @@
   |                 SearchableSetting(SettingsSection.GLASS_MOTION, L.settings.alpha.tryMenu) {
   > SettingsChoice(L.settings.alpha.tryMenu, trial, listOf("SYSTEM" to L.settings.eta.system,
   >                         "LIGHT" to L.settings.themeQuick.light, "DARK" to L.settings.themeQuick.dark))
---- app/src/main/java/ai/antigem/ui/settings/appearance/GlassMotionPage.kt:167 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/GlassMotionPage.kt:167 [SettingsSlider] wraps=[]
   | }
   | 
   | @Composable
@@ -465,7 +465,7 @@
   > SettingsSlider(title, value.toFloat(), 0f..maximum.toFloat(), maximum - 1,
   >             { format(it.roundToInt()) }, { change(it.roundToInt()) }, onFinished = finish,
   >             adjustment = 1f, numericButtons = true)
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:66 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:66 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                 if (tab == 1) Text(listOf(L.common.off, L.pets.settings.activityRare,
   |                     L.pets.settings.activityNormal, L.pets.settings.activityOften)[s.activity] + " · " + secondsLabel(s.sleepAfterS))
   |             }
@@ -476,7 +476,7 @@
   |                     SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.size, keywords = "pet bigger smaller scale") {
   > SettingsSlider(L.pets.settings.size, size, PetSettings.SIZES, 9, { L.pets.settings.multiplier("%.1f".format(it)) },
   >                             { size = (it * 10).roundToInt() / 10f }, onFinished = { update { it.copy(size = size) } })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:71 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:71 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |             SettingsCardRow {
   |                 Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
   |                     SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.size, keywords = "pet bigger smaller scale") {
@@ -487,7 +487,7 @@
   |                     SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.opacity, keywords = "pet transparent fade") {
   > SettingsSlider(L.pets.settings.opacity, opacity, PetSettings.OPACITIES, 12, ::percent,
   >                             { opacity = it }, onFinished = { update { it.copy(opacity = opacity) } })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:87 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:87 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                         { v -> update { it.copy(hideWithKeyboard = v) } }, hint = L.pets.settings.hideKeyboardSub)
   |                 }
   |             }
@@ -497,7 +497,7 @@
   |                 SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.activity, keywords = "pet activity idle animations") {
   |                     val labels = listOf(L.common.off, L.pets.settings.activityRare, L.pets.settings.activityNormal, L.pets.settings.activityOften)
   > SettingsChoice(L.pets.settings.activity, s.activity, labels.mapIndexed { i, label -> i to label })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:97 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:97 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     }
   |                 }
   |                 SettingsRule()
@@ -507,7 +507,7 @@
   |                 SettingsRule()
   |                 SearchableSetting(SettingsSection.PET_BEHAVIOR, L.pets.settings.sleepAfter, keywords = "pet idle nap timeout") {
   > SettingsChoice(L.pets.settings.sleepAfter, s.sleepAfterS, PetSettings.SLEEP_AFTER.map { it to secondsLabel(it) })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:205 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:205 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 }
   |                 if (failed) Text(L.pets.settings.overlayError, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.error)
   |             }
@@ -518,7 +518,7 @@
   |                 SearchableSetting(SettingsSection.PET_OUTSIDE, L.pets.settings.showOutsideWhen, keywords = "pet overlay agent") {
   > SettingsChoice(L.pets.settings.showOutsideWhen, s.outsideWhen,
   >                         listOf(PetSettings.OUTSIDE_ALWAYS to L.common.always, PetSettings.OUTSIDE_WORKING to L.pets.settings.whileAgentWorks))
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:212 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:212 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 SearchableSetting(SettingsSection.PET_OUTSIDE, L.pets.settings.showOutsideWhen, keywords = "pet overlay agent") {
   |                     SettingsChoice(L.pets.settings.showOutsideWhen, s.outsideWhen,
   |                         listOf(PetSettings.OUTSIDE_ALWAYS to L.common.always, PetSettings.OUTSIDE_WORKING to L.pets.settings.whileAgentWorks)) { v ->
@@ -530,17 +530,17 @@
   > SettingsChoice(L.pets.settings.outsideDoubleTap, s.outsideDoubleTap,
   >                         listOf(PetSettings.TAP_NOTHING to L.pets.settings.tapNothing, PetSettings.TAP_FLOAT to L.pets.settings.tapFloat,
   >                             PetSettings.TAP_APP to L.pets.settings.tapApp))
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:257 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:257 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 }
   |                 if (s.power == null) Text(L.pets.settings.customSub, Modifier.padding(16.dp))
   |                 if (s.restAfterS == 0) Text(L.pets.settings.alwaysWarning(s.idleFps), Modifier.padding(16.dp),
-  |                     color = ai.antigem.theme.AppColors.warning)
+  |                     color = ai.belalbox.theme.AppColors.warning)
   |             }
   |         }
   |         SettingsCardRow {
   |             SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.goStill, keywords = "pet stop moving") {
   > SettingsChoice(L.pets.settings.goStill, s.restAfterS, PetSettings.REST_AFTER.map { it to secondsLabel(it) })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:263 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:263 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         SettingsCardRow {
   |             SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.goStill, keywords = "pet stop moving") {
   |                 SettingsChoice(L.pets.settings.goStill, s.restAfterS, PetSettings.REST_AFTER.map { it to secondsLabel(it) }) { v ->
@@ -550,7 +550,7 @@
   |             SettingsRule()
   |             SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.idleFps, keywords = "pet idle fps") {
   > SettingsChoice(L.pets.settings.idleFps, s.idleFps, PetSettings.IDLE_FPS.map { it to L.pets.settings.fps(it) })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:269 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:269 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             SettingsRule()
   |             SearchableSetting(SettingsSection.PET_POWER, L.pets.settings.idleFps, keywords = "pet idle fps") {
   |                 SettingsChoice(L.pets.settings.idleFps, s.idleFps, PetSettings.IDLE_FPS.map { it to L.pets.settings.fps(it) }) { v ->
@@ -562,7 +562,7 @@
   > SettingsChoice(L.pets.settings.moveFps, s.moveFps, PetSettings.MOVE_FPS.map {
   >                     it to if (it == 0) L.pets.settings.screenRate else L.pets.settings.fps(it)
   >                 })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt:294 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetBehavior.kt:294 [SettingsChoice] wraps=[]
   |     DisposableEffect(owner) {
   |         val refresh = { PackPower.still(); reason = PackPower.reason() }
   |         val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) refresh() }
@@ -573,7 +573,7 @@
   |     Column {
   > SettingsChoice(L.pets.packs.workAnim, s.workAnim, listOf(0 to L.pets.packs.workFull, 1 to L.pets.packs.workCalm,
   >             2 to L.pets.packs.workStill))
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt:184 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetDetails.kt:184 [SettingsChoice] wraps=[]
   |             kind.lookNames.forEachIndexed { i, label ->
   |                 if (i > 0) SettingsRule()
   |                 VisualChoice(label, look.palette == i, { update { it.withLook(kind, it.look(kind).copy(palette = i)) } }) {
@@ -583,7 +583,7 @@
   |             kind.optionLabel?.let { label ->
   |                 SettingsRule()
   > SettingsChoice(label, look.option(kind), kind.optionValues.mapIndexed { i, v -> i to v })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt:269 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetDetails.kt:269 [SettingsChoice] wraps=[]
   |             }
   |         }
   |         if (mappings) SettingsCardRow {
@@ -593,7 +593,7 @@
   |                 val default = if (state in info.states) L.pets.packs.own else L.pets.packs.borrowed
   |                 val choices = listOf("" to default) + PackStates.ALL.filter { it != state && it in info.states }.map { it to stateName(it) }
   > SettingsChoice(stateName(state), source, choices)
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt:276 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetDetails.kt:276 [SettingsChoice] wraps=[]
   |                 val choices = listOf("" to default) + PackStates.ALL.filter { it != state && it in info.states }.map { it to stateName(it) }
   |                 SettingsChoice(stateName(state), source, choices) { id ->
   |                     setLook { it.copy(stateSources = if (id.isBlank()) it.stateSources - state else it.stateSources + (state to id)) }
@@ -603,7 +603,7 @@
   |             SettingsCardRow {
   |                 PetColorsLabel()
   > SettingsChoice(L.settings.alpha.look, look.look, (listOf(L.pets.packs.original) + info.looks).mapIndexed { i, v -> i to v })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt:402 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetDetails.kt:402 [SettingsSlider] wraps=[]
   |     title: String,
   |     value: Float,
   |     range: ClosedFloatingPointRange<Float>,
@@ -613,7 +613,7 @@
   | ) {
   |     var draft by remember(value) { mutableFloatStateOf(value) }
   > SettingsSlider(title, draft, range, steps, label, { draft = it }, onFinished = { onDone(draft) })
---- app/src/main/java/ai/antigem/ui/settings/appearance/PetStoreScreen.kt:193 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/PetStoreScreen.kt:193 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
   |                 SettingsCardRow {
   |                     SearchableSetting(SettingsSection.PET_STORE, L.pets.store.tabAll, keywords = "installed updates pet store") {
@@ -624,7 +624,7 @@
   |                     SearchableSetting(SettingsSection.PET_STORE, L.settings.alpha.sources, keywords = "catalog filter") {
   > SettingsChoice(L.settings.alpha.sources, sourceFilter,
   >                             listOf("" to L.pets.store.allSources) + sources.map { it.key to it.name })
---- app/src/main/java/ai/antigem/ui/settings/appearance/TextSizePage.kt:34 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/TextSizePage.kt:34 [SettingsSlider] wraps=[]
   | internal fun percent(scale: Float) = L.settings.shell.percent((scale * 100).roundToInt())
   | 
   | @Composable
@@ -635,7 +635,7 @@
   |     val intervals = ((range.endInclusive - range.start) * 100).roundToInt()
   > SettingsSlider(title, scale, range, intervals - 1, ::percent,
   >         { change((it * 100).roundToInt() / 100f) }, onFinished = finish, typography = true)
---- app/src/main/java/ai/antigem/ui/settings/appearance/TextSizePage.kt:143 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/TextSizePage.kt:143 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                         PercentSlider(L.settings.dialog.chatTextSize, scale, .75f..1.60f, { dragging = it }) {
   |                             dragging?.let(::selectChat)
   |                             dragging = null
@@ -647,7 +647,7 @@
   > SettingsChoice(L.settings.eta.presets, scale, listOf(
   >                         .85f to L.settings.dialog.small, 1f to L.settings.dialog.normal, 1.15f to L.settings.dialog.medium,
   >                         1.30f to L.settings.dialog.large, 1.50f to L.settings.dialog.huge), L.settings.alpha.custom, ::selectChat)
---- app/src/main/java/ai/antigem/ui/settings/appearance/ThemesPage.kt:70 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/appearance/ThemesPage.kt:70 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                             Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge,
   |                             color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
   |                     }
@@ -660,7 +660,7 @@
   >                         "SYSTEM" to L.settings.eta.system, "LIGHT" to L.settings.themeQuick.light,
   >                         "DARK" to L.settings.themeQuick.dark
   >                     ), select)
---- app/src/main/java/ai/antigem/ui/settings/chat/BottomNavigationPage.kt:55 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/BottomNavigationPage.kt:55 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     searchDependency(!network, "settings.bottomNav.pins", t.pins) { it == "netcap.ui.switcherLabel" }
   |     Column(
   |         Modifier.fillMaxSize().settingsScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
@@ -671,7 +671,7 @@
   |                 keywords = "enable disable floating pills bottom bar both dock") {
   > SettingsChoice(t.style, config.style, listOf(NavigationStyle.PILLS to t.pills,
   >                     NavigationStyle.BOTTOM to t.bar, NavigationStyle.BOTH to t.both))
---- app/src/main/java/ai/antigem/ui/settings/chat/BottomNavigationPage.kt:76 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/BottomNavigationPage.kt:76 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                         BottomNavigationPreview(config, pins, page)
   |                     }
   |                 }
@@ -682,7 +682,7 @@
   |                 keywords = "compact default large height") {
   > SettingsChoice(t.size, config.size, listOf(NavigationSize.COMPACT to L.settings.modern.compact,
   >                     NavigationSize.DEFAULT to L.settings.dialog.defaultMode, NavigationSize.LARGE to L.settings.dialog.large))
---- app/src/main/java/ai/antigem/ui/settings/chat/ChatNavigationPage.kt:196 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/ChatNavigationPage.kt:196 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     keywords = "sessions history dates timestamps last message updated") {
   |                     SettingsSwitch(L.settings.modern.chatTimes, details.times, { ModernUi.showDetails(details.copy(times = it)) })
   |                 }
@@ -696,7 +696,7 @@
   >                         listOf(false to L.settings.modern.color, true to L.settings.modern.mono),
   >                         ModernUi::useMonochromeFilters
   >                     )
---- app/src/main/java/ai/antigem/ui/settings/chat/ChatNavigationPage.kt:214 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/ChatNavigationPage.kt:214 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 SearchableSetting(SettingsSection.AGENT_STEPS, L.settings.dialog.groupAgentSteps,
   |                     hint = L.settings.dialog.runsOfThinkingAndToolCalls, keywords = "fold collapse tool calls pill", jarvis = "group_agent_steps") {
   |                     SettingsSwitch(L.settings.dialog.groupAgentSteps, groupAgentSteps, onToggleGroupAgentSteps)
@@ -707,7 +707,7 @@
   |                         keywords = "group agent minimum pill", jarvis = "group_steps_min") {
   > SettingsChoice(L.settings.dialog.foldAfterStepsInARow, groupStepsMin,
   >                             (0..6).map { it to when (it) { 0 -> L.settings.alpha.zero; 1 -> L.settings.alpha.single; else -> L.settings.alpha.folds(it) } }, onSetGroupStepsMin)
---- app/src/main/java/ai/antigem/ui/settings/chat/JumpButtonPage.kt:249 [SettingsSlider] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/JumpButtonPage.kt:249 [SettingsSlider] wraps=[]
   |         }
   |         Spacer(Modifier.fillMaxWidth().height(16.dp).background(c.surface, CircleShape))
   |     }
@@ -717,7 +717,7 @@
   | private fun JumpSliderControl(modifier: Modifier, label: String, valueText: String, value: Float,
   |     valueRange: ClosedFloatingPointRange<Float>, steps: Int, onValueChange: (Float) -> Unit) {
   > SettingsSlider(label, value, valueRange, steps, { valueText }, onValueChange)
---- app/src/main/java/ai/antigem/ui/settings/chat/MessageQueueSettings.kt:45 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/MessageQueueSettings.kt:45 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 SearchableSetting(SettingsSection.MESSAGE_QUEUE, L.queue.enable, hint = L.queue.about, keywords = "pending follow ups queue prompts") {
   |                     SettingsSwitch(L.queue.enable, settings.enabled, { manager.configure(settings.copy(enabled = it)) })
   |                 }
@@ -730,7 +730,7 @@
   >                         L.queue.codexMode, settings.steerCodex,
   >                         listOf(false to L.queue.codexQueue, true to L.queue.codexSteer)
   >                     )
---- app/src/main/java/ai/antigem/ui/settings/chat/MessageQueueSettings.kt:62 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/MessageQueueSettings.kt:62 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                 SearchableSetting(SettingsSection.MESSAGE_QUEUE, L.queue.automatic, hint = L.queue.deliveryInfo, keywords = "manual queue delivery") {
   |                     SettingsSwitch(L.queue.automatic, settings.automatic, { manager.configure(settings.copy(automatic = it)) },
   |                         hint = if (settings.automatic) null else L.settings.personal.manual)
@@ -742,7 +742,7 @@
   > SettingsSlider(L.queue.delay, seconds.toFloat(), 0f..10f, 9,
   >                                 { L.queue.seconds(it.toInt()) }, { seconds = kotlin.math.round(it).toInt() },
   >                                 onFinished = { manager.configure(settings.copy(delaySeconds = seconds)) })
---- app/src/main/java/ai/antigem/ui/settings/chat/PillPages.kt:91 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/PillPages.kt:91 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                                 SettingsGroupLabel(L.settings.dialog.collapsedIcon)
   |                                 SymbolPicker(floatingSwitcherHandleIcon, onSetFloatingSwitcherHandleIcon)
   |                             }
@@ -754,7 +754,7 @@
   > SettingsChoice(L.settings.dialog.layoutOrientation, floatingSwitcherOrientation.uppercase(),
   >                                 listOf("VERTICAL" to L.settings.dialog.vertical, "HORIZONTAL" to L.settings.dialog.horizontal),
   >                                 onSetFloatingSwitcherOrientation)
---- app/src/main/java/ai/antigem/ui/settings/chat/PillPages.kt:405 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/chat/PillPages.kt:405 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         if (!edge) x = (x + dx).coerceIn(0f, 1f)
   |         y = (y + dy).coerceIn(0f, 1f)
   |     }
@@ -765,7 +765,7 @@
   |                 keywords = "preview move main overview second position") {
   > SettingsChoice(L.settings.personal.trialPill, own,
   >                     listOf(false to L.settings.personal.mainPill, true to L.settings.personal.overviewPill))
---- app/src/main/java/ai/antigem/ui/settings/speech/VoicePicker.kt:99 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoicePicker.kt:99 [SettingsChoice] wraps=[]
   |         store.edit(p.provider) {
   |             // On these engines the voice fixes the locale. A new locale must clear the old voice.
   |             if (tag != it.language && it.provider in listOf(VoiceProvider.DEVICE, VoiceProvider.GOOGLE))
@@ -775,7 +775,7 @@
   |     }
   |     val choice: @Composable () -> Unit = {
   > SettingsChoice(L.common.language, p.language, listOf("" to default) + options + ("*" to L.speech.otherLanguage))
---- app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt:81 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoiceSettings.kt:81 [SettingsChoice] wraps=[]
   |             "settings.targets.voiceUrl" -> provider != VoiceProvider.OPENAI
   |             "speech.endpoint", "speech.header", "speech.bearer", "speech.body", "speech.path" -> !custom
   |             "jarvis.settings.pitch" -> !p.hasPitch
@@ -785,7 +785,7 @@
   |     SettingsCardRow {
   |         val choice: @Composable () -> Unit = {
   > SettingsChoice(L.settings.targets.voiceEngine, provider, VoiceProvider.entries.map { it to it.title })
---- app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt:159 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoiceSettings.kt:159 [SettingsChoice] wraps=[]
   |             if (p.hasBitrate) {
   |                 SettingsRule()
   |                 val bitrate: @Composable () -> Unit = {
@@ -795,7 +795,7 @@
   |                         else -> listOf(32, 48, 64, 96, 128, 160, 192, 256, 320)
   |                     }
   > SettingsChoice(L.speech.bitrate, p.bitrate, values.map { it to L.speech.kbps(it.toString()) })
---- app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt:171 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoiceSettings.kt:171 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                 if (chat) SearchableSetting(SettingsSection.READ_ALOUD, L.speech.bitrate, keywords = "mp3 quality kbps", content = bitrate)
   |                 else SearchableSetting(SettingsSection.JARVIS_ENGINE, L.speech.bitrate, keywords = "mp3 quality kbps", content = bitrate)
   |                 if (provider == VoiceProvider.ELEVEN && p.bitrate == 192) VoiceInset { VoiceHint(L.speech.creator) }
@@ -806,7 +806,7 @@
   |             SearchableSetting(SettingsSection.READ_ALOUD, L.components.readAloud.playbackSpeed, keywords = "speech rate") {
   > SettingsChoice(L.components.readAloud.playbackSpeed, speed,
   >                     ChatReadAloud.SPEEDS.map { it to ChatReadAloud.formatSpeed(it) }, ChatReadAloud.formatSpeed(speed))
---- app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt:180 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoiceSettings.kt:180 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |                     ChatReadAloud.SPEEDS.map { it to ChatReadAloud.formatSpeed(it) }, ChatReadAloud.formatSpeed(speed)) {
   |                     ChatReadAloud.setSpeed(context, it)
   |                 }
@@ -817,7 +817,7 @@
   |                     VoiceInset {
   > SettingsSlider(L.jarvis.settings.pitch, pitch, .5f..2f, 14, format = { "%.1f".format(it) },
   >                             adjustment = .1f, numericButtons = true, onChange = { value -> edit { it.copy(pitch = value) } })
---- app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt:208 [SettingsChoice] wraps=[]
+--- app/src/main/java/ai/belalbox/ui/settings/speech/VoiceSettings.kt:208 [SettingsChoice] wraps=[]
   |                     "eleven_flash_v2_5" -> L.speech.flash
   |                     "eleven_turbo_v2_5" -> L.speech.turbo
   |                     "eleven_v3" -> L.speech.elevenV3
@@ -827,7 +827,7 @@
   |                 }
   |             }
   > SettingsChoice(L.speech.model, p.modelId, models + ("" to L.speech.otherModel))
---- app/src/main/java/ai/antigem/ui/settings/terminal/ExtraKeysEditor.kt:216 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/terminal/ExtraKeysEditor.kt:216 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             SearchableSetting(SettingsSection.TERMINAL_KEYS, L.settings.extraKeys.moveUp) {
   |                 TextButton({ shift(r, i, -1) }, enabled = !saving && r > 0) { Text(L.settings.extraKeys.moveUp) }
   |             }
@@ -838,7 +838,7 @@
   |         if (i >= 0 && rows.size > 1) SearchableSetting(SettingsSection.TERMINAL_KEYS, L.settings.terminal.moveKey) {
   > SettingsChoice(L.settings.terminal.moveKey, r,
   >             rows.indices.map { it to L.settings.extraKeys.rowNumber(it + 1) })
---- app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt:111 [SettingsSlider] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/terminal/TerminalDisplay.kt:111 [SettingsSlider] wraps=[['SearchableSetting', False]]
   |     val font by prefs.terminalFontSize.collectAsState(initial = prefs.getTerminalFontSizeSync())
   |     val stored by prefs.terminalCursorStyle.collectAsState(initial = prefs.getTerminalCursorStyleSync())
   |     val cursor = stored.uppercase().takeIf { it == "BAR" || it == "UNDERLINE" } ?: "BLOCK"
@@ -854,7 +854,7 @@
   >                         adjusting?.let { value -> writes.launch { prefs.changeTerminalDisplay(size = value) } }
   >                         adjusting = null
   >                     }, adjustment = 1f)
---- app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt:122 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/terminal/TerminalDisplay.kt:122 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     onFinished = {
   |                         adjusting?.let { value -> writes.launch { prefs.changeTerminalDisplay(size = value) } }
   |                         adjusting = null
@@ -864,7 +864,7 @@
   |         SettingsRule()
   |         SearchableSetting(SettingsSection.TERMINAL_TEXT, L.settings.dialog.cursorStyle, keywords = "caret block underline bar") {
   > SettingsChoice(L.settings.dialog.cursorStyle, cursor, cursors())
---- app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt:161 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/settings/terminal/TerminalDisplay.kt:161 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |         SearchableSetting(SettingsSection.TERMINAL_SESSIONS, L.settings.dialog.floatingSessionPill,
   |             hint = L.settings.dialog.theSessionNameAtTheTop, keywords = "tab name label") {
   |             SettingsSwitch(L.settings.dialog.floatingSessionPill, pill,
@@ -875,7 +875,7 @@
   |         SearchableSetting(SettingsSection.TERMINAL_SESSIONS, L.settings.dialog.scrollbackBuffer, keywords = "history lines rows unlimited memory") {
   > SettingsChoice(L.settings.dialog.scrollbackBuffer, if (buffer <= 0) 100000 else buffer.coerceAtMost(100000),
   >                 options, buffer.toString())
---- app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt:79 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/teams/TeamRuleSettings.kt:79 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     style = MaterialTheme.typography.titleMedium)
   |                 Text(L.settings.assistants.precedence)
   |             }
@@ -886,7 +886,7 @@
   |                     if (agents.isEmpty()) Text(L.settings.assistants.noAgents, Modifier.padding(16.dp))
   > SettingsChoice(L.teams.settings.addACardForOneModel, "", agents.map { it.name to MemberHealth.agentName(it) },
   >                         L.settings.assistants.agent)
---- app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt:132 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/teams/TeamRuleSettings.kt:132 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             else {
   |                 val select: (String) -> Unit = { key ->
   |                     val saved = company.fresh[key]
@@ -896,7 +896,7 @@
   |                 val choices = keys.map { it to ruleTitle(it) }
   |                 if (carry) SearchableSetting(SettingsSection.TEAMS_CARRY, L.settings.assistants.selectRule) {
   > SettingsChoice(label, "", choices, L.jarvis.settings.notSet, select)
---- app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt:134 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/teams/TeamRuleSettings.kt:134 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |                     val saved = company.fresh[key]
   |                     if (target != null && target.row != "settings.assistants.selectRule") search?.target = target
   |                     nav.teamRules[visit.editor] = TeamRuleDraft(key.substringBefore(':'), key, saved, saved ?: FreshCard())
@@ -906,7 +906,7 @@
   |                     SettingsChoice(label, "", choices, L.jarvis.settings.notSet, select)
   |                 } else SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.selectRule) {
   > SettingsChoice(label, "", choices, L.jarvis.settings.notSet, select)
---- app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt:190 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/teams/TeamRuleSettings.kt:190 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |             it == "teams.settings.modelId" || it == "settings.assistants.pickModel"
   |         }
   |         if (draft.modelRule) {
@@ -917,7 +917,7 @@
   |                 if (models.isNotEmpty()) SearchableSetting(SettingsSection.TEAMS_RULE, L.settings.assistants.pickModel) {
   > SettingsChoice(L.settings.assistants.pickModel, draft.model,
   >                         models.map { it.id to it.displayName.ifBlank { it.id } }, L.jarvis.settings.notSet)
---- app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt:245 [SettingsChoice] wraps=[['SearchableSetting', False]]
+--- app/src/main/java/ai/belalbox/ui/teams/TeamRuleSettings.kt:245 [SettingsChoice] wraps=[['SearchableSetting', False]]
   |     val smart = card.mode == "smart"
   |     searchDependency(!smart, "settings.assistants.mode", L.settings.assistants.mode) {
   |         it in setOf("teams.settings.biggerThanTokens", "teams.settings.addRule", "teams.settings.alwaysContinueBelowTokens",

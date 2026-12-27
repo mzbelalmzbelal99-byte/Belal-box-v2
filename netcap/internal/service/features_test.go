@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/flow"
+	"belalbox/netcap/internal/flow"
 )
 
 func newSvc(t *testing.T) *Service {

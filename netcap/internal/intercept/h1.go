@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/sniff"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/sniff"
 )
 
 // serveH1 serves HTTP/1.x requests on one client connection. first (https) is the already connected upstream

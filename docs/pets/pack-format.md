@@ -2,7 +2,7 @@
 
 A picture pet is a **pet pack**: one `pack.json` plus PNG (or WebP) sprite sheets, zipped. The format is dsh-Go's
 schema 1, so their packs import into Belal Box v2 unchanged and Belal Box v2 packs open in dsh-Go. Belal Box v2 adds one optional
-`"antigem"` block (dsh-Go ignores unknown keys). Codex pets (`pet.json` + one atlas) import too.
+`"Belal Box v2"` block (dsh-Go ignores unknown keys). Codex pets (`pet.json` + one atlas) import too.
 
 The pet's brain is the same for every pet: drag and fling, tap, double-tap, the long-press menu and glance, the waiting
 badge, sleep, and the agent's state. A pack only says which picture shows when.
@@ -87,10 +87,10 @@ side (≤ 24 MB decoded); ≤ 4096 frames; ≤ 256 animations.
 Priority: error > notification > sweeping > attention > juggling = carrying > working > thinking > idle = waking > sleeping.
 A missing state borrows a related one (juggling → working → thinking; notification → attention), then idle.
 
-## The "antigem" block
+## The "Belal Box v2" block
 
 ```json
-"antigem": {
+"Belal Box v2": {
   "version": 1,
   "emoji": "🐰", "tag": "A hoppy rabbit", "about": "…",
   "treat": "🥕",

@@ -86,7 +86,7 @@ func NewManager(homeDir, workspaceDir, binPath string) *Manager {
 }
 
 // dataDir holds the bridge's OpenCode files (custom providers and the generated config).
-func (m *Manager) dataDir() string { return filepath.Join(m.HomeDir, ".antigem_bridge", "opencode") }
+func (m *Manager) dataDir() string { return filepath.Join(m.HomeDir, ".belalbox_bridge", "opencode") }
 
 func (m *Manager) configPath() string { return filepath.Join(m.dataDir(), "opencode.json") }
 
@@ -175,7 +175,7 @@ func (m *Manager) command(ctx context.Context, bin string, args ...string) (*exe
 			loader = filepath.Join(lib, "ld-linux-x86-64.so.2")
 			// Android's x86_64 seccomp filter blocks syscalls glibc and Bun use there (access, mkdir, rename…): the
 			// app's shim rewrites them (scripts/x86_64-glibc in the app's repo). arm64 has no such syscalls.
-			shim = filepath.Join(lib, "libantigem_sigsys.so")
+			shim = filepath.Join(lib, "libbelalbox_sigsys.so")
 			if _, err := os.Stat(shim); err != nil {
 				return nil, fmt.Errorf("opencode needs the app's x86_64 glibc shim, which is missing (%s): reopen the app to restore it", shim)
 			}
@@ -602,7 +602,7 @@ func (m *Manager) proxy(w http.ResponseWriter, r *http.Request, rest string) {
 	base, password := m.target()
 	// the app's chat screen asks for previews of big tool outputs in a message list (messages_preview.go): the
 	// parameter is the bridge's, OpenCode never sees it
-	previews := r.Method == http.MethodGet && messageListPath.MatchString(rest) && r.URL.Query().Get("antigem_preview") == "1"
+	previews := r.Method == http.MethodGet && messageListPath.MatchString(rest) && r.URL.Query().Get("belalbox_preview") == "1"
 	rp := &httputil.ReverseProxy{
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			pr.Out.URL.Scheme = base.Scheme
@@ -612,7 +612,7 @@ func (m *Manager) proxy(w http.ResponseWriter, r *http.Request, rest string) {
 			pr.Out.Host = base.Host
 			if previews {
 				q := pr.Out.URL.Query()
-				q.Del("antigem_preview")
+				q.Del("belalbox_preview")
 				pr.Out.URL.RawQuery = q.Encode()
 				// a plain answer, so it can be cut
 				pr.Out.Header.Del("Accept-Encoding")

@@ -191,7 +191,7 @@ Android Development concerns building apps. REA handles inspection of app packag
 
 ## Network Interceptor after an update
 If you see “Unknown option: serve”, update Belal Box v2 and open Settings → Device tools → Network Interceptor. Tap Download, Start engine or Try again, whichever appears. At startup Belal Box v2 checks the engine and replaces an outdated or damaged copy. A download may require internet access. You can keep your app data.
-In Belal Box v2's terminal, the engine command is `antigem-netcap`. Another package can provide `netcap`.
+In Belal Box v2's terminal, the engine command is `Belal Box v2-netcap`. Another package can provide `netcap`.
 
 ## Show or hide the Mini Apps developer menu
 Open **Mini Apps** from the chat drawer and tap `</>`. With **Developer mode** on, turn on **Floating developer menu** to show a draggable `</>` button in development apps. Tap it for **Console**, **Reload** and other tools. Turn the switch off to hide the button while keeping Developer mode on. It starts hidden and never appears in signed apps.

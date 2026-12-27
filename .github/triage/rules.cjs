@@ -25,7 +25,7 @@ function filled(value) {
 function issueProblem(issue) {
   const body = visible(issue.body)
   const field = sections(body)
-  // The in-app crash reporter embeds "App: 2.0.9 (169) ai.antigem release".
+  // The in-app crash reporter embeds "App: 2.2.0 (171) ai.belalv2 release".
   const version = field('app version').split('\n')[0]
   const reported = body.match(/^(?:\*\*)?(?:Belal Box v2(?: version)?|App version|App):(?:\*\*)?[ \t]*(.+)$/im)?.[1]
   const appVersion = /^(?:[\s*`]*(?:Belal Box v2[ -]*)?v?)\d+\.\d+(?:\.\d+)*(?=$|[\s+(*`-])/i

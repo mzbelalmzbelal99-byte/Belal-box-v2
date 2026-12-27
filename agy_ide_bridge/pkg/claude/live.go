@@ -212,7 +212,7 @@ func (s *Session) publishPromptLocked(line []byte) {
 	if json.Unmarshal(line, &prompt) != nil {
 		return
 	}
-	event, _ := json.Marshal(map[string]any{"type": "antigem_prompt", "uuid": prompt.UUID, "message": prompt.Message})
+	event, _ := json.Marshal(map[string]any{"type": "belalbox_prompt", "uuid": prompt.UUID, "message": prompt.Message})
 	s.publishLocked(event, event)
 }
 

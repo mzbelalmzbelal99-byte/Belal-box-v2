@@ -15,8 +15,8 @@ import (
 
 	"github.com/dop251/goja"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/view"
 )
 
 // stage is one hook call's view of a flow: reads see the changes made so far, writes are kept here and returned

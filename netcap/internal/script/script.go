@@ -30,8 +30,8 @@ import (
 
 	"github.com/dop251/goja"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/query"
 )
 
 // Time limits per kind of call.

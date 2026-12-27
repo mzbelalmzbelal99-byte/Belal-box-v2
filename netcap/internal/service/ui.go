@@ -12,8 +12,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/query"
 )
 
 // The native GUI's use cases (JSON shapes for /v1/ui/…). The GUI is the user: nothing here hides secrets.

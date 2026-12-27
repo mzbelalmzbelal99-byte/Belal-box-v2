@@ -8,8 +8,8 @@ import (
 
 	"github.com/dop251/goja"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/query"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/query"
 )
 
 // js:"…" filter terms: a JavaScript expression on the flow f (read only), e.g.

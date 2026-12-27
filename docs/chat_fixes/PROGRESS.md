@@ -126,7 +126,7 @@ What the numbers say:
 | P4 OpenCode small page + single message | 2026-12-07, OpenCode v2.4.5 on the phone (test chat, ~11 turns in, already one compaction): `GET /session/{id}/message?limit=30&order=desc` → `{data: [30 newest], cursor: {previous, next}}`, 111 KB in 155 ms; the `next` cursor gives the next 30 older ones (148 KB, 102 ms, no overlap). `GET /session/{id}/message/{messageID}` → `{data: <one message>}` (works: Phase 4 details per message). `limit=200` page: 540 KB in 213 ms. **The v2 API returns flat messages** (`{id, time, type: user/assistant/compaction/idle, agent, model, content, finish, cost, tokens}`; no `info` / `parts`): a page boundary can fall inside a turn, so the app rounds each page to the user message before it (fetch until a `user` is reached). A compaction is its own message type (`summary` inside). |
 | P5 dsh log framing | `@deepseek-ai/dsh-session-persistence-jsonl` 0.2.2-rc.5 README + `src/zstd.ts`: one checksummed zstd frame with only the header line, then **one independent frame per durable append batch** (one event per row). Append-only, committed events never rewritten; a torn final frame is truncated and its complete records rewritten before the next append; a format migration writes a new `session.vN+1` file next to the old one. → the bridge can keep a per-log index (frame offset → seq range, turn starts) and decode only from the frame of the wanted turn; rebuild the index when the file shrinks or a newer generation appears. Today `ReadTranscript` (`bridge/pkg/dsh/sessions.go:427`) decodes the whole log and copies every event for every `tail` request. |
 | P6 Claude buffer gap (bug B1) | |
-| P7 gzip | 2026-12-07, phone bridge (`ai.antidev`): no answer is compressed (`/api/claude/sessions`, `/api/dsh/*`, OpenCode through `/api/opencode/x/…`: `Content-Length`, no `Content-Encoding`, even with `Accept-Encoding: gzip`). OkHttp asks for gzip by default and unzips transparently, so a gzip handler in the bridge (for JSON answers above ~8 KB, only when the client is not on loopback) needs no app change. Worth it only for remote bridges (Connect to PC / a server); on the phone's own loopback it would cost CPU for nothing. |
+| P7 gzip | 2026-12-07, phone bridge (`ai.beldev2`): no answer is compressed (`/api/claude/sessions`, `/api/dsh/*`, OpenCode through `/api/opencode/x/…`: `Content-Length`, no `Content-Encoding`, even with `Accept-Encoding: gzip`). OkHttp asks for gzip by default and unzips transparently, so a gzip handler in the bridge (for JSON answers above ~8 KB, only when the client is not on loopback) needs no app change. Worth it only for remote bridges (Connect to PC / a server); on the phone's own loopback it would cost CPU for nothing. |
 
 ### Other numbers
 
@@ -198,7 +198,7 @@ the Codex refresh after a reply asks 3 turns. Clients got `rpcSized` / `getSized
 **Phase 4 (previews of big tool outputs, full text when a card is opened):**
 - Shared bridge package `agy_ide_bridge/pkg/preview`: `Text` (first 4 KB + last 1 KB with "⋯ N KB more ⋯", never
   inside a UTF-8 character), `Cut` (long strings in a JSON value, with skipped keys), `CutArray` (first 150 + last 20
-  entries with a marker), `FullSizeKey` = `antigem_full_size`.
+  entries with a marker), `FullSizeKey` = `Belal Box v2_full_size`.
 - App: `AgentChatBackend.requestToolDetail(toolCall)`; `ChatViewModel` init sets `ToolDetailRequests.handler` to the
   open chat's backend (Antigravity's own handler moved there: `AgyChatBackend.requestToolDetail` = `loadFullStep`).
   Each backend has `toolPreviews` (constructor, default false); only `ChatViewModel`'s backends pass true, so Jarvis,
@@ -213,7 +213,7 @@ the Codex refresh after a reply asks 3 turns. Clients got `rpcSized` / `getSized
   command, paths). App: previews only on full loads (not the refresh after a reply); detail = Codex's own
   `thread/items/list` for the item's turn → `CodexTranscript.applyFullItem`.
 - **OpenCode — done, compiled, Go test passes.** Bridge `messages_preview.go`: the proxy, for `GET /session/{id}/message`
-  with `antigem_preview=1` (removed before OpenCode sees it), cuts tool parts. App: detail = OpenCode's
+  with `Belal Box v2_preview=1` (removed before OpenCode sees it), cuts tool parts. App: detail = OpenCode's
   `GET /session/{id}/message/{messageID}` → `OpenCodeTranscript.applyFullMessage`.
 - **DeepSeek Harness — done, compiled (2026-12-07), Go test passes.** Bridge `transcript_preview.go`:
   `/transcript?…&preview=1` cuts `tool/result` events (content texts, edit texts; `meta.lines`, `meta.paths`, grep
@@ -462,7 +462,7 @@ to continue" above.)
 - P1 / P2 switch (2026-12-07, D2): debug builds read `files/chat_perf_probe` (`key=value` lines; no file = off).
   `agy_tail=100` → the Antigravity stream asks for `initial_steps_page_bounds = Slice(stepCount − 100, stepCount)`
   (`stepCount` from the chat list; skipped when the chat has ≤ 100 steps); `agy_norehydrate=1` → `disable_rehydration`.
-  Turn on: `adb shell "run-as ai.antidev sh -c 'printf \"agy_tail=100\nagy_norehydrate=1\n\" > files/chat_perf_probe'"`;
+  Turn on: `adb shell "run-as ai.beldev2 sh -c 'printf \"agy_tail=100\nagy_norehydrate=1\n\" > files/chat_perf_probe'"`;
   off: remove the file. Logs: the `response` stage now shows the first frame's `steps / idx / total / bounds` (also
   without the probe, for the baseline), a `probe …` line at stream start, and a `full re-send …` line for any later
   frame whose indices start at 0 (P2). `AgyHubClient` / `AgyChatService.streamAgentStateUpdates` gained the two

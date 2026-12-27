@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	"antigem/netcap/internal/control"
-	"antigem/netcap/internal/service"
-	"antigem/netcap/internal/tlsx"
+	"belalbox/netcap/internal/control"
+	"belalbox/netcap/internal/service"
+	"belalbox/netcap/internal/tlsx"
 )
 
 // controller is the Android side: the app's control channel (VPN tunnel, certificate, app lookups).

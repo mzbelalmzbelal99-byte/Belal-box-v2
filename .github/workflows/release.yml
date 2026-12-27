@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 env:
-  ALPHA_APP_ID: ai.antialp
+  ALPHA_APP_ID: ai.belalpx
   ALPHA_APP_NAME: Alpha
 
 jobs:

@@ -42,18 +42,18 @@ build commands.
 
 | Build | Package ID | Launcher name |
 |---|---|---|
-| Debug, arm64 | `ai.antidev` | Belal Box v2 Dev |
-| Debug, x86_64 | `ai.antigem` | Belal Box v2 Dev |
-| Stable release | `ai.antigem` | Belal Box v2 |
-| Beta release | `ai.antigem` | Belal Box v2 Beta |
-| Alpha release | `ai.antialp` | Alpha |
+| Debug, arm64 | `ai.beldev2` | Belal Box v2 Dev |
+| Debug, x86_64 | `ai.belalv2` | Belal Box v2 Dev |
+| Stable release | `ai.belalv2` | Belal Box v2 |
+| Beta release | `ai.belalv2` | Belal Box v2 Beta |
+| Alpha release | `ai.belalpx` | Alpha |
 
 The highest `version_code` in [version.json](../version.json) selects the release channel. Changing the ID
 or label leaves the channel unchanged. An Alpha release with a custom name still shows the tester notice
 on first launch and checks only for Alpha updates. Debug builds skip update checks.
 
-[ReleaseConfig.kt](../buildSrc/src/main/kotlin/ai/antigem/build/ReleaseConfig.kt) supplies the same ID to the
-app and its bundled `am.apk`. Keep the Kotlin namespace `ai.antigem`, manifest class names and source folders
+[ReleaseConfig.kt](../buildSrc/src/main/kotlin/ai/belalbox/build/ReleaseConfig.kt) supplies the same ID to the
+app and its bundled `am.apk`. Keep the Kotlin namespace `ai.belalv2`, manifest class names and source folders
 as they are. Keep the original package in `TermuxRelocation.kt` so restores can recognize stable backup paths.
 
 ### Release builds and GitHub Actions
@@ -75,7 +75,7 @@ ALPHA_APP_NAME: "My Coder"
 ```
 
 The workflow passes them to all three Alpha APK builds. Stable and beta use the defaults above.
-APK filenames keep the `Belal Box v2-v<version>` prefix so the updater can locate each variant.
+APK filenames keep the `BelalBox-v<version>` prefix so the updater can locate each variant.
 
 ## 3. Change the app name
 
@@ -115,7 +115,7 @@ Optional, for a complete rebrand:
 
 | File | What it is |
 |---|---|
-| `app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_notif_antigem.png` | the small notification icon (white-on-transparent PNGs; avoid XML vectors/adaptive icons so OEM SystemUIs like Infinix XOS don't reject them) |
+| `app/src/main/res/drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_notif_belalbox.png` | the small notification icon (white-on-transparent PNGs; avoid XML vectors/adaptive icons so OEM SystemUIs like Infinix XOS don't reject them) |
 | `app/src/main/res/drawable/splash_prism_animated.xml` | the animated logo of the start screen |
 | `app/src/main/res/drawable/splash_wordmark.xml` | the "Belal Box v2" wordmark under it (Android 12+) |
 | `app/src/main/res/drawable/splash_background.xml`, `res/values/splash_colors.xml` | the start screen's background |
@@ -143,19 +143,19 @@ The build selects local ports automatically. A custom release can run alongside 
 
 | Build | Bridge | Hub | Browser MCP |
 |---|---:|---:|---:|
-| Release with `ai.antigem` | 1236 | 1237 | 8767 |
+| Release with `ai.belalv2` | 1236 | 1237 | 8767 |
 | Any debug build | 1238 | 1239 | 8768 |
 | Alpha or any other release ID | 1240 | 1241 | 8769 |
 
 Two apps in the same row can compete for the same ports. For example, a custom debug app shares ports
 with Belal Box v2 Dev, and a custom release shares ports with Alpha. Stop one before running the other.
-On rooted phones, the Ubuntu chroot also uses the shared base directory `/data/local/antigem`.
+On rooted phones, the Ubuntu chroot also uses the shared base directory `/data/local/Belal Box v2`.
 
 ## 7. Other things that still point at Belal Box v2
 
 Before distributing your own build, review these separately.
 
-- **Updates.** [PublishedUpdates.kt](../app/src/main/java/ai/antigem/data/updater/PublishedUpdates.kt) reads
+- **Updates.** [PublishedUpdates.kt](../app/src/main/java/ai/belalbox/data/updater/PublishedUpdates.kt) reads
   Belal Box v2’s `published.json`. For your own updates, change the feed, release metadata and APK URLs to your
   repository. Publish only releases signed with your key and built with your ID.
 - **Links.** The Alpha notice, About page and crash reporter still link to Belal Box v2’s releases and issue tracker.
@@ -168,7 +168,7 @@ stable Belal Box v2 backups and the bundled backup, restore and Git helper scrip
 
 Some `termux-tools` scripts in a restored environment may still refer to the original app. Reinstalling
 `termux-tools` can refresh those scripts. Commands that explicitly target a class such as
-`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `ai.antigem.app`.
+`io.mycoder.app.TermuxService` can still fail because the Android classes remain under `ai.belalbox.app`.
 
 ## 9. Check that it works
 

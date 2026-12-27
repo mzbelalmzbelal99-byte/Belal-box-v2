@@ -87,12 +87,12 @@ chat_issue.md
 # Separate projects with their own git repos (no longer submodules of this repo)
 /termux-x11/
 /termux-api/
-/antigem-vscode/
-/antigem-chrome-extension/
-/antigem_mini_apps/
-/antigem_plugins/
-/antigem_languages/
-/antigem_website/
+/belalbox-vscode/
+/belalbox-chrome-extension/
+/belalbox_mini_apps/
+/belalbox_plugins/
+/belalbox_languages/
+/belalbox_website/
 /my_website/
 /website/
 # Pinned UI reference for docs/eta_ui_guide

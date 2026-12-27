@@ -15,14 +15,14 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-var unavailable = errors.New("AntiGem environment variables unavailable")
+var unavailable = errors.New("BelalBox environment variables unavailable")
 
 func read(scope string) (map[string]string, error) {
-	if runtime.GOOS != "android" && os.Getenv("ANTIGEM_CHROOT") != "1" && scope != "global" {
+	if runtime.GOOS != "android" && os.Getenv("BELALBOX_CHROOT") != "1" && scope != "global" {
 		return nil, nil
 	}
 	uid := os.Getuid()
-	socket := "@antigem.launch." + strconv.Itoa(uid)
+	socket := "@belalbox.launch." + strconv.Itoa(uid)
 	conn, err := net.DialTimeout("unix", socket, time.Second)
 	if err != nil {
 		if errors.Is(err, unix.ECONNREFUSED) && scope != "global" {

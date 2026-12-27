@@ -170,7 +170,7 @@ To share apps you made, Belal Box v2 signs them with **your developer key**. Peo
 **Back it up right away.** The key lives inside Belal Box v2. If you uninstall Belal Box v2, clear its data or lose the phone without a backup, **your apps can never be updated again**. Belal Box v2 asks you to back up right after creating the key (**Back up your new key**):
 
 1. Choose a password (8 characters or more) and type it twice.
-2. Tap **Back up**. Belal Box v2 saves a locked `.agkey` file in your phone's **Download/AntiGem** folder. That folder stays even if Belal Box v2 is uninstalled.
+2. Tap **Back up**. Belal Box v2 saves a locked `.agkey` file in your phone's **Download/Belal Box v2** folder. That folder stays even if Belal Box v2 is uninstalled.
 3. The share sheet opens: also save a copy in Google Drive or email it to yourself.
 
 Until the key is backed up, Mini Apps shows **Your developer key isn't backed up**. Tap **Back up** there, or use the key icon → **Back up now**.

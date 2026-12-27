@@ -1,4 +1,4 @@
-import ai.antigem.build.bridgeVersion
+import ai.belalbox.build.bridgeVersion
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
@@ -31,22 +31,22 @@ configurations.configureEach {
 kotlin {
     jvmToolchain(21)
     sourceSets.named("main") {
-        kotlin.srcDir("../../app/src/main/java/ai/antigem")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/remote/core")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/remote")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/render")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/memory")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/teams")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/agents")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/agent")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/data/devicelink")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/theme")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/i18n")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/foundation")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/components")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/chat")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/drawer")
-        kotlin.srcDir("../../app/src/main/java/ai/antigem/ui/navigation")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/remote/core")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/remote")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/render")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/memory")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/teams")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/agents")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/agent")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/data/devicelink")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/theme")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/i18n")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/foundation")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/components")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/chat")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/drawer")
+        kotlin.srcDir("../../app/src/main/java/ai/belalbox/ui/navigation")
         kotlin.include(
             "AppViewMode.kt",
             "LinkWire.kt", "LinkOwner.kt", "Pairing.kt", "PairingReview.kt", "Nearby.kt", "PeerChannels.kt",
@@ -80,17 +80,17 @@ kotlin {
     }
     sourceSets.named("test") {
         resources.srcDir("../../app/src/test/resources")
-        val hub = "ai/antigem/data/remote/core/hubws"
+        val hub = "ai/belalbox/data/remote/core/hubws"
         kotlin.srcDir("../../app/src/test/java/$hub")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/domain/model")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/domain/chat")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/data/agent/queue")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/data/devicelink")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/theme")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/ui/components")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/ui/chat")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/ui/drawer")
-        kotlin.srcDir("../../app/src/test/java/ai/antigem/ui/navigation")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/domain/model")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/domain/chat")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/data/agent/queue")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/data/devicelink")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/theme")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/ui/components")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/ui/chat")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/ui/drawer")
+        kotlin.srcDir("../../app/src/test/java/ai/belalbox/ui/navigation")
         kotlin.include(
             "LinkWireTest.kt", "PairingTest.kt", "NearbyTest.kt", "PeerChannelsTest.kt", "LinkedServicesTest.kt", "HostPermissionsTest.kt",
             "MessageQueueManagerTest.kt", "QueueFilesTest.kt",
@@ -170,14 +170,14 @@ tasks.test {
 
 compose.desktop {
     application {
-        mainClass = "ai.antigem.desktop.MainKt"
+        mainClass = "ai.belalbox.desktop.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "AntiGem"
+            packageName = "BelalBox"
             // Development packaging only. Desktop releases will have their own version policy.
             packageVersion = "1.0.0"
             macOS {
-                bundleID = "ai.antigem.desktop"
+                bundleID = "ai.belalbox.desktop"
             }
         }
     }

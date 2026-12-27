@@ -13,7 +13,7 @@ Only analyze apps and files you own or are allowed to analyze.
 
 1. **Settings → REA · Reverse Engineering**: get the setup files, then install the parts under *Needed for APK analysis*.
 2. **Connect REA to your agent**: in that agent's MCP settings, tap the **REA** preset and keep *On demand* ([section 5](#-5-connecting-rea-to-an-agent)). Not sure what to pick in its dialog? See [What should I choose?](#-what-should-i-choose)
-3. **Install the REA skill plugin**: tap **Install skill** on the REA page, or install **REA** from **Settings → Custom Belal Box v2 Plugins → Repositories → `Santoshkurmi/antigem_plugins`** ([section 7](#-7-the-rea-skill-plugin-recommended)).
+3. **Install the REA skill plugin**: tap **Install skill** on the REA page, or install **REA** from **Settings → Custom Belal Box v2 Plugins → Repositories → `mzbelalmzbelal99-byte/belalbox_plugins`** ([section 7](#-7-the-rea-skill-plugin-recommended)).
 4. **Ask with `/plu:rea:rea`** at the start of your message, for example:
    `/plu:rea:rea find the APK of com.example.app and summarize its permissions`
 
@@ -39,7 +39,7 @@ Further down: the optional **REA skill**, **Phone access** (adb), **Set up in th
 
 ## 📥 2. Getting the setup files
 
-Tap **Get setup files**. The source is shown under the text (`Santoshkurmi/antigem_plugins@main` by default); **Change** lets you point at a fork for testing. When a newer version of the setup files exists, the step shows **Update** and an **Update to vX** button. Updating also refreshes the `rea-mcp` launcher if it is installed.
+Tap **Get setup files**. The source is shown under the text (`mzbelalmzbelal99-byte/belalbox_plugins@main` by default); **Change** lets you point at a fork for testing. When a newer version of the setup files exists, the step shows **Update** and an **Update to vX** button. Updating also refreshes the `rea-mcp` launcher if it is installed.
 
 ---
 
@@ -194,7 +194,7 @@ Rules of thumb:
 6. **Full output schemas**: leave off.
 7. **Save**, then restart the server in the agent's MCP settings (or start a new chat).
 
-**Another agent, or by hand:** add a stdio (local command) MCP server with the command `/data/data/ai.antigem/files/usr/bin/rea-mcp` and the environment variables `REA_MODE=lazy` (on demand; `direct` for every tool) and `REA_GROUPS` (`all`, or group ids such as `core,android`). Step 4 on the REA page shows them with copy buttons.
+**Another agent, or by hand:** add a stdio (local command) MCP server with the command `/data/data/ai.belalv2/files/usr/bin/rea-mcp` and the environment variables `REA_MODE=lazy` (on demand; `direct` for every tool) and `REA_GROUPS` (`all`, or group ids such as `core,android`). Step 4 on the REA page shows them with copy buttons.
 
 ---
 
@@ -227,7 +227,7 @@ REA gives the agent its **tools**; the **REA skill** tells the agent **how to us
 Either way works:
 
 - **Settings → REA → REA skill for agents → Install skill** (also **Update skill** later), or
-- **Settings → Custom Belal Box v2 Plugins → Repositories**: `Santoshkurmi/antigem_plugins` is already in the list (Belal Box v2 adds it once; add it again if you removed it). Open it and install **REA · Reverse Engineering**. Updates show up there too.
+- **Settings → Custom Belal Box v2 Plugins → Repositories**: `mzbelalmzbelal99-byte/belalbox_plugins` is already in the list (Belal Box v2 adds it once; add it again if you removed it). Open it and install **REA · Reverse Engineering**. Updates show up there too.
 
 ### Using it in chat: `/plu:`
 
@@ -263,8 +263,8 @@ REA's phone tools (installed packages, pulling an app's APKs, logcat, screenshot
 **Set up in the terminal → Show** lists the same steps as commands, each with a copy button:
 
 ```sh
-bash $PREFIX/share/antigem-rea/rea-setup.sh help       # every step
-bash $PREFIX/share/antigem-rea/rea-setup.sh android    # everything for APK analysis
+bash $PREFIX/share/Belal Box v2-rea/rea-setup.sh help       # every step
+bash $PREFIX/share/Belal Box v2-rea/rea-setup.sh android    # everything for APK analysis
 rea-mcp --doctor                                       # health check
 rea-shell                                              # a shell in the container with REA's tools
 ```

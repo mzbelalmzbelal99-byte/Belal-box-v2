@@ -212,7 +212,7 @@ Debug compilation and 61 Teams and drawer unit tests passed. Host SQLite covered
 
 Compared the pinned Eta [model picker](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/AgentModelPicker.kt#L654-L684) and [provider filtering](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/model/AgentModelPickerUiState.kt#L168-L178) (GPLv3). Belal Box v2 keeps grouped browsing for `/` and the plugin browser. Typed searches rank skills and commands together, with exact names first. The popup returns to the top when a late agent response changes the leading match.
 
-Typing `/` at the start of a message puts the built-in `/antigem` guide above the sections. It appears once and keeps its usual question hint. A pre-existing custom command of the same name retains priority.
+Typing `/` at the start of a message puts the built-in `/Belal Box v2` guide above the sections. It appears once and keeps its usual question hint. A pre-existing custom command of the same name retains priority.
 
 Added ranking cases in `ComposerCommandsTest` and cases for guide placement and delayed skill selection in `ComposerOverlayTest`. Compilation, tests and phone review pending.
 
@@ -244,11 +244,11 @@ Source changes only. Compilation and phone review pending.
 
 ### 2026-12-21 · Phase 5 · Belal Box v2 guide in chat
 
-The Android slash picker now offers `/antigem` at the start of a message. It uses the existing skill row and leaves the composer open for a question. This extends Belal Box v2's command list around the composer from [Mangi-11’s Eta AgentChatInputBar.kt at 0fbbd4b](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) (GPLv3). The layout and motion are unchanged.
+The Android slash picker now offers `/Belal Box v2` at the start of a message. It uses the existing skill row and leaves the composer open for a question. This extends Belal Box v2's command list around the composer from [Mangi-11’s Eta AgentChatInputBar.kt at 0fbbd4b](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) (GPLv3). The layout and motion are unchanged.
 
-`generateSettingsIndex` packages the guide, reference paths, tagged rows and common workflows. On send, the app copies public documentation through the active IDE bridge and includes a hidden path in the prompt. Cloud and On-device use excerpts. A pre-existing custom command named `antigem` retains priority.
+`generateSettingsIndex` packages the guide, reference paths, tagged rows and common workflows. On send, the app copies public documentation through the active IDE bridge and includes a hidden path in the prompt. Cloud and On-device use excerpts. A pre-existing custom command named `Belal Box v2` retains priority.
 
-The app caches the bundled documentation and each host's verified guide path in memory until process exit. On 2026-12-21 the first test run stopped at missing generated wallpaper strings. The retry regenerated the strings and compiled successfully. All 8 `AntiGemGuideTest` and 7 `PromptExpansionTest` cases passed, including concurrent cache access and retries after cancellation. The packaged asset test and phone review remain pending for a new draft, a queued question, cancellation with attachments, follow-ups, remote paths, cloud and offline answers.
+The app caches the bundled documentation and each host's verified guide path in memory until process exit. On 2026-12-21 the first test run stopped at missing generated wallpaper strings. The retry regenerated the strings and compiled successfully. All 8 `BelalBoxGuideTest` and 7 `PromptExpansionTest` cases passed, including concurrent cache access and retries after cancellation. The packaged asset test and phone review remain pending for a new draft, a queued question, cancellation with attachments, follow-ups, remote paths, cloud and offline answers.
 
 ### 2026-12-21 · Phase 5 · Model dropdown size and alignment
 
@@ -330,7 +330,7 @@ Added source tests for the saved modes and old search results. Compilation, test
 
 Settings → Chat & navigation → Navigation pills → Handle & size now offers six designs and four layouts for the right edge. Capsule, Anchored dock and 100% idle opacity preserve the default presentation. The old shared scale seeds the floating pill and expanded icon sizes independently. The edge handle uses its saved size directly. The separate overview pill retains its own size. Direct access to overview hides the layout and icon controls.
 
-The [submitted Sidepill demo](https://github.com/user-attachments/files/36371324/antigempill1.html) supplied the handle silhouettes, layout choices and horizontal swipe interaction. Compared glass, sizing and motion with [Mangi-11’s Eta at 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui) (GPLv3), especially AgentChatBody.kt, AgentChatInputBar.kt, AgentAppShell.kt and GlassBackdrop.kt. Belal Box v2 keeps its own navigation glass, page order, orientation, saved height, locking and double-tap Back. The dock scrolls when needed and keeps the closer reachable. The preview shows overflow counts and handles selections locally.
+The [submitted Sidepill demo](https://github.com/user-attachments/files/36371324/Belal Box v2pill1.html) supplied the handle silhouettes, layout choices and horizontal swipe interaction. Compared glass, sizing and motion with [Mangi-11’s Eta at 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui) (GPLv3), especially AgentChatBody.kt, AgentChatInputBar.kt, AgentAppShell.kt and GlassBackdrop.kt. Belal Box v2 keeps its own navigation glass, page order, orientation, saved height, locking and double-tap Back. The dock scrolls when needed and keeps the closer reachable. The preview shows overflow counts and handles selections locally.
 
 Added source tests for all 24 preference combinations, migration and bounds. Compilation, tests and phone review remain pending. Check restored sizes, search dependencies, TalkBack, RTL, solid and glass surfaces, opening from both screen extremes, swipe versus drag, and ten pages with the keyboard open in landscape.
 
@@ -384,7 +384,7 @@ New installations use the latest compatible official Termux APT bootstrap for th
 
 Compared Mangi-11’s [Eta at 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui) (GPLv3), including AgentAppShell.kt, TopBarBackdrop.kt, GlassBackdrop.kt, AgentModelPicker.kt, AgentChatBody.kt, AgentChatInputBar.kt and SettingsScreen.kt. Belal Box v2 keeps SetupPage’s scroll capture, glass action capsules, solid fallback and step indicator. The preview reads the existing emulator. Only the expanded dialog attaches the native terminal, using the same controls as REA. Download and extraction retain a read-only log.
 
-The Zsh profile and plugin revisions came from the requested read-only ADB access to ai.antidev. Package paths adapt to each build. Compilation, tests and installation were not requested. Next review covers both ABIs, incorrect confirmation, Ctrl+C during upgrade and install, manual recovery, rotation, restart, resuming through Settings, ZIP restore and glass disabled.
+The Zsh profile and plugin revisions came from the requested read-only ADB access to ai.beldev2. Package paths adapt to each build. Compilation, tests and installation were not requested. Next review covers both ABIs, incorrect confirmation, Ctrl+C during upgrade and install, manual recovery, rotation, restart, resuming through Settings, ZIP restore and glass disabled.
 
 ### 2026-12-20 · Percentage blur
 
@@ -459,7 +459,7 @@ The [baseline record](00-baseline.md) covers the existing header, composer, agen
 ### 2026-12-15 · Phase 0 status bar retest
 
 - **Fix.** In `ProbeActivity.kt`, let the scrolling layer and header fade reach the top of the window. Reserve the status bar inset for the header controls and the list’s initial padding. Keep side, keyboard and bottom insets.
-- **Checks.** Built, verified the APK signature, updated only `ai.antigem.uiprobe` on the physical Android 16 phone and launched it. Observed scrolled text soften behind the system icons in light and dark mode. Header controls stayed below the icons.
+- **Checks.** Built, verified the APK signature, updated only `ai.belalbox.uiprobe` on the physical Android 16 phone and launched it. Observed scrolled text soften behind the system icons in light and dark mode. Header controls stayed below the icons.
 - **Phone check.** Scroll a message behind the clock in both themes. Check for a continuous fade and legible system icons. Awaiting user confirmation.
 
 ### 2026-12-15 · Phase 1 appearance and type
@@ -1116,7 +1116,7 @@ Phone test N/A for this plan update. No Android code or translations changed. No
 
 ### 2026-12-16 · 8.0B physical navigation results
 
-User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi, gesture navigation, font scale 0.90 and animator scale 0.5×. Installed Belal Box v2 Dev `ai.antidev` 2.0.9-beta.7 (168), last updated 19:35:47 local time. Exact APK source revision unknown. Main window only. No build, install or source changes. These results update the earlier pending ledger.
+User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 × 2772, 476 dpi, gesture navigation, font scale 0.90 and animator scale 0.5×. Installed Belal Box v2 Dev `ai.beldev2` 2.0.9-beta.7 (168), last updated 19:35:47 local time. Exact APK source revision unknown. Main window only. No build, install or source changes. These results update the earlier pending ledger.
 
 | Case | Observation |
 | --- | --- |
@@ -1165,7 +1165,7 @@ User-authorized ADB run on OnePlus CPH2487, Android 16 (API 36), portrait 1240 �
 
 ### 2026-12-16 · 8.1 · Settings home screenshots
 
-User-requested ADB screenshots on the physical OnePlus CPH2487, 1240 × 2772, dark theme, main window. Belal Box v2 Dev `ai.antidev` 2.0.9-beta.7 was already open to Settings. Last package update 20:41:51 local time. Exact source revision unknown.
+User-requested ADB screenshots on the physical OnePlus CPH2487, 1240 × 2772, dark theme, main window. Belal Box v2 Dev `ai.beldev2` 2.0.9-beta.7 was already open to Settings. Last package update 20:41:51 local time. Exact source revision unknown.
 
 - [Expanded](../../output/eta-ui/settings-qj9zne/expanded.png) and [scrolled](../../output/eta-ui/settings-qj9zne/scrolled.png) captures show the title moving from the start to the center. Content softens behind the pinned controls through the status area. Scrolling back restored the expanded header.
 - At rest the button circles are indistinct against black. The floating sparkle control overlaps the Themes chevron. Home still uses the pre-8.2 groups. No settings changed. These captures cover only home scroll, leaving the rest of the 8.1 checklist and N09 open.
@@ -1325,7 +1325,7 @@ Compared Mangi-11’s [Eta 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b
 Added Appearance → Custom fonts (`CUSTOM_FONTS`) on request. Each of the four searchable selectors has a sample, built-ins, a default and one imported file slot. A saved file can be selected again after trying a built-in. Choosing another file replaces that area’s copy. Deletion requires confirmation.
 
 - `CustomFontsPage.kt`, `AppearancePage.kt`, `SettingsSection.kt`, `ChatSettingsContent.kt` and `en.json` own the visit, picker, controls and labels. The old `TerminalFontRow.kt` was replaced by a link in `TerminalPage.kt`. `SettingsSearchIndex.kt` resolves the former terminal font recent to its new owner.
-- `CustomFonts.kt` and `AntiGemApplication.kt` restore independent choices. `FontFiles.kt` extracts the Termux size limit, header checks, decoding and file replacement for reuse. App, chat and editor files have separate private paths. The interactive terminal still uses `ThemeTerminal.kt` and `~/.termux/font.ttf`. A built-in override leaves that file intact. Re-select the file to follow external changes again. Run output with a custom session keeps its previous fixed typeface in `LocalTerminalDialog.kt`.
+- `CustomFonts.kt` and `BelalBoxApplication.kt` restore independent choices. `FontFiles.kt` extracts the Termux size limit, header checks, decoding and file replacement for reuse. App, chat and editor files have separate private paths. The interactive terminal still uses `ThemeTerminal.kt` and `~/.termux/font.ttf`. A built-in override leaves that file intact. Re-select the file to follow external changes again. Run output with a custom session keeps its previous fixed typeface in `LocalTerminalDialog.kt`.
 - `Type.kt` and `EtaAppearance.kt` set Material and Miuix families. Retired the inactive theme-ID font mapping from `ThemeExtras.kt`. `ChatType.kt` and `ReadAloudReader.kt` separate chat prose, composer and reader from app controls. `CodeEditorView.kt`, `IdeScreen.kt`, `ApiRequest.kt` and `NetComposer.kt` apply the editor family to text and line numbers in place. Font size and zoom preferences are unchanged.
 - Compared Mangi-11’s [Eta 0fbbd4b](https://github.com/Mangi-11/Eta/tree/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui), GPLv3, in `components/EtaFonts.kt`, `markdown/MarkdownStyle.kt` and `app/AgentAppTheme.kt`, plus Miuix 0.9.5-rc06 theme text styles. Belal Box v2 keeps the bundled JetBrains Mono NL for inline code and blocks in chat. The four selectors and imports are Belal Box v2 additions. The terminal and editor warn when sample glyph widths differ.
 - No compile, build, generated index, test, lint, install, emulator or phone run. Device fallback, long labels, picker cancellation, import persistence and live layout updates remain unverified.
@@ -1689,7 +1689,7 @@ The user’s `installDebug` stopped in `compileDebugKotlin` at `JarvisSettingsSc
 - `BACKUPS` uses `Backups.kt`, `ChatBackupsDialog`, `ProjectArchives` and `BackupRun`. Direct entry can show local setup or the selected Ubuntu backup route. The local scripts remain responsible for execution. Stop server still requires a separate retry. `ChatBackups` uses central directory flags to identify encryption before confirmation. Passwords stay out of navigation and command summaries. Project review distinguishes a plain ZIP from a manifest, shows destination conflicts, defaults to moving existing data aside and warns before overwrite. The runner uses `SettingsStatus` and `InstallationLog`.
 - `PROJECT_CHECKPOINTS` uses a lazy form, mode and retention choices and project records. History opens over the list. `CheckpointRestoreSheet` retains restore ownership. `FILE_PICKER` shows an example of exposed roots. `DATA_PROTECTION` reads administrator and component state on resume. The Android entry to `ManageSpaceActivity` keeps its own measurements, cache cleanup and typed wipe. `APP_RESET` keeps the separate `ResetPage` and `FactoryResetDialogs` guards, typed check and countdown. Search only navigates to Settings.
 - Legacy About launches open `ABOUT_HELP`. The version and product mark retain independent seven-tap and five-tap behavior. `ABOUT` owns package and device information, Bridge compatibility and external links. `UPDATES` owns the manual check, channel and schedule, retaining `AppUpdateDialog`. `CHANGELOG` keeps the installed preview and lazy timeline. `TROUBLESHOOT` allows cancellation and places actionable findings first. `DONATE` remains conditional on `Donate.enabled`.
-- `DEVELOPER` keeps the master switch, display and update choices, diagnostic links and app actions. `DIAGNOSTICS` uses separate Settings viewer and HUD ownership in `AntiGemLiveDiagnostics`. The intentional crash now requires confirmation. `DEV_LOGS` keeps a bounded selectable view and pauses following while reading. `DEV_RUNTIME` measures folders only on request.
+- `DEVELOPER` keeps the master switch, display and update choices, diagnostic links and app actions. `DIAGNOSTICS` uses separate Settings viewer and HUD ownership in `BelalBoxLiveDiagnostics`. The intentional crash now requires confirmation. `DEV_LOGS` keeps a bounded selectable view and pauses following while reading. `DEV_RUNTIME` measures folders only on request.
 
 **Evidence and limitations** · Source work only. No compilation, build, test, lint, index generation, installation, emulator, phone or other verification commands. Archive previews reflect the files seen at inspection time. The scripts still determine integrity, password validity and final paths. A picker copy or draft held by a dialog can be lost if Android destroys its host. Cancellation can wait for a blocking read. Debug builds disable release checks in the existing updater.
 

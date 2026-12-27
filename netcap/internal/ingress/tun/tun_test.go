@@ -25,10 +25,10 @@ import (
 	"gvisor.dev/gvisor/pkg/tcpip/transport/tcp"
 	"gvisor.dev/gvisor/pkg/tcpip/transport/udp"
 
-	"antigem/netcap/internal/dnsx"
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/ingress/tun"
-	"antigem/netcap/internal/service"
+	"belalbox/netcap/internal/dnsx"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/ingress/tun"
+	"belalbox/netcap/internal/service"
 )
 
 // phoneStack is the "app side": a second gVisor stack on the other end of the socket pair.

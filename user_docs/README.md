@@ -35,7 +35,7 @@ Explore the guides below to learn how each part of Belal Box v2 works:
 |---|---|---|
 | **00** | [Feature Coverage & Verification Proof](00-feature-coverage.md) | Exhaustive mapping and proof that every UI package, all 38 SettingsSection enums, and all 10 Jarvis settings tabs are documented. |
 | **01** | [Getting Started & First Launch](01-getting-started-and-onboarding.md) | Initial setup, app permissions, installing local Linux tools, phone vs. remote mode, the floating switcher widget, and system floating bubbles. |
-| **02** | [Chat & AI Conversations](02-chat-and-ai-conversations.md) | Chat layout, drawer history & the Active CLI Process dialog, sending messages, photos/files, voice dictation, thinking summaries, and sharing chats (`.antigem`). |
+| **02** | [Chat & AI Conversations](02-chat-and-ai-conversations.md) | Chat layout, drawer history & the Active CLI Process dialog, sending messages, photos/files, voice dictation, thinking summaries, and sharing chats (`.belalbox`). |
 | **03** | [AI Agents & Models](03-agents-and-models.md) | Understanding Antigravity, Claude Code, and OpenCode; live model lists & quotas; thinking effort pills & controls strip; custom API providers; accounts; and safety approvals. |
 | **04** | [Projects & Code Editor (IDE)](04-projects-and-ide.md) | Managing coding projects, writing code, viewing images, running apps, using Git, reviewing diffs, and viewing daemon logs. |
 | **05** | [Terminal & Linux Shell](05-terminal-and-shell.md) | Using the built-in terminal, managing multiple tabs (tmux), virtual touch keys, running commands, and connecting over SSH. |

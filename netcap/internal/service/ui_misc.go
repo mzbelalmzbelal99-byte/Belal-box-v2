@@ -8,9 +8,9 @@ import (
 	"os"
 	"strings"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/rules"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/rules"
+	"belalbox/netcap/internal/view"
 )
 
 // ---- WebSocket messages and raw chunks ----

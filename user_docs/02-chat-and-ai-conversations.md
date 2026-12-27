@@ -43,7 +43,7 @@ Tapping the **Menu Icon (☰)** in the top-left corner slides out the Chat Histo
   - **Copy Conversation ID**: Copies the internal session identifier to your clipboard.
   - **Export Markdown (.md)**: Saves the chat messages and code blocks as a standard markdown file.
   - **Export Standalone HTML**: Generates a self-contained, beautifully styled HTML document you can open in any browser.
-  - **Share**: Bundles the session into an interactive replay package (shows toast: *"Preparing .antigem share..."*).
+  - **Share**: Bundles the session into an interactive replay package (shows toast: *"Preparing .belalbox share..."*).
   - **Delete Conversation**: Opens the *"Delete Conversation?"* confirmation dialog to permanently remove the chat.
 - **Bottom Drawer Bar**:
   - 👤 **Accounts**: Shows who is signed in for each agent, current subscription tier, and sign-in status.

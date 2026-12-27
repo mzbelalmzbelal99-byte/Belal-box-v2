@@ -92,7 +92,7 @@ func TestPluginStream(t *testing.T) {
 			io.WriteString(out, `"]}}`)
 		}
 		fmt.Fprintln(out, `],"nextCursor":"more"}}`)
-		fmt.Fprintln(out, `{"id":"antigem-plugins-late","result":{}}`)
+		fmt.Fprintln(out, `{"id":"belalbox-plugins-late","result":{}}`)
 		fmt.Fprintln(out, `{"id":9,"result":{"ok":true}}`)
 	}()
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -115,7 +115,7 @@ func TestPluginStream(t *testing.T) {
 
 // Explicit opt-in only. Exercises the locally signed-in CLI without changing its plugins.
 func TestPluginLive(t *testing.T) {
-	if os.Getenv("ANTIGEM_TEST_CODEX_PLUGINS") != "1" {
+	if os.Getenv("BELALBOX_TEST_CODEX_PLUGINS") != "1" {
 		t.Skip("live Codex CLI disabled")
 	}
 	home, _ := os.UserHomeDir()

@@ -1,11 +1,11 @@
-import ai.antigem.build.GenerateStringsTask
+import ai.belalbox.build.GenerateStringsTask
 
 plugins {
     alias(libs.plugins.android.library)
 }
 
 android {
-    namespace = "ai.antigem.i18ncore"
+    namespace = "ai.belalbox.i18ncore"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

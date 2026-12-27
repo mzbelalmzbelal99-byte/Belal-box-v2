@@ -376,7 +376,7 @@ func (m *HubManager) FetchCsrfToken() string {
 		log.Printf("[FetchCsrfToken] NewRequest error: %v", err)
 		return ""
 	}
-	req.Header.Set("User-Agent", "antiGem-Go-Supervisor")
+	req.Header.Set("User-Agent", "belalBox-Go-Supervisor")
 
 	resp, err := client.Do(req)
 	if err != nil {
@@ -744,11 +744,11 @@ func (m *HubManager) start(recoverExited bool) error {
 	}
 	// files the app copied from the phone for its chats: readable even when outside-workspace access asks first
 	if home, err := os.UserHomeDir(); !m.Headless && err == nil && home != "" {
-		if uploads := filepath.Join(home, ".antigem", "uploads"); os.MkdirAll(uploads, 0o700) == nil {
+		if uploads := filepath.Join(home, ".belalbox", "uploads"); os.MkdirAll(uploads, 0o700) == nil {
 			args = append(args, "--add-dir="+uploads)
 		}
 		// Agent memory: memory files and past chats the agent reads when the app tells it about them
-		if mem := filepath.Join(home, ".antigem", "memory"); os.MkdirAll(mem, 0o700) == nil {
+		if mem := filepath.Join(home, ".belalbox", "memory"); os.MkdirAll(mem, 0o700) == nil {
 			args = append(args, "--add-dir="+mem)
 		}
 	}
@@ -881,7 +881,7 @@ func (m *HubManager) start(recoverExited bool) error {
 		err := cmd.Wait()
 		// Android can kill just agy. End any helpers still in its dedicated
 		// process group before advertising the exit to the phone.
-		if runtime.GOOS == "android" && os.Getenv("ANTIGEM_SERVER_RUN") != "" {
+		if runtime.GOOS == "android" && os.Getenv("BELALBOX_SERVER_RUN") != "" {
 			procgroup.Terminate(cmd.Process.Pid, true)
 		}
 		cancel()

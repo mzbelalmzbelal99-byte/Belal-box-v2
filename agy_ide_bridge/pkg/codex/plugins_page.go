@@ -33,7 +33,7 @@ type pluginPageRequest struct {
 // Codex app-server emits {"id":...,"result":...} on stdout. Use a separate
 // string ID namespace so even a late reply can be drained without buffering.
 func pluginReplyID(line []byte) string {
-	if !bytes.Contains(line[:min(len(line), 256)], []byte(`"antigem-plugins-`)) {
+	if !bytes.Contains(line[:min(len(line), 256)], []byte(`"belalbox-plugins-`)) {
 		return ""
 	}
 	d := json.NewDecoder(bytes.NewReader(line))
@@ -49,7 +49,7 @@ func pluginReplyID(line []byte) string {
 		if d.Decode(&value) != nil {
 			return ""
 		}
-		if key == "id" && strings.HasPrefix(value, "antigem-plugins-") {
+		if key == "id" && strings.HasPrefix(value, "belalbox-plugins-") {
 			return value
 		}
 	}
@@ -90,7 +90,7 @@ func (m *Manager) fetchPlugins(ctx context.Context, p *process, method string, p
 	if os.Getenv("TMPDIR") == "" && m.termuxPrefix() != "" {
 		dir = m.HomeDir
 	}
-	f, err := os.CreateTemp(dir, "antigem-codex-plugins-*")
+	f, err := os.CreateTemp(dir, "belalbox-codex-plugins-*")
 	if err != nil {
 		return nil, err
 	}
@@ -110,7 +110,7 @@ func (m *Manager) fetchPlugins(ctx context.Context, p *process, method string, p
 	defer stop()
 	p.mu.Lock()
 	p.nextID++
-	id := fmt.Sprintf("antigem-plugins-%d", p.nextID)
+	id := fmt.Sprintf("belalbox-plugins-%d", p.nextID)
 	if p.pluginPipes == nil {
 		p.pluginPipes = make(map[string]*io.PipeWriter)
 	}

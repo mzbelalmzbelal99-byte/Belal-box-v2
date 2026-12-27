@@ -83,14 +83,14 @@ module.exports = async ({ github, context, core }) => {
     }
     // Only our bot can start a timer. Never trust a marker pasted by a contributor.
     async function find(key) {
-      return (await thread()).find(c => isBot(c.user) && c.body?.startsWith('<!-- antigem:' + key + ':'))
+      return (await thread()).find(c => isBot(c.user) && c.body?.startsWith('<!-- belalbox:' + key + ':'))
     }
     function started(comment) {
-      return Number(comment?.body.match(/^<!-- antigem:[\w-]+:(\d+) -->/)?.[1]) || 0
+      return Number(comment?.body.match(/^<!-- belalbox:[\w-]+:(\d+) -->/)?.[1]) || 0
     }
     async function note(key, message, since = 0) {
       const old = await find(key)
-      const body = '<!-- antigem:' + key + ':' + since + ' -->\n' + message + signature
+      const body = '<!-- belalbox:' + key + ':' + since + ' -->\n' + message + signature
       if (old?.body === body) return old
       if (old) {
         await issues.updateComment({ ...repo, comment_id: old.id, body })
@@ -122,7 +122,7 @@ module.exports = async ({ github, context, core }) => {
       // Each closure is a separate event. Keep the reason of the most recent
       // one so a later correction cannot undo an unrelated decision.
       await issues.createComment({
-        ...item, body: '<!-- antigem:closed-' + key + ':0 -->\n**Closed automatically**\n\n' + message + signature,
+        ...item, body: '<!-- belalbox:closed-' + key + ':0 -->\n**Closed automatically**\n\n' + message + signature,
       })
       if (pr) {
         await pulls.update({ ...repo, pull_number: number, state: 'closed' })
@@ -137,10 +137,10 @@ module.exports = async ({ github, context, core }) => {
       // Never undo a maintainer's closure. Only recover our own corrected issue reports.
       if (pr || !isBot(issue.closed_by) || !(reply || edit)) return
       const resolution = (await thread()).filter(c => isBot(c.user) &&
-        c.body?.startsWith('<!-- antigem:closed-')).at(-1)
+        c.body?.startsWith('<!-- belalbox:closed-')).at(-1)
       const corrected = edit && !['version', 'experience'].includes(problem) &&
-        /^<!-- antigem:closed-(version|experience):/.test(resolution?.body)
-      const answered = waiting.length && (resolution?.body.startsWith('<!-- antigem:closed-expired:') ||
+        /^<!-- belalbox:closed-(version|experience):/.test(resolution?.body)
+      const answered = waiting.length && (resolution?.body.startsWith('<!-- belalbox:closed-expired:') ||
         (!resolution && names.has('stale')))
       if (!corrected && !answered) return
       if (Object.keys(decisions).some(name => names.has(name))) return

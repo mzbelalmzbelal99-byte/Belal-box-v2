@@ -424,7 +424,7 @@ func (m *Manager) start() (*process, error) {
 	if err := phoneenv.Apply(cmd, "DSH"); err != nil {
 		return nil, err
 	}
-	cmd.Env = append(cmd.Env, "ANTIGEM_DSH_CONTROL="+m.l.controlSocket(), "ANTIGEM_DSH_APPROVALS="+m.l.approvalsFile())
+	cmd.Env = append(cmd.Env, "BELALBOX_DSH_CONTROL="+m.l.controlSocket(), "BELALBOX_DSH_APPROVALS="+m.l.approvalsFile())
 	cmd.Env = append(cmd.Env, cfg.startEnv()...)
 	stdin, err := cmd.StdinPipe()
 	if err != nil {
@@ -751,7 +751,7 @@ func (m *Manager) handleLine(p *process, line []byte) {
 
 func (m *Manager) onServerRequest(p *process, msg wireMessage, line []byte) {
 	if !appHandledRequests[msg.Method] {
-		_ = m.write(p, map[string]interface{}{"jsonrpc": "2.0", "id": msg.ID, "error": map[string]interface{}{"code": -32601, "message": "not supported by AntiGem: " + msg.Method}})
+		_ = m.write(p, map[string]interface{}{"jsonrpc": "2.0", "id": msg.ID, "error": map[string]interface{}{"code": -32601, "message": "not supported by BelalBox: " + msg.Method}})
 		return
 	}
 	var prm struct {
@@ -915,7 +915,7 @@ func (m *Manager) ReplyRequest(key string, result json.RawMessage, rpcErr *RPCEr
 		msg["result"] = result
 	}
 	// every app learns the request is settled (another device may show it)
-	resolved, _ := json.Marshal(map[string]interface{}{"method": "antigem/request-resolved", "params": map[string]string{"key": key}})
+	resolved, _ := json.Marshal(map[string]interface{}{"method": "belalbox/request-resolved", "params": map[string]string{"key": key}})
 	m.evMu.Lock()
 	m.appendLocked(resolved, key)
 	m.evMu.Unlock()
@@ -990,7 +990,7 @@ func (m *Manager) followStream(p *process) {
 	}
 }
 
-// relayStream forwards one {"stream":[…]} batch as {"type":"bridge_live","data":{"method":"antigem/stream",
+// relayStream forwards one {"stream":[…]} batch as {"type":"bridge_live","data":{"method":"belalbox/stream",
 // "params":{"items":[…]}}}. Live only, never buffered or replayed: the finished assistant/message carries the text.
 func (m *Manager) relayStream(line []byte) {
 	var batch struct {
@@ -1001,7 +1001,7 @@ func (m *Manager) relayStream(line []byte) {
 	}
 	frame, err := json.Marshal(map[string]interface{}{
 		"type": "bridge_live",
-		"data": map[string]interface{}{"method": "antigem/stream", "params": map[string]json.RawMessage{"items": batch.Stream}},
+		"data": map[string]interface{}{"method": "belalbox/stream", "params": map[string]json.RawMessage{"items": batch.Stream}},
 	})
 	if err != nil {
 		return

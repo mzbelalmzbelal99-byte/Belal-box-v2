@@ -115,8 +115,8 @@ Under **Settings → Terminal & Shell**, you can configure whether the shell exe
 
 ### Why do terminal tools sometimes show two paths to the same file?
 
-On Android's primary profile, `/data/data/ai.antigem/files` and
-`/data/user/0/ai.antigem/files` are two names for the same app directory.
+On Android's primary profile, `/data/data/ai.belalv2/files` and
+`/data/user/0/ai.belalv2/files` are two names for the same app directory.
 New local Termux sessions use `/data/user/0` for app paths in `HOME`, `SHELL`,
 `PREFIX`, `PATH`, and `TMPDIR`. The package name can differ by build, and other
 Android profiles use the directory Android provides for that profile. Your own
@@ -128,7 +128,7 @@ either spelling to the one used by the environment first. On Android versions
 that use a bind mount for the alias, `realpath` alone can leave both spellings intact.
 
 ```sh
-antigem_path() (
+Belal Box v2_path() (
     app_files=${PREFIX%/usr}
     case "$app_files" in
         /data/user/0/*/files)
@@ -145,7 +145,7 @@ antigem_path() (
 )
 ```
 
-Use `antigem_path "$path"` on paths from both tools before comparing them.
+Use `Belal Box v2_path "$path"` on paths from both tools before comparing them.
 
 ### ❌ Symptom: My terminal tab disappeared or reopened with my old session.
 - **Explanation**: Belal Box v2 uses persistent **tmux** sessions. When you reopen the terminal, it connects to existing background sessions (*"Restoring active terminal sessions..."*). Your running programs, command history, and shell state are preserved.

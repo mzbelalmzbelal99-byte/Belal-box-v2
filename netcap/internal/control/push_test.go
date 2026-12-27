@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"antigem/netcap/internal/ingress/proxy"
-	"antigem/netcap/internal/service"
+	"belalbox/netcap/internal/ingress/proxy"
+	"belalbox/netcap/internal/service"
 )
 
 // connect sets up the engine end and the fake app end of a control channel.

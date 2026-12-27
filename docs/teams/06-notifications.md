@@ -12,7 +12,7 @@ for; everything else is there to look at, silently.**
   (HIGH) and `agent_finished` (DEFAULT). Chat on screen → nothing; app in front → `AttentionBanner` (one slot); app in
   background → notification. Actions: Approve / Deny / question options / Reply (RemoteInput) / Open. No grouping.
 - The only filter is `AgentNotifier.eligible()`: it skips Jarvis chats, Jarvis tasks, Jarvis managers, and any chat
-  that is not in `vm.allConversations`. The same filter feeds the banner, the "Working: …" line in `AntiGemService`'s
+  that is not in `vm.allConversations`. The same filter feeds the banner, the "Working: …" line in `BelalBoxService`'s
   notification, and the pet (`petEvents`, `waitingChats`, `glanceChats`).
 - `ChatCompletionMonitor` buzzes (pref `vibrate_on_complete`) and feeds `HomeSnapshot` (widget "done" ticks),
   `MemorySync` and Jarvis announcements when any chat goes busy → idle; it only skips Jarvis chats.
@@ -113,7 +113,7 @@ Android channels (users can tune each one in system settings):
 | `teams_messages` | DEFAULT | level 2 replies and results |
 | `teams_updates` | LOW | routine "notify me", morning summary, "N more updates" summary |
 
-The ongoing status uses **no new notification**: `AntiGemService`'s existing line gets "Teams: 2 working · 1 needs you"
+The ongoing status uses **no new notification**: `BelalBoxService`'s existing line gets "Teams: 2 working · 1 needs you"
 (updated at most every 5 s, only while something works or waits).
 
 Actions:

@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/redact"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/redact"
+	"belalbox/netcap/internal/view"
 )
 
 // DiffOptions for Diff.

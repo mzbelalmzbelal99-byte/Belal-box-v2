@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "ai.antigem.chatmodels"
+    namespace = "ai.belalbox.chatmodels"
     compileSdk = 37
     compileSdkMinor = 2
     defaultConfig {

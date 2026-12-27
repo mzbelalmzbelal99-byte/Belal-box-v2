@@ -35,8 +35,8 @@ func TestPathSizeExcludingAndSymlinks(t *testing.T) {
 }
 
 func TestDisplayPathAndIsUnder(t *testing.T) {
-	home := "/data/user/0/ai.antidev/files/home"
-	prefix := "/data/user/0/ai.antidev/files/usr"
+	home := "/data/user/0/ai.beldev2/files/home"
+	prefix := "/data/user/0/ai.beldev2/files/usr"
 	if got := DisplayPath(home, prefix, filepath.Join(home, ".codex")); got != "~/.codex" {
 		t.Fatalf("got %q", got)
 	}
@@ -159,8 +159,8 @@ func TestValidateRemovePathBlocksProtectedPaths(t *testing.T) {
 		filepath.Join(home, ".local", "share"),
 		filepath.Join(home, ".config"),
 		filepath.Join(home, ".cache"),
-		filepath.Join(home, ".antigem"),
-		filepath.Join(home, ".antigem_bridge"),
+		filepath.Join(home, ".belalbox"),
+		filepath.Join(home, ".belalbox_bridge"),
 	}
 	for _, p := range blocked {
 		if err := ValidateRemovePath(home, prefix, p); err == nil {
@@ -171,8 +171,8 @@ func TestValidateRemovePathBlocksProtectedPaths(t *testing.T) {
 		filepath.Join(home, ".codex"),
 		filepath.Join(home, ".local", "bin", "agy"),
 		filepath.Join(home, ".local", "share", "claude"),
-		filepath.Join(home, ".antigem", "claude-attachments"),
-		filepath.Join(home, ".antigem_bridge", "opencode"),
+		filepath.Join(home, ".belalbox", "claude-attachments"),
+		filepath.Join(home, ".belalbox_bridge", "opencode"),
 		filepath.Join(prefix, "bin", "claude"),
 	}
 	for _, p := range allowed {

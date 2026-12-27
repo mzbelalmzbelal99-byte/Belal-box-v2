@@ -1,4 +1,4 @@
-module antigem/netcap
+module belalbox/netcap
 
 go 1.26.12
 

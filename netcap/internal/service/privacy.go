@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"antigem/netcap/internal/flow"
-	"antigem/netcap/internal/privacy"
-	"antigem/netcap/internal/view"
+	"belalbox/netcap/internal/flow"
+	"belalbox/netcap/internal/privacy"
+	"belalbox/netcap/internal/view"
 )
 
 // DeviceFacts are the device's real IDs and names the app sends for the privacy report. They stay in this process's

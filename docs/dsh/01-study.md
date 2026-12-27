@@ -1,7 +1,7 @@
 # 01 · Phone study (2026-12-02)
 
 Everything here was measured on the phone (OnePlus CPH2487, Android 16, kernel 5.10, arm64) in the debug app
-`ai.antidev`, with dsh **0.2.2-rc.5** (npm `latest` on that day; `0.2.3-alpha.3` was the newest alpha). A small
+`ai.beldev2`, with dsh **0.2.2-rc.5** (npm `latest` on that day; `0.2.3-alpha.3` was the newest alpha). A small
 JSON-RPC driver did what the bridge will do: start `dsh --profile sdk`, send prompts, answer questions, follow the
 companion plugin's live stream. Models: OpenRouter free models, then **DeepSeek V4.1 Flash** through Sail (the user's
 key).
@@ -40,7 +40,7 @@ helper), `koffi`, `node-pty`, `protobufjs`.
 | start (`initialize` answered) | 11–16 s |
 | memory, idle, one chat loaded | ~300 MB RSS |
 | `dsh --version` | 0.7 s |
-| reading a saved chat (zstd log → JSON lines, old `antigem-read.cjs`) | 0.4 s for a small chat |
+| reading a saved chat (zstd log → JSON lines, old `Belal Box v2-read.cjs`) | 0.4 s for a small chat |
 | input tokens per request | ~10k (tool schemas 7.4k, system 1.2k); DeepSeek served ~95 % from cache after the first step |
 
 ## Protocol facts (SDK JSON-RPC over stdin/stdout, one message per line)

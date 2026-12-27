@@ -1,11 +1,11 @@
 # 06 · Android app side
 
-## New Kotlin files (`app/src/main/java/ai/antigem/data/netcap/`)
+## New Kotlin files (`app/src/main/java/ai/belalbox/data/netcap/`)
 
 | File | Job |
 |---|---|
 | `NetcapManager.kt` | starts, stops and restarts the engine, owns the control socket, exposes state |
-| `NetcapBinary.kt` | checks and installs the executable at `$PREFIX/bin/antigem-netcap` |
+| `NetcapBinary.kt` | checks and installs the executable at `$PREFIX/bin/Belal Box v2-netcap` |
 | `NetcapVpnService.kt` | the `VpnService`: builds the tunnel for the chosen apps, hands it to the engine, notification with Stop, `onRevoke` |
 | `NetcapControl.kt` | control-socket messages (protobuf frames), sending the tunnel handle, answering owner lookups |
 | `NetcapCert.kt` | stores the CA key encrypted with the Keystore; export; root install, remove and status |
@@ -108,7 +108,7 @@ saves all of it for everyone who doesn't use the feature, so the merge was dropp
   uses the published files and `build` followed by `pin --local` uses your own build.
 - **Engine startup.** `NetcapBinary` checks the executable against the APK's hash before each launch. The old
   `bin/netcap` path also belongs to Termux's `libcap-ng`, whose command rejects `serve`. A matching legacy engine
-  is copied to `bin/antigem-netcap` without changing the old path. Otherwise Belal Box v2 uses the bundled engine or
+  is copied to `bin/Belal Box v2-netcap` without changing the old path. Otherwise Belal Box v2 uses the bundled engine or
   downloads the pinned archive, verifies it before extraction and checks the executable before renaming it into place.
   A failed update leaves the previous executable in place.
 - **When updates run.** Settings → Network Interceptor offers Download when the release pin changes. An engine

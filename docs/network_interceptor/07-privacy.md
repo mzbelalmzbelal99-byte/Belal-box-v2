@@ -44,7 +44,7 @@ HIGH  advertising ID → graph.facebook.com (22×), app-measurement.com (9×) ·
 HIGH  installed apps list (143 packages) → api.some.app /v2/device · f88
 MED   Android ID (sha256) → api.some.app (4×)
 LOW   plain http → img.some.app (images only)
-full report: ~/.antigem/netcap/sessions/s5/out/privacy-com.some.app.md
+full report: ~/.belalbox/netcap/sessions/s5/out/privacy-com.some.app.md
 ```
 
 ### As built (first version, 2026-11-29)

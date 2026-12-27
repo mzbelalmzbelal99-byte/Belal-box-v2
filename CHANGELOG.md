@@ -109,7 +109,7 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 
 ## 3.0.0-alpha.1 (alpha) · 2026-12-17
 
-1. First Belal Box v2 v3 alpha preview (installs side-by-side as Alpha / ai.antialp)
+1. First Belal Box v2 v3 alpha preview (installs side-by-side as Alpha / ai.belalpx)
 2. Improved chat screen,sidebar(setting is in partial pending)
 
 ## 2.0.9 · 2026-12-25
@@ -297,7 +297,7 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 30. ADB Connect now tells you when the Shizuku app is frozen or disabled, and opens its App info
 31. The app update, Beta off, shared files, settings reset and IDE bridge update dialogs no longer close from a stray tap outside them
 32. If the phone turns off while Belal Box v2 saves its settings and the file gets damaged, the app no longer crashes at every start: it rebuilds the settings, brings back the ones it has a copy of, and tells you which to check
-33. Belal Box v2 moved to the antigem organization on GitHub (github.com/antigem): the update check, downloads and links in the app now use it. Old links keep working
+33. Belal Box v2 moved to the upstream organization on GitHub (github.com/mzbelalmzbelal99-byte/Belal-box-v2): the update check, downloads and links in the app now use it. Old links keep working
 34. Fixed a crash on some phones when the app showed a notification
 35. Fixed the keyboard closing in chat or Jarvis while an agent or a plugin used the browser in the background
 36. Fixed voice dictation repeating the text twice when you stop it
@@ -329,12 +329,12 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 2. Community plugins, pets and mini apps: Custom Belal Box v2 Plugins, the Pet Store and Get apps can now list items that stay in their makers' GitHub repositories, reviewed and pinned to one version. The app downloads them from the maker's repository and refuses any file that differs from the reviewed one. Community plugins show who made them
 3. DeepSeek Harness now installs with pnpm: installing and updating take about half a minute instead of about 6 minutes, it starts 2 to 2.5 times faster, and it takes 0.7 GB instead of 1.1 GB. If you installed it with the previous beta, the app offers to reinstall it (or later: Settings → DeepSeek Harness → Install & server → Check / repair). Your chats, settings, keys and plugins stay
 4. The banner that tells you a chat needs you can now be swiped away to the left, right or up. A short swipe springs back, and swiping no longer presses its buttons
-5. Belal Box v2 moved to the antigem organization on GitHub (github.com/antigem): the update check, downloads and links in the app now use it. Old links keep working
+5. Belal Box v2 moved to the upstream organization on GitHub (github.com/mzbelalmzbelal99-byte/Belal-box-v2): the update check, downloads and links in the app now use it. Old links keep working
 6. Fixed a crash on some phones when the app showed a notification
 
 ## 2.0.7-beta.3 (beta) · 2026-12-04
 
-1. Added antigravity website mode too to use antigravity in a browser(people who dont like antigem for them
+1. Added antigravity website mode too to use antigravity in a browser(people who dont like Belal Box v2 for them
 2. Added DeepSeek Harness (dsh), DeepSeek's coding agent, as a new chat agent. Use DeepSeek or any other provider: 24 are built in, or add your own OpenAI, Anthropic or Gemini compatible endpoint. The app installs it for you (about 6 minutes, 1.1 GB) in Settings → DeepSeek Harness, which also has providers and models, MCP servers, plugins and skills. For now it is only in the normal build, not yet in the Ubuntu chroot or x86_64 builds
 3. Browser access for DeepSeek Harness and Antigravity (off by default): the Browser chip in a chat opens the agent's own web page, with the same chats, in a browser on this phone. For Antigravity, turn it on in Settings → Antigravity → Account & CLI → Browser access. Only a browser that opened the app's one-time link gets in
 4. Android Automation: added Virtual screen (Settings → Android Automation, Android 11 and newer, needs ADB, Shizuku or root). The AI opens and uses apps on a hidden second screen while you keep using your phone. Watch it live, touch it, type into it, and move an app to your screen or back. Works best on Android 14 and newer
@@ -537,7 +537,7 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 67. Fixed Belal Box v2 crashing when the phone's storage is full
 68. Commands and scripts now show a clear message when the local environment isn't installed yet, instead of failing
 69. More security: plugins ask before every install and update, other apps can no longer make Belal Box v2 open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
-70. Plugins in /sdcard/antiGem/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
+70. Plugins in /sdcard/belalBox/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
 71. Backups without "include secrets" now leave out SSH keys, API keys, logins and shell histories, and crash reports hide paths, addresses and tokens before you see or send them
 72. Added a Phone tools key in Settings → Where agents run: make a new key if you think yours leaked. On servers, the bridge token no longer shows in the process list
 73. Wireless debugging that Belal Box v2 turned on now turns itself off after 10 idle minutes, and a changed SSH host key now shows the new key's fingerprint
@@ -607,7 +607,7 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 3. Web pages in chat can now be sites made of several files (HTML, CSS, JS) or a page saved on the phone, and the new /playground command makes live HTML/CSS/JS pages
 4. The IDE can show Markdown files as a formatted preview, and switch back to editing the source
 5. More security: plugins ask before every install and update, other apps can no longer make Belal Box v2 open its private files, and home-screen shortcuts and widgets are signed (Settings → Home screen → Link key)
-6. Plugins in /sdcard/antiGem/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
+6. Plugins in /sdcard/belalBox/extensions no longer load, because any app could put code there: install them again in Settings → Plugins
 7. Jarvis: approve a command by voice ("yes, run it"), see everything Jarvis approved for you, and it asks before switching Claude Code to a mode that asks you less
 8. Backups without "include secrets" now leave out SSH keys, API keys, logins and shell histories, and crash reports hide paths, addresses and tokens before you see or send them
 9. Added a Phone tools key in Settings → Where agents run: make a new key if you think yours leaked. On servers, the bridge token no longer shows in the process list
@@ -743,7 +743,7 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 
 ## 2.0.0 · 2026-11-19
 
-1. New app package ai.antigem: Belal Box v2 now runs its own Linux environment, the separate com.termux build is no longer needed
+1. New app package ai.belalv2: Belal Box v2 now runs its own Linux environment, the separate com.termux build is no longer needed
 2. Added rootfs v2 (Nov 19) with a choice of GitHub or Hugging Face download, and a link to each page to download the zip by hand
 3. Added on-the-fly rewriting of Termux packages for Belal Box v2, so pkg/apt installs work under the new package name
 4. Added Skills and Plugins management for Codex, OpenCode and Claude: install, update and remove from GitHub
@@ -764,12 +764,12 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 
 ## 2.0.0 · 2026-11-18
 
-1. Testing to work antigem without termux package name
+1. Testing to work Belal Box v2 without termux package name
 
 ## 1.2.0 · 2026-11-12
 
 1. Added support for uploading image in chat using camera
-2. Added antigem mini app support to create app and install inside antigem or share to other(in beta state)
+2. Added Belal Box v2 mini app support to create app and install inside Belal Box v2 or share to other(in beta state)
 
 ## 1.1.8 · 2026-11-11
 
@@ -940,17 +940,17 @@ For what the app can do today, see the [README](README.md), the [docs](docs/) an
 ## 1.0.2 · 2026-10-01
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.belalbox and com.termux packages
 3. In-app seamless auto-updater with live download progress
 
 ## 1.0.1 · 2026-09-30
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.belalbox and com.termux packages
 3. In-app seamless auto-updater with live download progress
 
 ## 1.0.0 · 2026-09-30
 
 1. Initial release with centralized versioning system
-2. Support for com.antigem and com.termux packages
+2. Support for com.belalbox and com.termux packages
 3. In-app seamless auto-updater with live download progress
