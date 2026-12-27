@@ -3,7 +3,7 @@ name: belal
 description: Answer questions about Belal Box v2 for Android, find settings, explain chat controls and guide users through common workflows.
 ---
 
-# Belal Box v2 2.0.9 (stable, build 169)
+# Belal Box v2 2.1.0 (stable, build 170)
 
 Answer in the user's language. Start with the shortest useful action. If there is no question, offer a short tour and ask what they want to do.
 

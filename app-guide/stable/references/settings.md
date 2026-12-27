@@ -1,4 +1,4 @@
-# Belal Box v2 2.0.9 (stable, build 169) · Settings
+# Belal Box v2 2.1.0 (stable, build 170) · Settings
 English labels follow Settings search. Some controls depend on the device, provider, enabled agents or connection.
 Choose a language or pet before opening its editor. With Ubuntu chroot active, X11 Desktop is directly under Linux integrations.
 
@@ -51,7 +51,7 @@ Beta updates, and how often Belal Box v2 checks for a new version
 - OpenCode
 - Agent updates (search terms: CLI versions)
 - Check for Updates — Checks GitHub releases for new versions and downloads the matching APK directly. (search terms: software updates manual version upgrade)
-- Time unit
+- Time unit — The unit for how often the app checks for updates in the background.
 - Always get beta updates — Keep getting betas after each stable release. Turning this off keeps beta updates on until the next stable release. (search terms: permanent beta preview testing stable channel)
 - Check in the background — Notifies you when a new version is out, even when Belal Box v2 is closed. (search terms: automatic schedule interval notify)
 - Every
@@ -104,10 +104,10 @@ Antigravity chats on a Google cloud machine (Remote Agents)
 ## Settings → Agents → Antigravity → Commands & Permissions
 Auto-run policy, sandbox mode, and tool approvals
 - Artifact Review Policy — Controls whether the assistant asks you to review and approve documents it creates. (search terms: approve documents plans turbo)
-- Files outside the workspace
+- Files outside the workspace — What the agent may do with files outside the workspace: ask, allow or deny.
 - Review File Edits & Writes — Prompt for confirmation before assistant applies file edits or writes code to disk. (search terms: approve confirm changes)
 - Security Presets — Controls terminal command execution and file access outside working directory. (search terms: auto run turbo full machine permissions)
-- Terminal command execution
+- Terminal command execution — Whether the agent runs terminal commands by itself or asks you every time.
 - Terminal Sandbox Isolation — Isolates commands in a sandbox without host network access. Keep it off for Hub: commands then run directly in your Termux / Linux environment. (search terms: safe secure container commands)
 
 ## Settings → Agents → Antigravity → Commands & Permissions → Approval duration
@@ -116,7 +116,7 @@ When you click approve on a tool prompt, how long should permission remain grant
 
 ## Settings → Agents → Antigravity → Commands & Permissions → Permission rules
 Explicit Allow, Deny, and Ask rules for commands, MCP tools, and file paths (globalPermissionGrants).
-- Filter rules
+- Filter rules — Shows only the rules of the action you pick: allow, ask or deny.
 - Add Rule
 - Granular Permission Grants — Explicit Allow, Deny, and Ask rules for commands, MCP tools, and file paths (globalPermissionGrants). (search terms: allow deny ask rules add)
 
@@ -418,7 +418,7 @@ Global and per-agent variables for local terminals, runs and agents on this phon
 - MCP configurations — Use saved variable copies a non-private value into the MCP configuration. If you change or delete the original, update or remove each saved copy separately.
 - Variable name
 - When changes take effect — Running processes keep their old values. Open a new terminal, start a new run or restart the affected agent. (search terms: exit app reopen restart terminal server chroot)
-- Scope (search terms: global per agent)
+- Scope — Applies these variables to every agent, or only to the agent you pick here. (search terms: global per agent)
 - Value
 
 ## Settings → Agents → Global context
@@ -460,7 +460,7 @@ Temperature, Top-K and Top-P: the model's own defaults.
 - System prompt
 - Temperature
 - Thinking
-- Compact at
+- Compact at — Summarizes the chat automatically once it reaches this size, keeping the context small.
 - Top-K
 - Top-P
 
@@ -537,7 +537,7 @@ Choose a built-in scene or a photo for chat
 - Follow light and dark mode (search terms: wallpaper automatic)
 - Background (search terms: wallpaper built-in scenes)
 - Choose picture (search terms: wallpaper change image photo gallery)
-- Fade (search terms: wallpaper dim opacity brightness contrast)
+- Fade — Darkens the wallpaper behind your messages so the text stays easy to read. (search terms: wallpaper dim opacity brightness contrast)
 - None (search terms: remove wallpaper plain background)
 - My picture (search terms: wallpaper saved photo)
 - Soften the picture — A light blur, so a busy picture doesn't compete with the text (search terms: wallpaper photo blur)
@@ -574,14 +574,14 @@ App, chat, terminal and code editor
 Blur strength and menu animations
 - Menu expansion — Expand menus from the button. Turn off for a lighter fade and zoom. (search terms: menu animations dropdown popup transitions miuix)
 - Preview (search terms: glass compare)
-- Blur strength (search terms: glass blur radius percent)
-- Try menu
+- Blur strength — How strong the background blur is behind glass surfaces. (search terms: glass blur radius percent)
+- Try menu — Previews the menu in system, light or dark before you keep it.
 - Glass effects — Blur content behind headers, chat controls and menus. Turn off for smoother scrolling. (search terms: glass blur liquid frosted solid)
 - Liquid glass — Bends the background around glass edges. May cause severe lag. (search terms: pure liquid glass lens refraction)
-- Edge refraction (search terms: glass bend lens distortion)
+- Edge refraction — Bends what you see through the edge of the glass, like a real lens. (search terms: glass bend lens distortion)
 - Reset glass adjustments (search terms: blur liquid glass defaults)
-- Color saturation (search terms: glass color intensity)
-- Surface tint (search terms: glass surface opacity)
+- Color saturation — Boosts or reduces the color intensity seen through the glass. (search terms: glass color intensity)
+- Surface tint — Adds more of your theme's surface color behind the text. (search terms: glass surface opacity)
 
 ## Settings → Appearance → Pets
 Your floating buddy: pick one, its look, how it behaves and how much battery it may use
@@ -599,16 +599,16 @@ Import a pack, create with AI or browse the store
 
 ## Settings → Appearance → Pets → Behavior
 Size, activity, speech and feedback
-- Tricks on its own (search terms: pet activity idle animations)
+- Tricks on its own — How often the pet performs tricks on its own: off, rarely, normally or often. (search terms: pet activity idle animations)
 - React to the agent — Thinks while the agent works and celebrates when it finishes (search terms: pet working celebrate)
-- Bubble time (search terms: pet speech duration seconds)
+- Bubble time — How long a speech bubble stays on screen. (search terms: pet speech duration seconds)
 - Effects — Hearts, sparkles and each pet's own effects (foxfire, snow, bubbles…) (search terms: pet particles hearts sparkles)
 - Vibrate on touch (search terms: pet buzz haptic)
 - Hide while typing — Out of the way while the keyboard is open (search terms: pet keyboard input)
-- Opacity (search terms: pet transparent fade)
+- Opacity — Makes the pet more transparent so it covers less of what is behind it. (search terms: pet transparent fade)
 - Restore pet defaults (search terms: reset pet settings)
-- Size (search terms: pet bigger smaller scale)
-- Falls asleep when left alone (search terms: pet idle nap timeout)
+- Size — Scales the pet bigger or smaller on the screen. (search terms: pet bigger smaller scale)
+- Falls asleep when left alone — The pet falls asleep after being left alone this long. (search terms: pet idle nap timeout)
 - Speech bubbles (search terms: pet talk text lines)
 - Wander around — Off: it stays where you put it (search terms: pet walk move roam)
 
@@ -618,18 +618,18 @@ Try its moves, pick its colors and name
 ## Settings → Appearance → Pets → My pets → Customize pet
 Try its moves, pick its colors and name
 - Name (search terms: pet nickname)
-- Brightness
+- Brightness — Lightens or darkens this pack's colors.
 - Delete
 - Export
-- Hue
+- Hue — Shifts this pack's colors around the color wheel.
 - Face the other way
 - Reset colour
-- Saturation
-- Speed
+- Saturation — Makes this pack's colors more vivid or more washed out.
+- Speed — How fast this pack's animations play.
 - What it does while agents work (search terms: pet pack animation preview)
 - Colors (search terms: pet look style)
 - Reset its look and name
-- Size
+- Size — Scales the pet bigger or smaller on the screen.
 - State animations (search terms: pet pack borrowed own mapping)
 - Try action (search terms: pet speech mood tap work)
 
@@ -638,7 +638,7 @@ Stays on the home screen and over other apps after you leave Belal Box v2. Only 
 - Allow (search terms: pet overlay permission)
 - Double-tap (search terms: pet outside action gesture)
 - Show over other apps — Stays on the home screen and over other apps after you leave Belal Box v2. Only the pet itself takes touches. (search terms: pet overlay home screen)
-- When (search terms: pet overlay agent)
+- When — Shows the pet over other apps always, or only while an agent is working. (search terms: pet overlay agent)
 
 ## Settings → Appearance → Pets → Pet Store
 More pets, made by the community
@@ -648,14 +648,14 @@ More pets, made by the community
 - Make your own pet — These pets live in the Belal Box v2 Pets repository on GitHub. See how to make one and share yours there.
 - All (search terms: installed updates pet store)
 - Manage sources
-- Sources (search terms: catalog filter)
+- Sources — Filters the catalog by where the pets come from. (search terms: catalog filter)
 
 ## Settings → Appearance → Pets → Power
 Lower frame rates save battery. Higher rates make movement smoother.
 - Picture pets while an agent works (search terms: pet working calm still)
-- Goes still after (search terms: pet stop moving)
-- Frame rate while floating (search terms: pet idle fps)
-- Frame rate while moving (search terms: pet motion fps)
+- Goes still after — The pet stops moving after being idle this long, saving battery. (search terms: pet stop moving)
+- Frame rate while floating — Frame rate while the pet floats or rests. Lower saves battery. (search terms: pet idle fps)
+- Frame rate while moving — Frame rate while the pet moves. Higher looks smoother but uses more battery. (search terms: pet motion fps)
 - Power — Lower frame rates save battery. Higher rates make movement smoother. (search terms: fps frame rate cpu saver)
 
 ## Settings → Appearance → Text size
@@ -664,15 +664,15 @@ Adjust app and chat text separately
 - Apply (search terms: app text size restart)
 - Chat text size — Scales messages, markdown, and code blocks (search terms: font zoom scale messages bigger smaller replies)
 - Reset (search terms: app text size default)
-- Chat text presets (search terms: chat size small medium large huge)
+- Chat text presets — Sets the chat text size to a preset: small, normal, medium, large or huge. (search terms: chat size small medium large huge)
 
 ## Settings → Appearance → Theme & colors
 System, light, dark and Monet colors
-- Color Theme (search terms: dark light night mode system)
-- Accent color (search terms: monet seed color)
+- Color Theme — Follows the system theme, or forces light or dark. (search terms: dark light night mode system)
+- Accent color — Picks the accent color used by buttons, links and highlights. (search terms: monet seed color)
 - Pure black in dark mode (search terms: monet amoled oled)
 - Monet colors — Build a palette from your system colors or a saved accent. (search terms: dynamic colors material you)
-- Palette style (search terms: monet tonal spot monochrome cmf)
+- Palette style — Sets the app's color style: tonal, monochrome or the CMF palette. (search terms: monet tonal spot monochrome cmf)
 
 ## Settings → Battery & background
 Battery optimization, screen and CPU wake locks, Wi-Fi and child processes
@@ -702,7 +702,7 @@ New chat layout, icon colors and controls above the message box
 ## Settings → Chat & navigation → Agent steps
 Group consecutive actions and choose when they fold
 - Try expanding
-- Fold after (steps in a row) (search terms: group agent minimum pill)
+- Fold after (steps in a row) — Folds a run of agent step pills together after this many; 0 never folds. (search terms: group agent minimum pill)
 - Group Agent Steps — Runs of thinking and tool calls in a row fold into one pill that shows the progress; tap it to see the steps. Off: every step is its own tile. (search terms: fold collapse tool calls pill)
 
 ## Settings → Chat & navigation → Bottom navigation
@@ -717,8 +717,8 @@ Floating glass bar with pinned icons, drag to switch, keyboard and vibration
 - Hide with keyboard (search terms: typing ime)
 - Pinned pages and chats — Keep at least 3 pages. Drag to reorder. Tap a chat icon to change it or uncheck the chat to remove its shortcut. (search terms: favorites favourites reorder destinations tabs pin chat shortcut icon image picture remove)
 - Try the bottom bar (search terms: drag slide tabs)
-- Bar size (search terms: compact default large height)
-- Navigation style (search terms: enable disable floating pills bottom bar both dock)
+- Bar size — The height of the navigation bar: compact, default or large. (search terms: compact default large height)
+- Navigation style — Where the navigation sits: floating pills, a full bottom bar, or both. (search terms: enable disable floating pills bottom bar both dock)
 - Files (file explorer)
 - IDE (Code Editor)
 - Run (build & run commands)
@@ -784,8 +784,8 @@ Tokens, time and reply cost
 ## Settings → Chat & navigation → Message queue
 Automatic or manual delivery of follow-up messages
 - Send automatically — Send one message after each reply while this chat is open. Turn off to send items manually. (search terms: manual queue delivery)
-- When sending while Codex replies (search terms: codex queue steer current turn follow up)
-- Delay before sending (search terms: queue seconds automatic)
+- When sending while Codex replies — Queues your message, or steers Codex with it while it is still replying. (search terms: codex queue steer current turn follow up)
+- Delay before sending — Waits this long before a queued message is sent on its own. (search terms: queue seconds automatic)
 - Enable message queue — Keep follow-ups in Belal Box v2 while the agent works. Turn off to use each agent’s usual behavior. (search terms: pending follow ups queue prompts)
 - Pause after an error — Review a failed reply before the next message goes out. (search terms: queue failure)
 - Pause when I stop a reply — Keep the remaining messages on hold until you resume. (search terms: queue cancel)
@@ -798,15 +798,15 @@ Floating switcher, edge handle, page overview, size and lock
 Handle size, style, symbol, icon direction and auto-collapse
 - Auto-collapse — Automatically collapses into a small handle after inactivity (search terms: timeout never)
 - Pill symbol — The icon on the small handle when the switcher is collapsed (search terms: switcher handle pill symbol)
-- Icon direction (search terms: switcher vertical horizontal direction)
+- Icon direction — Lays the switcher's icons out vertically or horizontally. (search terms: switcher vertical horizontal direction)
 - Page icons (search terms: expanded panel strip)
-- Handle design (search terms: sidepill skin capsule compact pill slim notch half moon dual line android edge bar)
+- Handle design — Picks the look of the edge handle: capsule, slim, notch and other designs. (search terms: sidepill skin capsule compact pill slim notch half moon dual line android edge bar)
 - Edge handle size — Size of the right-edge tab and arrow, making it easier to tap and slide (search terms: scale right tab)
-- Expansion layout (search terms: sidepill open inline anchored dock detached floating unified strip closer)
-- Expanded icon size (search terms: switcher sidebar page icons panel scale size)
-- Idle opacity (search terms: sidepill closed transparency fade edge handle)
+- Expansion layout — Chooses how the switcher opens: inline, anchored, docked or floating. (search terms: sidepill open inline anchored dock detached floating unified strip closer)
+- Expanded icon size — Scales the icons in the switcher and sidebar panels. (search terms: switcher sidebar page icons panel scale size)
+- Idle opacity — How visible the handle is when closed; lower blends it into the screen edge. (search terms: sidepill closed transparency fade edge handle)
 - Pill style (search terms: edge handle right tab floating pill)
-- Floating pill size (search terms: scale bigger smaller floating)
+- Floating pill size — Scales the floating switcher pill bigger or smaller. (search terms: scale bigger smaller floating)
 - Try handle (search terms: sidepill preview expand collapse)
 
 ## Settings → Chat & navigation → Navigation pills → Pages & order
@@ -826,7 +826,7 @@ Show, hide and reorder pages
 ## Settings → Chat & navigation → Navigation pills → Position & lock
 Placement, lock controls and reset
 - Reset main pill to right center (search terms: switcher pill move back)
-- Pill to preview (search terms: preview move main overview second position)
+- Pill to preview — Previews the move on the main or the overview pill. (search terms: preview move main overview second position)
 - Keep above the input box — While typing in a chat, the pills move up above the input box. Off: they only stay above the keyboard and can sit over the input box. (search terms: keyboard typing pills floating)
 - Lock the pills in place — Dragging the floating pills moves nothing. The lock button in the open switcher turns this on and off too. (search terms: drag move fixed pin floating)
 - Long-press pill to lock — Hold the collapsed pill to lock or unlock its position (search terms: hold lock unlock collapsed pill)
@@ -844,21 +844,21 @@ One or two pills, page icons, overview layout and gestures
 ## Settings → Chat & navigation → Read aloud
 Voice, language and text-to-speech services for replies and selected text
 - API key (search terms: tts token fish elevenlabs)
-- Language (search terms: voice locale accent)
+- Language — The voice's language and accent. On some engines the voice fixes it, so changing it clears the voice. (search terms: voice locale accent)
 - Voice (search terms: voice id reference name)
-- Playback speed (search terms: speech rate)
-- Pitch (search terms: voice tone high low)
+- Playback speed — How fast read-aloud speech plays. (search terms: speech rate)
+- Pitch — Raises or lowers the voice's tone. Voices without pitch control use the device voice. (search terms: voice tone high low)
 - Test voice
-- Voice engine (search terms: speech text to speech tts android fish audio elevenlabs openai google custom)
+- Voice engine — The engine that turns text into speech. Changing it stops the current playback. (search terms: speech text to speech tts android fish audio elevenlabs openai google custom)
 - Base URL (default https://api.openai.com/v1)
 - Add Bearer before the key
-- Audio bitrate (search terms: mp3 quality kbps)
+- Audio bitrate — The MP3 quality of generated audio: higher sounds better and makes bigger files. (search terms: mp3 quality kbps)
 - JSON request body (search terms: custom json template)
 - Browse voices (search terms: load voices catalog)
 - Speech endpoint
 - API key header
 - Browse only my workspace voices (search terms: fish private voices)
-- Speech model (search terms: tts-1 flash multilingual s3 pro)
+- Speech model — The speech model to use, or Other to type a model ID yourself. (search terms: tts-1 flash multilingual s3 pro)
 - Base64 audio field (search terms: base64 audio response)
 - Sample text
 
@@ -869,7 +869,7 @@ Agent filters, chat icons, names, projects and times
 - Show agent names (search terms: sessions history markers short names agent labels)
 - Show project names (search terms: sessions history folders workspace subtitle)
 - Show time since last activity (search terms: sessions history dates timestamps last message updated)
-- Icons in the All chats menu (search terms: sidebar agent filters dropdown color monochrome black white grayscale logos)
+- Icons in the All chats menu — Shows the menu icons in color or in monochrome. (search terms: sidebar agent filters dropdown color monochrome black white grayscale logos)
 - Show agent filter row (search terms: quick filters switch agents monochrome icons row all chats)
 - Use color in the agent filter row — Turn on Show agent filter row first. (search terms: sidebar quick filters agent icons logos color monochrome grayscale black white)
 
@@ -1133,11 +1133,11 @@ Belal Box v2's and Ubuntu's home folders in Android's file picker and Files app
 
 ## Settings → Data & recovery → Project checkpoints
 Go back to before any chat message: files restored with a preview
-- At most per chat (search terms: limit count maximum)
+- At most per chat — Caps how many checkpoints one chat keeps. Older ones are dropped, so storage stays small. (search terms: limit count maximum)
 - Checkpoints — Checkpoints work in git projects only (a folder with git init done). Nested repositories inside a project are saved too. (search terms: restore undo git snapshot)
 - Delete checkpoints older than — Old checkpoints are removed automatically (the oldest first when a project uses too much space). Deleting old ones never breaks newer ones: each checkpoint is complete on its own. (search terms: retention days age cleanup)
-- Skip files larger than (search terms: file size limit big)
-- Space per project (search terms: storage size limit disk)
+- Skip files larger than — Files bigger than this are left out of checkpoints, so big binaries never slow a snapshot down. (search terms: file size limit big)
+- Space per project — Limits the disk space checkpoints may use in one project; the oldest are removed first. (search terms: storage size limit disk)
 - Try again
 - Retention
 
@@ -1173,7 +1173,7 @@ This app's live log (logcat), with a filter
 - Share — Shared logs have keys, e-mail addresses and public IP addresses hidden.
 - Filter
 - Jump to latest
-- Minimum severity
+- Minimum severity — Shows only log lines at this level or above, so warnings and errors stand out.
 
 ## Settings → Developer options → Diagnostics & Performance
 Live network connections, active streams & thread HUD
@@ -1302,7 +1302,7 @@ Let agents analyze APKs, Flutter, React Native and native code
 - Tool groups — REA has over 200 tools. Tool groups decide which tools each REA server lets the agent use; on a server that shows its tools directly, every tool also costs context on each request. Start with the built-in groups and change them any time: add or remove tools, or create your own. (search terms: tools filter)
 - Website analysis — Adds the Websites tool group and tells agents to analyze sites with REA first, screenshots included, and to use the browser MCP only for what REA cannot do. (search terms: web tools browser)
 - Websites (optional) — Let agents analyze websites open in Belal Box v2's browser with REA: page structure, scripts and the APIs they call, libraries and frameworks, network and console errors, accessibility, storage and screenshots. REA only observes; agents open pages and click with the browser MCP. (search terms: browser web devtools)
-- Browser connection (search terms: browser port devtools)
+- Browser connection — Opens a private DevTools endpoint so REA can reach the browser's tabs: a secret URL, new each time this is switched on, that agents get from the browser tool browser_rea_connect. Only browser tabs are shown, never your chats. (search terms: browser port devtools)
 - Check Ubuntu environment (search terms: ubuntu root status)
 - Parts and dependencies
 - Retry check
@@ -1398,7 +1398,7 @@ Hands-free voice control of the whole app
 ## Settings → Jarvis → Agent & model
 Which agent and model Jarvis talks to
 - Agent
-- Model
+- Model — The model Jarvis replies with, or the agent's own default when Default is chosen.
 
 ## Settings → Jarvis → Approvals
 Approvals by voice and app setting changes
@@ -1414,19 +1414,19 @@ Live context, fresh chats and Jarvis' memory
 
 ## Settings → Jarvis → Jarvis chat → Fresh chat
 - Carry the conversation over — A new chat starts with the Jarvis memory note and the last lines of the old conversation. (search terms: summary new session)
-- Start a fresh chat after idle time (search terms: new session rotate minutes)
-- Start a fresh chat after this many messages (search terms: new session rotate messages)
+- Start a fresh chat after idle time — Starts a new chat after this much silence, keeping long talks from growing huge. (search terms: new session rotate minutes)
+- Start a fresh chat after this many messages — Starts a new chat after this many messages, so the context never grows too big. (search terms: new session rotate messages)
 - Start a fresh chat now (search terms: new session reset)
 
 ## Settings → Jarvis → Jarvis chat → Visibility
-- Jarvis chats in the chat list (search terms: show hide all chats)
+- Jarvis chats in the chat list — Where Jarvis' own chats appear: only under Jarvis, or mixed in with all your other chats. (search terms: show hide all chats)
 
 ## Settings → Jarvis → Listening & sending
 When your words are sent, send and cancel phrases, speech recognition
 
 ## Settings → Jarvis → Listening & sending → Follow-up
 - After Jarvis speaks, listen for your reply (search terms: follow up microphone reply)
-- Longest single message (search terms: max capture length seconds)
+- Longest single message — Caps how long one spoken message may be; longer speech is cut at this limit. (search terms: max capture length seconds)
 - Talking to other people nearby (search terms: side talk ignore conversation)
 - Tones when the microphone opens and closes (search terms: sound beep earcons)
 - Wait for a reply — If you say nothing at all in this time, the microphone closes with a soft tone. (search terms: follow up seconds timeout)
@@ -1454,7 +1454,7 @@ When your words are sent, send and cancel phrases, speech recognition
 - Answers to Jarvis' questions (search terms: reply send pause)
 - Cancel phrases
 - Cancel with a phrase — End with one of these and nothing is sent. (search terms: discard word voice command)
-- Pause before sending (search terms: silence delay seconds)
+- Pause before sending — Waits for this much silence before sending your speech, so a pause doesn't cut you off. (search terms: silence delay seconds)
 - Send automatically when I pause — Off: nothing is sent while you take a break to think. Say a send phrase or tap Send when you're done. (search terms: auto send silence)
 - Send phrases
 - Send with a phrase — End with one of these and it is sent at once (the phrase itself is not sent). (search terms: send word voice command)
@@ -1485,7 +1485,7 @@ Screen on, the orb and what Jarvis shows
 - Show what Jarvis heard and said (search terms: transcript captions subtitles)
 - Show what Jarvis is doing — A slim status line (“Checking the build…”) while it works. (search terms: activity status line)
 - Vibrate when listening starts (search terms: haptic buzz)
-- Conversation view
+- Conversation view — Shows Jarvis as a floating card or as a full-screen conversation.
 
 ## Settings → Jarvis → Screen & appearance → Outside the app
 - Allow (search terms: overlay permission)
@@ -1518,7 +1518,7 @@ What Jarvis tells you about tasks and other chats
 
 ## Settings → Jarvis → Tasks & announcements → Task results
 - Approvals inside tasks (search terms: permission allow)
-- Report a task with no progress after (search terms: stall stuck minutes)
+- Report a task with no progress after — Tells you when a task shows no progress for this long, so a stall never goes unnoticed. (search terms: stall stuck minutes)
 - When a task finishes, fails or gets stuck (search terms: task news announce routing)
 
 ## Settings → Jarvis → Voice output
@@ -1528,25 +1528,25 @@ Jarvis' voice, speed, pitch and quiet mode
 - Sample text
 
 ## Settings → Jarvis → Voice output → Delivery
-- Speed (search terms: voice rate talking fast slow)
-- Pitch (search terms: voice tone high low)
+- Speed — How fast Jarvis speaks; 1.0 is the voice's normal rate. (search terms: voice rate talking fast slow)
+- Pitch — Raises or lowers the voice's tone. Voices without pitch control use the device voice. (search terms: voice tone high low)
 - Speak progress updates — Jarvis says a short line while a long step runs. (search terms: status announce long work)
 
 ## Settings → Jarvis → Voice output → Engine
 - API key (search terms: tts token fish elevenlabs)
-- Language (search terms: voice locale accent)
+- Language — The voice's language and accent. On some engines the voice fixes it, so changing it clears the voice. (search terms: voice locale accent)
 - Voice (search terms: voice id reference name)
 - Test voice
-- Voice engine (search terms: text to speech tts android fish audio elevenlabs openai google custom)
+- Voice engine — The engine that turns text into speech. Changing it stops the current playback. (search terms: text to speech tts android fish audio elevenlabs openai google custom)
 - Base URL (default https://api.openai.com/v1)
 - Add Bearer before the key
-- Audio bitrate (search terms: mp3 quality kbps)
+- Audio bitrate — The MP3 quality of generated audio: higher sounds better and makes bigger files. (search terms: mp3 quality kbps)
 - JSON request body (search terms: custom json template)
 - Browse voices (search terms: load voices catalog)
 - Speech endpoint
 - API key header
 - Browse only my workspace voices (search terms: fish private voices)
-- Speech model (search terms: tts-1 flash multilingual s3 pro)
+- Speech model — The speech model to use, or Other to type a model ID yourself. (search terms: tts-1 flash multilingual s3 pro)
 - Base64 audio field (search terms: base64 audio response)
 - Sample text
 
@@ -1555,7 +1555,7 @@ Button, wake phrase, hands-free mode and the headset button
 - Add to home screen (search terms: shortcut launcher icon)
 - Hands-free mode — Keeps Jarvis' microphone service running so the wake phrase and the headset button work with the screen off or another app open. A notification shows its state with Talk / Send / Stop. (search terms: screen off background microphone)
 - Headset button — With hands-free on: one press talks (or sends), two presses stop. Works while no music app holds the button. (search terms: earphones bluetooth media)
-- Trigger (search terms: wake phrase hotword button)
+- Trigger — Begins listening from the button, tile or headset, or also when you say the wake phrase. (search terms: wake phrase hotword button)
 - Wake phrase matching
 - Wake phrases
 
@@ -1600,14 +1600,14 @@ AI members and teams: notifications, quiet hours, budget, growth, fresh chats
 - Show team chats in the chat list — Chats members make themselves (groups, tasks). Your own chats with members are always listed. They never notify. (search terms: list hide show)
 
 ## Settings → Teams → Fresh chats
-- Add a model (search terms: fresh chats per model)
+- Add a model — Picks the agent to give its own fresh-chat card and rules. (search terms: fresh chats per model)
 - Fresh chats — AI providers keep a chat's start ready (cached) only for a while, and nobody says exactly how long. After that, continuing a long chat reads the whole history again at full price. Here you decide, per agent, when a member's chat continues in a fresh chat that starts with a summary instead. The member still knows everything through the summary, its memory and its activity. (search terms: new chat context reset summary)
 
 ## Settings → Teams → Fresh chats → Model rule
 - Save
-- When to start fresh
-- Choose a model
-- Choose an agent or model rule
+- When to start fresh — Whether a new chat starts smartly, always continues the old one, or always starts fresh.
+- Choose a model — Restricts this rule to one model instead of every model the agent uses.
+- Choose an agent or model rule — Opens the rule for the agent or model you pick here.
 - Add rule
 - Always continue below (tokens)
 - Applies to
@@ -1625,7 +1625,7 @@ AI members and teams: notifications, quiet hours, budget, growth, fresh chats
 
 ## Settings → Teams → Fresh chats → Model rule → Carry over
 - Save
-- Choose an agent or model rule
+- Choose an agent or model rule — Opens the rule for the agent or model you pick here.
 - Last lines kept
 - Matching notes
 - Model that writes the summary (empty: the member's)
@@ -1692,7 +1692,7 @@ The keys above the keyboard and the CTRL shortcuts for sessions: change, add or 
 - Session shortcuts (search terms: ctrl assign keyboard)
 - Several keys in a row (macro)
 - Swipe up (optional)
-- Move key to row
+- Move key to row — Moves this key to another row of the extra-keys panel.
 - Save shortcuts
 
 ## Settings → Terminal → Linux integrations
@@ -1760,6 +1760,6 @@ Use Terminal via SSH
 
 ## Settings → Terminal → Text & cursor
 Font size, custom typeface, cursor shape and terminal colors
-- Cursor Style (search terms: caret block underline bar)
-- Font Size (search terms: text zoom bigger smaller)
+- Cursor Style — How the terminal cursor looks: block, underline or bar. (search terms: caret block underline bar)
+- Font Size — The terminal text size in points; 14 is the default. (search terms: text zoom bigger smaller)
 - Use app theme — Use the app’s terminal colors. Turn off to use Termux’s own look (~/.termux/colors.properties) (search terms: colors colours black termux original background palette)
