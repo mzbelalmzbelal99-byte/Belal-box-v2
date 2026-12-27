@@ -76,12 +76,26 @@ internal fun StemRenderingScreen(section: SettingsSection, open: (SettingsSectio
                         SettingsCardRow {
                             RenderComponent.entries.filter { it.fromBundle == bundled }.forEachIndexed { i, c ->
                                 if (i > 0) SettingsRule()
-                                SearchableSetting(SettingsSection.STEM_RENDERING, c.title,
-                                    hint = if (bundled && !installed) L.settings.stemRendering.libraryVersionNeedsTheBundle(c.library, c.version) else null) {
+                                val target = when (c) {
+                                    RenderComponent.CHEM -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.chemicalEquations)
+                                    RenderComponent.SMILES -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.moleculeStructures)
+                                    RenderComponent.FUNCTION_PLOT -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.functionPlots)
+                                    RenderComponent.JSXGRAPH -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.interactiveGeometry)
+                                    RenderComponent.MATTER -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.physicsSimulations)
+                                    RenderComponent.TIKZ -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.tikzCircuitsFigures)
+                                    RenderComponent.MERMAID -> Modifier.searchableSetting(SettingsSection.STEM_RENDERING, L.render.bundle.offlineMermaid)
+                                }
+                                Column(target) {
                                     SettingsSwitch(c.title, c in active, {
                                         format = c
                                         RenderBundle.setEnabled(c, it)
                                     }, enabled = !bundled || installed)
+                                    // dynamic (per-library), so shown directly instead of as an index hint
+                                    if (bundled && !installed) Text(
+                                        L.settings.stemRendering.libraryVersionNeedsTheBundle(c.library, c.version),
+                                        Modifier.padding(horizontal = 16.dp), fontSize = 13.sp, lineHeight = 18.sp,
+                                        letterSpacing = 0.sp, color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
                                 }
                             }
                         }

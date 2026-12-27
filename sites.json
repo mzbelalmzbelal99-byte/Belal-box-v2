@@ -1,0 +1,1600 @@
+[
+ {
+  "file": "app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt",
+  "line": 96,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(t.checkpoints, mode, listOf(\n                        CheckpointSettings.MODE_OFF to L.common.off,\n                        CheckpointSettings.MODE_SELECTED to t.projectsIChoose,\n                        CheckpointSettings.MODE_ALL to t.allGitProjects\n                    ))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt",
+  "line": 121,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.checkpoint.projectCheckpoints.deleteCheckpointsOlderThan, s.retentionDays, listOf(7 to L.settings.systemPages.days(7), 30 to L.settings.systemPages.days(30), 90 to L.settings.systemPages.days(90), 0 to L.common.never))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt",
+  "line": 127,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.checkpoint.projectCheckpoints.atMostPerChat, s.maxPerChat, listOf(50 to \"50\", 100 to \"100\", 200 to \"200\", 0 to L.checkpoint.projectCheckpoints.noLimit))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt",
+  "line": 133,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.checkpoint.projectCheckpoints.spacePerProject, s.maxProjectMb, listOf(200 to \"200 MB\", 500 to \"500 MB\", 1024 to \"1 GB\", 2048 to \"2 GB\", 0 to L.checkpoint.projectCheckpoints.noLimit))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/checkpoint/ProjectCheckpointsScreen.kt",
+  "line": 139,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.checkpoint.projectCheckpoints.skipFilesLargerThan, s.maxFileMb, listOf(5 to \"5 MB\", 20 to \"20 MB\", 50 to \"50 MB\", 100 to \"100 MB\"))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt",
+  "line": 25,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.jarvisSpeaksAs, P.persona.state.collectAsState().value,\n                listOf(\"\" to L.jarvis.settings.notSet, \"female\" to L.jarvis.settings.female, \"male\" to L.jarvis.settings.male, \"neutral\" to L.jarvis.settings.neutral), P.persona::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt",
+  "line": 53,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.jarvisChatsInTheChatList, P.jarvisInAll.state.collectAsState().value,\n                listOf(\"none\" to L.jarvis.settings.onlyUnderJarvis, \"text\" to L.jarvis.settings.myJarvisChatsInAllToo, \"all\" to L.jarvis.settings.allJarvisChatsInAllToo), P.jarvisInAll::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt",
+  "line": 93,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.startAFreshChatAfterIdle, P.rotateIdleMinutes.state.collectAsState().value.toString(),\n                listOf(\"0\" to L.common.never, \"5\" to L.vscreen.settingsCard.minutes(5), \"15\" to L.vscreen.settingsCard.minutes(15), \"30\" to L.vscreen.settingsCard.minutes(30), \"60\" to L.privateSpace.settings.hours(1), \"180\" to L.privateSpace.settings.hours(3)), P.rotateIdleMinutes.value.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisChatSettings.kt",
+  "line": 98,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.startAFreshChatAfterThis, P.rotateMaxMessages.state.collectAsState().value.toString(),\n                listOf(\"0\" to L.common.never, \"10\" to \"10\", \"20\" to \"20\", \"40\" to \"40\", \"80\" to \"80\"), P.rotateMaxMessages.value.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt",
+  "line": 60,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.keepTheScreenOn, P.keepScreenOn.state.collectAsState().value,\n                listOf(\"always\" to L.jarvis.settings.whileJarvisIsOn, \"active\" to L.jarvis.settings.whileItsActive, \"off\" to L.common.never), P.keepScreenOn::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt",
+  "line": 66,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.display, P.orbStyle.state.collectAsState().value,\n                listOf(\"floating\" to L.jarvis.settings.floatingCard, \"fullscreen\" to L.jarvis.settings.fullScreen), P.orbStyle::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt",
+  "line": 71,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.orbWhileIdle, P.orbSize.state.collectAsState().value,\n                listOf(\"tiny\" to L.jarvis.settings.tiny, \"small\" to L.jarvis.settings.small, \"normal\" to L.jarvis.settings.normal, \"hidden\" to L.jarvis.settings.hidden), P.orbSize::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisDisplaySettings.kt",
+  "line": 256,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.avatarSize, fill, 0.6f..1f, 0,\n                        format = { L.settings.shell.percent((it * 100).roundToInt()) },\n                        adjustment = .01f, onChange = P.avatarScale::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 55,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.pauseType, if (P.sendMode.state.collectAsState().value == \"pause\") \"pause\" else \"smart\",\n                    listOf(\"smart\" to L.jarvis.settings.smartPause, \"pause\" to L.jarvis.settings.fixedPause), P.sendMode::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 63,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.pauseBeforeSending, P.silenceMs.state.collectAsState().value.toFloat(), 600f..4000f, 0,\n                    format = { L.queue.seconds(\"%.1f\".format(it / 1000f)) }, adjustment = 100f, onChange = { P.silenceMs.set(it.roundToInt()) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 69,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.answersToJarvisQuestions, P.answerSend.state.collectAsState().value,\n                listOf(\"same\" to L.jarvis.settings.likeEverythingElse, \"auto\" to L.jarvis.settings.sendOnPause), P.answerSend::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 84,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.afterJarvisSpeaksListenForYour, P.listenAfter.state.collectAsState().value,\n                listOf(\"auto\" to L.jarvis.settings.whenItExpectsAnAnswer, \"always\" to L.common.always, \"never\" to L.common.never), P.listenAfter::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 96,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.waitForAReply, P.followUpSeconds.state.collectAsState().value.toFloat(), 2f..30f, 0,\n                        format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.followUpSeconds.set(it.roundToInt()) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 104,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.longestSingleMessage, P.maxListenSeconds.state.collectAsState().value.toFloat(), 15f..300f, 0,\n                    format = { L.queue.seconds(it.roundToInt()) }, adjustment = 1f, onChange = { P.maxListenSeconds.set(it.roundToInt()) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 111,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.talkingToOtherPeopleNearby, P.sideTalk.state.collectAsState().value,\n                listOf(\"off\" to L.common.off, \"smart\" to L.jarvis.settings.smart, \"strict\" to L.jarvis.settings.strict), P.sideTalk::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 130,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.speakingWhileJarvisIsStillWorking, P.busyBehavior.state.collectAsState().value,\n                listOf(\"queue\" to L.jarvis.settings.waitForIt, \"interrupt\" to L.jarvis.settings.alwaysInterrupt, \"smart\" to L.jarvis.settings.myInterruptPhrases), P.busyBehavior::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisListeningSettings.kt",
+  "line": 142,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.speechRecognition, P.sttEngine.state.collectAsState().value,\n                listOf(\"auto\" to L.jarvis.settings.sameAsAgent, \"claude\" to L.common.claude, \"agy\" to L.common.antigravity, \"android\" to L.jarvis.settings.thisDevice), P.sttEngine::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisPhraseSettings.kt",
+  "line": 36,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.trigger, P.hotword.state.collectAsState().value,\n                listOf(\"push\" to L.jarvis.settings.buttonTileHeadset, \"phrase\" to L.jarvis.settings.wakePhraseToo), P.hotword::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisPhraseSettings.kt",
+  "line": 48,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.match, P.wakeMatch.state.collectAsState().value,\n                    listOf(\"phrase\" to L.jarvis.settings.wholePhrase, \"name\" to L.jarvis.settings.theNameAlone), P.wakeMatch::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisSettingsScreen.kt",
+  "line": 149,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.agent, name, options.map { it.first.name to it.second }, L.jarvis.settings.notSet)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisSettingsScreen.kt",
+  "line": 179,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.model, model,\n                    listOf(\"\" to L.jarvis.settings.defaultModel) + models.map { it.id to it.displayName.ifBlank { it.id } },\n                    model, P.modelId::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 26,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.whenATaskFinishesFailsOr, P.eventRouting.state.collectAsState().value,\n                listOf(\"model\" to L.jarvis.settings.jarvisDecides, \"speak\" to L.jarvis.settings.justTellMe), P.eventRouting::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 32,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.approvalsInsideTasks, P.taskApprovals.state.collectAsState().value,\n                listOf(\"policy\" to L.jarvis.settings.useMyApprovalRules, \"jarvis\" to L.jarvis.settings.jarvisDecides), P.taskApprovals::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 38,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.reportATaskWithNoProgress, P.stallMinutes.state.collectAsState().value.toString(),\n                listOf(\"0\" to L.common.never, \"5\" to L.vscreen.settingsCard.minutes(5), \"10\" to L.vscreen.settingsCard.minutes(10), \"20\" to L.vscreen.settingsCard.minutes(20), \"45\" to L.vscreen.settingsCard.minutes(45)), P.stallMinutes.value.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 83,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.whenJarvisSleepsOrPollsWhile, P.waitGuard.state.collectAsState().value,\n                listOf(\"interrupt\" to L.jarvis.settings.stopItHandItTheNews, \"remind\" to L.jarvis.settings.onlyRemindIt, \"off\" to L.jarvis.settings.leaveIt), P.waitGuard::set)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 93,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.collectNewsBeforeSendingIt, P.eventBatchMs.state.collectAsState().value.toString(),\n                listOf(\"0\" to L.jarvis.settings.atOnce, \"2000\" to L.queue.seconds(2), \"5000\" to L.queue.seconds(5), \"15000\" to L.queue.seconds(15)), P.eventBatchMs.value.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisTaskSettings.kt",
+  "line": 99,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.jarvis.settings.autopilotGivesUpAfter, P.autopilotMaxNudges.state.collectAsState().value.toString(),\n                listOf(\"2\" to L.settings.targets.nudges(2), \"4\" to L.settings.targets.nudges(4), \"8\" to L.settings.targets.nudges(8), \"15\" to L.settings.targets.nudges(15)), P.autopilotMaxNudges.value.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisVoiceSettings.kt",
+  "line": 43,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.common.speed, P.ttsRate.state.collectAsState().value.toFloat(), 0.5f..2f, 0,\n                    format = { L.settings.assistants.speedValue(\"%.1f\".format(it)) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsRate.set(it) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/jarvis/JarvisVoiceSettings.kt",
+  "line": 51,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.pitch, P.ttsPitch.state.collectAsState().value.toFloat(), 0.5f..2f, 0,\n                    format = { \"%.1f\".format(it) }, adjustment = .1f, numericButtons = true, onChange = { P.ttsPitch.set(it) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/local/LocalChatUi.kt",
+  "line": 239,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(title, value ?: range.start, range, steps,\n            format = { if (value == null) L.common.default else format(it) },\n            onChange = { onChange(it) }, onReset = if (value == null) null else ({ onChange(null) }),\n            adjustment = (range.endInclusive - range.start) / (steps + 1))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/local/LocalChatUi.kt",
+  "line": 357,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.settings.agents.compactAt, s.compactAtPercent.toFloat(), 50f..95f, 8,\n                    { \"${it.toInt()}%\" }, { v -> set { it.copy(compactAtPercent = v.toInt()) } }, adjustment = 5f)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/BatteryPage.kt",
+  "line": 100,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(\n            title, draft, 1f..PowerOptions.MAX_MINUTES.toFloat(), steps = 0,\n            format = { duration(it.roundToInt()) }, onChange = { draft = it },\n            onReset = { draft = default.toFloat(); save(default) },\n            onFinished = {\n                val value = draft.roundToInt()\n                draft = minutes.toFloat()\n                if (value != minutes) {\n                    if (value > PowerOptions.CONFIRM_ABOVE) pending = value else save(value)\n                }\n            }, adjustment = 1f, numericButtons = true\n        )"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/ChatWallpaperCard.kt",
+  "line": 180,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.settings.chatWallpaper.fade, fade, 0f..0.95f, 18,\n                    { L.settings.shell.percent((it * 100).roundToInt()) }, { fade = it },\n                    onFinished = { ChatWallpaper.changeFade(fade) }, adjustment = .05f, numericButtons = true)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/DeveloperLogScreen.kt",
+  "line": 153,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.systemPages.severity, minLevel, LEVELS.map { it to it.toString() })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/StemRenderingScreen.kt",
+  "line": 307,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.settings.alpha.diagram, format, RenderComponent.entries.map { it to it.title })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt",
+  "line": 132,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.switcherOverviewSettings.edgeDesign, appearance.design,\n                    EdgeHandleDesign.entries.map { it to it.label() })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt",
+  "line": 171,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.switcherOverviewSettings.expansionLayout, appearance.expansion,\n                        EdgeExpansion.entries.map { it to it.label() })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt",
+  "line": 201,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(title, value, range, steps, { L.settings.shell.percent((it * 100).roundToInt()) },\n            { latest = (it * 100).roundToInt() / 100f; change(latest) }, onReset = { save(1f) },\n            onFinished = { save(latest) }, adjustment = increment, numericButtons = true)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/SwitcherOverviewSettings.kt",
+  "line": 416,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.settings.switcherOverviewSettings.longPressLockDuration, ms.toFloat(),\n                        MIN_LOCK_HOLD_MS.toFloat()..MAX_LOCK_HOLD_MS.toFloat(), 24,\n                        { L.settings.chrootSettingsScreens.ageSeconds(\"%.1f\".format(it / 1000)) },\n                        { ms = (it / 100).roundToInt() * 100 },\n                        onFinished = { scope.launch { prefs.saveFloatingSwitcherLongPressLockMs(ms) } })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/ThemeGallery.kt",
+  "line": 36,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.eta.palette, state.palette, Palette.entries.map { it to it.label })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/ThemeGallery.kt",
+  "line": 42,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.eta.accent, state.accent, Accent.entries.map { it to it.label })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/UpdateSettingsScreen.kt",
+  "line": 172,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.systemPages.interval, unit, BackgroundUpdateCheck.IntervalUnit.entries.map { it to it.label })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/agents/AgentPermissions.kt",
+  "line": 145,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ],
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.terminalCommandExecution, current.autoExecutionPolicy,\n                        listOf(ASK_COMMAND to L.settings.dialog.askEveryTime, AUTO_COMMAND to L.settings.dialog.autoRunEager), terminal)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/agents/AgentPermissions.kt",
+  "line": 149,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ],
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.filesOutsideWorkspace, current.nonWorkspaceFileAccessPolicy,\n                        listOf(ASK_FILE to L.settings.agents.ask, ALLOW_FILE to L.common.allow, DENY_FILE to L.settings.agents.deny), files)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/agents/EnvironmentPage.kt",
+  "line": 177,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.environment.scope, scope, scopes)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/agents/PermissionRules.kt",
+  "line": 59,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.agents.filter, filter, options)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/agents/PermissionRules.kt",
+  "line": 73,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.settings.agents.decision, rule.decision, decisions)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/GlassMotionPage.kt",
+  "line": 150,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.alpha.tryMenu, trial, listOf(\"SYSTEM\" to L.settings.eta.system,\n                        \"LIGHT\" to L.settings.themeQuick.light, \"DARK\" to L.settings.themeQuick.dark))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/GlassMotionPage.kt",
+  "line": 167,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(title, value.toFloat(), 0f..maximum.toFloat(), maximum - 1,\n            { format(it.roundToInt()) }, { change(it.roundToInt()) }, onFinished = finish,\n            adjustment = 1f, numericButtons = true)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 66,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.pets.settings.size, size, PetSettings.SIZES, 9, { L.pets.settings.multiplier(\"%.1f\".format(it)) },\n                            { size = (it * 10).roundToInt() / 10f }, onFinished = { update { it.copy(size = size) } })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 71,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.pets.settings.opacity, opacity, PetSettings.OPACITIES, 12, ::percent,\n                            { opacity = it }, onFinished = { update { it.copy(opacity = opacity) } })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 87,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.activity, s.activity, labels.mapIndexed { i, label -> i to label })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 97,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.sleepAfter, s.sleepAfterS, PetSettings.SLEEP_AFTER.map { it to secondsLabel(it) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 205,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.showOutsideWhen, s.outsideWhen,\n                        listOf(PetSettings.OUTSIDE_ALWAYS to L.common.always, PetSettings.OUTSIDE_WORKING to L.pets.settings.whileAgentWorks))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 212,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.outsideDoubleTap, s.outsideDoubleTap,\n                        listOf(PetSettings.TAP_NOTHING to L.pets.settings.tapNothing, PetSettings.TAP_FLOAT to L.pets.settings.tapFloat,\n                            PetSettings.TAP_APP to L.pets.settings.tapApp))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 257,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.goStill, s.restAfterS, PetSettings.REST_AFTER.map { it to secondsLabel(it) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 263,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.idleFps, s.idleFps, PetSettings.IDLE_FPS.map { it to L.pets.settings.fps(it) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 269,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.pets.settings.moveFps, s.moveFps, PetSettings.MOVE_FPS.map {\n                    it to if (it == 0) L.pets.settings.screenRate else L.pets.settings.fps(it)\n                })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetBehavior.kt",
+  "line": 294,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.pets.packs.workAnim, s.workAnim, listOf(0 to L.pets.packs.workFull, 1 to L.pets.packs.workCalm,\n            2 to L.pets.packs.workStill))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt",
+  "line": 184,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(label, look.option(kind), kind.optionValues.mapIndexed { i, v -> i to v })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt",
+  "line": 269,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(stateName(state), source, choices)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt",
+  "line": 276,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.settings.alpha.look, look.look, (listOf(L.pets.packs.original) + info.looks).mapIndexed { i, v -> i to v })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetDetails.kt",
+  "line": 402,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(title, draft, range, steps, label, { draft = it }, onFinished = { onDone(draft) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/PetStoreScreen.kt",
+  "line": 193,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.alpha.sources, sourceFilter,\n                            listOf(\"\" to L.pets.store.allSources) + sources.map { it.key to it.name })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/TextSizePage.kt",
+  "line": 34,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(title, scale, range, intervals - 1, ::percent,\n        { change((it * 100).roundToInt() / 100f) }, onFinished = finish, typography = true)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/TextSizePage.kt",
+  "line": 143,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.eta.presets, scale, listOf(\n                        .85f to L.settings.dialog.small, 1f to L.settings.dialog.normal, 1.15f to L.settings.dialog.medium,\n                        1.30f to L.settings.dialog.large, 1.50f to L.settings.dialog.huge), L.settings.alpha.custom, ::selectChat)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/appearance/ThemesPage.kt",
+  "line": 70,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.colorTheme, mode.uppercase(), listOf(\n                        \"SYSTEM\" to L.settings.eta.system, \"LIGHT\" to L.settings.themeQuick.light,\n                        \"DARK\" to L.settings.themeQuick.dark\n                    ), select)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/BottomNavigationPage.kt",
+  "line": 55,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(t.style, config.style, listOf(NavigationStyle.PILLS to t.pills,\n                    NavigationStyle.BOTTOM to t.bar, NavigationStyle.BOTH to t.both))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/BottomNavigationPage.kt",
+  "line": 76,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(t.size, config.size, listOf(NavigationSize.COMPACT to L.settings.modern.compact,\n                    NavigationSize.DEFAULT to L.settings.dialog.defaultMode, NavigationSize.LARGE to L.settings.dialog.large))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/ChatNavigationPage.kt",
+  "line": 196,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(\n                        L.settings.modern.filterIcons, ModernUi.monochromeFilters,\n                        listOf(false to L.settings.modern.color, true to L.settings.modern.mono),\n                        ModernUi::useMonochromeFilters\n                    )"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/ChatNavigationPage.kt",
+  "line": 214,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.foldAfterStepsInARow, groupStepsMin,\n                            (0..6).map { it to when (it) { 0 -> L.settings.alpha.zero; 1 -> L.settings.alpha.single; else -> L.settings.alpha.folds(it) } }, onSetGroupStepsMin)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/JumpButtonPage.kt",
+  "line": 249,
+  "kind": "SettingsSlider",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsSlider(label, value, valueRange, steps, { valueText }, onValueChange)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/MessageQueueSettings.kt",
+  "line": 45,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(\n                        L.queue.codexMode, settings.steerCodex,\n                        listOf(false to L.queue.codexQueue, true to L.queue.codexSteer)\n                    )"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/MessageQueueSettings.kt",
+  "line": 62,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.queue.delay, seconds.toFloat(), 0f..10f, 9,\n                                { L.queue.seconds(it.toInt()) }, { seconds = kotlin.math.round(it).toInt() },\n                                onFinished = { manager.configure(settings.copy(delaySeconds = seconds)) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/PillPages.kt",
+  "line": 91,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.layoutOrientation, floatingSwitcherOrientation.uppercase(),\n                                listOf(\"VERTICAL\" to L.settings.dialog.vertical, \"HORIZONTAL\" to L.settings.dialog.horizontal),\n                                onSetFloatingSwitcherOrientation)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/PillPages.kt",
+  "line": 98,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.autoCollapseTimeout, floatingSwitcherAutoCollapseSec,\n                                listOf(0, 3, 5, 10, 15).map {\n                                    it to if (it == 0) L.common.never else L.settings.chrootSettingsScreens.ageSeconds(it)\n                                }, onSetFloatingSwitcherAutoCollapseSec)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/chat/PillPages.kt",
+  "line": 405,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.personal.trialPill, own,\n                    listOf(false to L.settings.personal.mainPill, true to L.settings.personal.overviewPill))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoicePicker.kt",
+  "line": 99,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.common.language, p.language, listOf(\"\" to default) + options + (\"*\" to L.speech.otherLanguage))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt",
+  "line": 81,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.settings.targets.voiceEngine, provider, VoiceProvider.entries.map { it to it.title })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt",
+  "line": 159,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.speech.bitrate, p.bitrate, values.map { it to L.speech.kbps(it.toString()) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt",
+  "line": 171,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.components.readAloud.playbackSpeed, speed,\n                    ChatReadAloud.SPEEDS.map { it to ChatReadAloud.formatSpeed(it) }, ChatReadAloud.formatSpeed(speed))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt",
+  "line": 180,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.jarvis.settings.pitch, pitch, .5f..2f, 14, format = { \"%.1f\".format(it) },\n                            adjustment = .1f, numericButtons = true, onChange = { value -> edit { it.copy(pitch = value) } })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/speech/VoiceSettings.kt",
+  "line": 208,
+  "kind": "SettingsChoice",
+  "wraps": [],
+  "inner": null,
+  "own": false,
+  "call": "SettingsChoice(L.speech.model, p.modelId, models + (\"\" to L.speech.otherModel))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/ExtraKeysEditor.kt",
+  "line": 216,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.terminal.moveKey, r,\n            rows.indices.map { it to L.settings.extraKeys.rowNumber(it + 1) })"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt",
+  "line": 111,
+  "kind": "SettingsSlider",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsSlider(L.settings.dialog.fontSize, (adjusting ?: font).toFloat(), 10f..24f, 13,\n                    { L.settings.shell.points(it.roundToInt()) }, { adjusting = it.roundToInt() },\n                    onReset = { adjusting = null; writes.launch { prefs.changeTerminalDisplay(size = 14) } },\n                    onFinished = {\n                        adjusting?.let { value -> writes.launch { prefs.changeTerminalDisplay(size = value) } }\n                        adjusting = null\n                    }, adjustment = 1f)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt",
+  "line": 122,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.cursorStyle, cursor, cursors())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt",
+  "line": 161,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.scrollbackBuffer, if (buffer <= 0) 100000 else buffer.coerceAtMost(100000),\n                options, buffer.toString())"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalDisplay.kt",
+  "line": 218,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.dialog.drawerSwipeArea, zone.first, options)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalPage.kt",
+  "line": 107,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.terminal.localShell, local, options)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/settings/terminal/TerminalPage.kt",
+  "line": 114,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.terminal.remoteShell, remote, options)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt",
+  "line": 79,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.teams.settings.addACardForOneModel, \"\", agents.map { it.name to MemberHealth.agentName(it) },\n                        L.settings.assistants.agent)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt",
+  "line": 132,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(label, \"\", choices, L.jarvis.settings.notSet, select)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt",
+  "line": 134,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(label, \"\", choices, L.jarvis.settings.notSet, select)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt",
+  "line": 190,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.pickModel, draft.model,\n                        models.map { it.id to it.displayName.ifBlank { it.id } }, L.jarvis.settings.notSet)"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamRuleSettings.kt",
+  "line": 245,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    false
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   false
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.settings.assistants.mode, card.mode, listOf(\"smart\" to L.teams.settings.smart,\n                \"continue\" to L.teams.settings.alwaysContinue, \"fresh\" to L.teams.settings.alwaysStartFresh))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamsSettings.kt",
+  "line": 124,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.teams.settings.notifications, company.notifyMode,\n                listOf(\"smart\" to L.teams.settings.smart, \"needs_you\" to L.teams.settings.onlyWhenWorkWaitsOnMe, \"off\" to L.teams.settings.off))"
+ },
+ {
+  "file": "app/src/main/java/ai/antigem/ui/teams/TeamsSettings.kt",
+  "line": 219,
+  "kind": "SettingsChoice",
+  "wraps": [
+   [
+    "SearchableSetting",
+    true
+   ]
+  ],
+  "inner": [
+   "SearchableSetting",
+   true
+  ],
+  "own": false,
+  "call": "SettingsChoice(L.teams.settings.fewerQuestionsForAWhile, company.raiseTo,\n                listOf(null to L.teams.settings.eachMembersOwnLevel, \"auto\" to L.teams.settings.autoForEveryone,\n                    \"full\" to L.teams.settings.fullForEveryone))"
+ }
+]

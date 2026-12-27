@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 
 @Composable
@@ -64,12 +65,17 @@ internal fun BatteryPage(open: (SettingsSection) -> Unit) {
                 }
             }
             SettingsRule()
-            SearchableSetting(SettingsSection.BATTERY, L.settings.power.manual,
-                hint = if (status.automatic) t.automaticActive else null) {
+            SearchableSetting(SettingsSection.BATTERY, L.settings.power.manual) {
                 SettingsSwitch(t.manual, status.manual, { enable ->
                     WorkPower.setManual(enable)
                     if (enable && !WorkPower.manualHeld) Toast.makeText(context, t.failed, Toast.LENGTH_SHORT).show()
                 })
+                // dynamic status text, so it is shown directly rather than as an index hint
+                if (status.automatic) Text(
+                    t.automaticActive, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+                    fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = 0.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
         SettingsCardRow {

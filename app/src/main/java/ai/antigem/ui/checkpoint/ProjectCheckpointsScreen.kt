@@ -246,10 +246,10 @@ private fun ProjectCard(
     }
     SettingsCardRow {
         Column {
-            SearchableSetting(SettingsSection.PROJECT_CHECKPOINTS, p.name, hint = p.path,
-                keywords = "project repository path folder") {
-                SettingsSwitch(p.name, switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists && p.isGit)
-            }
+            SettingsSwitch(p.name, switchOn, onToggle, enabled = mode != CheckpointSettings.MODE_OFF && p.exists && p.isGit)
+            // the project's folder, shown under the switch (dynamic, so not an index hint)
+            Text(p.path, Modifier.padding(horizontal = 16.dp), fontSize = 13.sp, lineHeight = 18.sp,
+                letterSpacing = 0.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             FlowRow(Modifier.padding(horizontal = 16.dp)) {
                 Box(Modifier.size(7.dp).clip(RoundedCornerShape(50)).background(color))

@@ -27,6 +27,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
@@ -75,7 +76,7 @@ private fun toolIconTint(type: ToolType): Color {
         ToolType.MATH, ToolType.MCP -> AppColors.accentAlt
         else -> colors.primary
     }
-    return lerp(accent, colors.onSurface, .16f)
+    return accent
 }
 
 /**
@@ -226,6 +227,11 @@ fun AgentToolCallCard(
     val panel = messageInk()
     val work = LocalWorkContext.current
     val active = isRunning && LocalWorkStep.current?.active != false
+    // the card's own colour: the tool type's accent, used for the icon disc, the header wash and the output rail
+    val cardAccent = toolIconTint(toolCall.toolType)
+    val headerWash = remember(cardAccent) {
+        Brush.horizontalGradient(listOf(cardAccent.copy(alpha = .13f), cardAccent.copy(alpha = 0f)))
+    }
     Column(
         modifier = modifier.fillMaxWidth().blockMargin(2.dp).workConnector(isExpanded)
     ) {
@@ -233,6 +239,7 @@ fun AgentToolCallCard(
             modifier = Modifier.fillMaxWidth().heightIn(min = 30.dp)
                 .a11yMinTouchTarget(LocalTalkBackOn.current)
                 .clip(RoundedCornerShape(8.dp))
+                .background(headerWash)
                 .semantics { stateDescription = if (isExpanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(onClickLabel = if (isExpanded) L.common.collapse else L.common.expand) {
                     if (!isExpanded) work?.onExpand?.invoke()
@@ -256,8 +263,8 @@ fun AgentToolCallCard(
                 else -> Icons.Default.Terminal
             }
 
-            // Tool / State Icon
-            Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) {
+            // Tool / State Icon — the tool's accent disc, like the settings rows
+            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
                 if (isPendingApproval) {
                     Icon(
                         imageVector = Icons.Default.HourglassEmpty,
@@ -287,12 +294,17 @@ fun AgentToolCallCard(
                         modifier = Modifier.size(14.dp)
                     )
                 } else {
-                    Icon(
-                        imageVector = toolIcon,
-                        contentDescription = if (isRunning) L.common.running else null,
-                        tint = toolIconTint(toolCall.toolType),
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(cardAccent.copy(alpha = 0.15f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = toolIcon,
+                            contentDescription = if (isRunning) L.common.running else null,
+                            tint = cardAccent,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 }
 
             }
@@ -560,9 +572,16 @@ fun AgentToolCallCard(
                     .messagePanel(MaterialTheme.colorScheme.surfaceContainer,
                         panel?.border ?: MaterialTheme.colorScheme.outlineVariant)
             ) {
+                Row(Modifier.fillMaxWidth()) {
+                    // a soft accent rail down the output's left edge, fading out at the bottom
+                    Box(
+                        Modifier.width(3.dp).fillMaxHeight().background(
+                            Brush.verticalGradient(listOf(cardAccent, cardAccent.copy(alpha = 0f))),
+                            RoundedCornerShape(topStart = 1.5.dp, bottomStart = 1.5.dp)
+                        )
+                    )
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    modifier = Modifier.weight(1f)
                         .padding(horizontal = 14.dp, vertical = 11.dp)
                 ) {
                     // Command Bar with copy
@@ -758,6 +777,7 @@ fun AgentToolCallCard(
                     }
 
                     if (isBash) ToolPictures(shownImages, pictureNames, pictureFolder, Modifier.padding(top = 8.dp), detailPending = toolCall.detailPending, onRetryDetail = retryToolDetail)
+                }
                 }
             }
         }
