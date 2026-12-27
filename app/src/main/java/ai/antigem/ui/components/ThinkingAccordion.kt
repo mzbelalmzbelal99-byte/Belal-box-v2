@@ -5,6 +5,7 @@ import ai.antigem.i18n.L
 import ai.antigem.theme.ChatType
 import ai.antigem.theme.LocalChatType
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -54,11 +55,18 @@ fun ThinkingAccordion(
         if (expanded) null else thoughtText.lineSequence().map { it.trim().trimStart('#', '*', '-', ' ') }
             .firstOrNull { it.isNotBlank() }?.take(160)
     }
+    // a whisper of the reasoning violet across the header, fading to the right
+    val wash = remember {
+        Brush.horizontalGradient(
+            listOf(ai.antigem.theme.AppColors.accentAlt.copy(alpha = .12f), ai.antigem.theme.AppColors.accentAlt.copy(alpha = 0f))
+        )
+    }
     Column(modifier.fillMaxWidth().workConnector(expanded)) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 30.dp)
                 .a11yMinTouchTarget(LocalTalkBackOn.current)
                 .clip(RoundedCornerShape(8.dp))
+                .background(wash)
                 .semantics { stateDescription = if (expandOnTap) L.components.a11y.collapsed else L.components.a11y.expanded }
                 .clickable(onClickLabel = if (expandOnTap) L.common.expand else L.common.collapse) {
                     if (expandOnTap) context?.onExpand?.invoke()

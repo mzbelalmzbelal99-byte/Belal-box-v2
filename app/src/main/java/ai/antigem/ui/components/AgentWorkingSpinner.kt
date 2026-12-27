@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import ai.antigem.i18n.L
 import ai.antigem.i18n.LocalLanguageVersion
+import ai.antigem.theme.AppColors
 
 // The "working" row of the Claude Code VS Code extension: a pulsing star glyph and a playful verb that is "decoded"
 // in with a running cursor. Same glyphs, verbs and timings as the extension.
@@ -92,25 +93,30 @@ fun AgentWorkingSpinner(
     val measurer = rememberTextMeasurer(cacheSize = 64)
     // a quiet status line (like VS Code's softened foreground); the accent-colored star is what draws the eye
     val textColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f)
-    val glyphStyle = remember(color) { TextStyle(color = color, fontSize = 21.sp, fontFamily = FontFamily.Monospace) }
+    // the star cycles through the theme's accents as it turns: this row's one splash of colour
+    val palette = remember(color) { listOf(color, AppColors.secondary, AppColors.tertiary, AppColors.info) }
+    val glyphStyles = remember(color) { palette.map { TextStyle(color = it, fontSize = 21.sp, fontFamily = FontFamily.Monospace) } }
     val wordStyle = remember(textColor) { TextStyle(color = textColor, fontSize = 14.sp, fontWeight = FontWeight.Medium) }
     val density = LocalDensity.current
     val language = LocalLanguageVersion.current
 
     // measured once per text setup for the app's life (not each time the row appears: measuring every verb took
-    // 40-90 ms whenever a turn started or the row came back on screen): every glyph, and the widest text the row can
-    // show (again when the language, the text size or the screen density changes)
+    // 40-90 ms whenever a turn started or the row came back on screen): every glyph in every accent, and the widest
+    // text the row can show (again when the language, the text size or the screen density changes)
     val setup = "${density.density}|${density.fontScale}|$language"
-    val glyphLayouts = remember(measurer, glyphStyle, setup) {
-        glyphLayoutCache.getOrPut("$setup|${glyphStyle.color}") { GLYPHS.map { measurer.measure(it, glyphStyle) } }
+    val glyphLayoutsAll = remember(measurer, glyphStyles, setup) {
+        glyphStyles.map { style ->
+            glyphLayoutCache.getOrPut("$setup|${style.color}") { GLYPHS.map { measurer.measure(it, style) } }
+        }
     }
+    val glyphLayouts = glyphLayoutsAll.first()
     val wordRef = remember(measurer, wordStyle, language) { measurer.measure(L.components.agentWorkingSpinner.compacting, wordStyle) }
     val wordWidth = remember(measurer, wordStyle, setup) {
         wordWidthCache.getOrPut(setup) {
             (VERBS + L.components.agentWorkingSpinner.compacting2).maxOf { measurer.measure("$it...", wordStyle).size.width } + measurer.measure("▌", wordStyle).size.width
         }
     }
-    val glyphBox = remember(glyphLayouts) { glyphLayouts.maxOf { it.size.width } }
+    val glyphBox = remember(glyphLayoutsAll) { glyphLayoutsAll.maxOf { layouts -> layouts.maxOf { it.size.width } } }
     val gapPx = with(density) { 4.dp.roundToPx() }
     val heightPx = maxOf(glyphLayouts.maxOf { it.size.height }, wordRef.size.height)
     val glyphBaseline = (heightPx - glyphLayouts[GLYPHS.indexOf("✻")].size.height) / 2f + glyphLayouts[GLYPHS.indexOf("✻")].firstBaseline
@@ -128,7 +134,8 @@ fun AgentWorkingSpinner(
             .graphicsLayer()
     ) {
         // state is read here only: a tick redraws this layer and nothing else
-        val glyph = glyphLayouts[glyphStep.intValue]
+        val layouts = glyphLayoutsAll[glyphStep.intValue % glyphLayoutsAll.size]
+        val glyph = layouts[glyphStep.intValue]
         drawText(glyph, topLeft = Offset((glyphBox - glyph.size.width) / 2f, glyphBaseline - glyph.firstBaseline))
         val word = measurer.measure(shown.value, wordStyle, softWrap = false, maxLines = 1)
         drawText(word, topLeft = Offset((glyphBox + gapPx).toFloat(), wordBaseline - word.firstBaseline))

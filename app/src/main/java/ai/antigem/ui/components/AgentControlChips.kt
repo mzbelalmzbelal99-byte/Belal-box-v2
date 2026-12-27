@@ -91,8 +91,14 @@ internal fun AgentControlChip(
         false -> colors.onSurfaceVariant
         null -> colors.onSurface
     }
-    val fill = if (highlighted) accent.copy(alpha = .12f).compositeOver(colors.surface) else colors.surface
-    val edge = if (highlighted) accent.copy(alpha = .32f) else ink.copy(alpha = .14f)
+    // every chip wears a whisper of its own accent, so the row reads as colour rather than grey
+    val fill = when {
+        highlighted -> accent.copy(alpha = .12f).compositeOver(colors.surface)
+        else -> accent.copy(alpha = .05f).compositeOver(colors.surface)
+    }
+    val edge = if (highlighted) accent.copy(alpha = .32f) else accent.copy(alpha = .20f)
+    // the icon carries the accent; a switched-off toggle keeps its neutral ink so "off" never reads as "on"
+    val iconTint = if (checked == false) ink else if (checked == null) accent else ink
     val click = when {
         onClick == null -> Modifier
         checked != null -> Modifier.toggleable(checked, role = Role.Switch) { onClick() }
@@ -109,7 +115,7 @@ internal fun AgentControlChip(
                 .padding(horizontal = 9.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Icon(icon, null, Modifier.size(14.dp), tint = ink)
+            Icon(icon, null, Modifier.size(14.dp), tint = iconTint)
             Text(text, color = ink, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium, maxLines = 1)
         }
     }

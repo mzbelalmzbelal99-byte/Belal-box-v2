@@ -39,7 +39,9 @@ internal val WorkExit = fadeOut(tween(120)) + shrinkVertically(
 internal fun Modifier.workConnector(expanded: Boolean): Modifier {
     val step = LocalWorkStep.current ?: return this
     val ink = messageInk() ?: return this
-    val color = ink.base.copy(alpha = if (ink.dark) .12f else .085f)
+    // the live step's rail wears the primary accent; finished steps stay quiet
+    val color = if (step.active) MaterialTheme.colorScheme.primary.copy(alpha = if (ink.dark) .55f else .40f)
+        else ink.base.copy(alpha = if (ink.dark) .12f else .085f)
     return drawBehind {
         val x = if (layoutDirection == LayoutDirection.Rtl) size.width - 9.dp.toPx() else 9.dp.toPx()
         val start = 26.dp.toPx()
@@ -76,7 +78,13 @@ internal fun WorkIcon(active: Boolean, thought: Boolean = false) {
     Box(Modifier.width(18.dp), contentAlignment = Alignment.Center) {
         Icon(
             rememberSymbolPainter(if (thought || active) MiuixIcons.Symbol.MemoryFunction else MiuixIcons.Symbol.MultiSelect),
-            null, Modifier.size(14.5.dp), tint = if (active) colors.primary else colors.onSurfaceVariant
+            null, Modifier.size(14.5.dp),
+            // a reasoning row wears its own violet; the running step keeps the primary accent
+            tint = when {
+                active -> colors.primary
+                thought -> ai.antigem.theme.AppColors.accentAlt
+                else -> colors.onSurfaceVariant
+            }
         )
     }
     Spacer(Modifier.width(8.dp))
