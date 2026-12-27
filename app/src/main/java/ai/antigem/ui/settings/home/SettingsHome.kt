@@ -7,6 +7,7 @@ import ai.antigem.ui.settings.SettingsRowItem
 import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.SettingsSection.*
 import ai.antigem.ui.settings.components.SettingsGap
+import ai.antigem.ui.settings.components.SettingsGroupLabel
 import ai.antigem.ui.settings.components.SettingsList
 import ai.antigem.ui.settings.navigation.SettingsAvailability
 import ai.antigem.ui.settings.navigationGroup
@@ -24,7 +25,9 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
     val (blue, green, amber, orange, violet) = homeAccents()
     val icons = SettingsHomeIcons
     fun row(section: SettingsSection, icon: ImageVector, tint: Color, title: String = section.title) =
-        SettingsRowItem(icon, tint, title, id = section.name) { open(section) }
+        SettingsRowItem(icon, tint, title,
+            subtitle = section.homeSummary.takeIf { it.isNotBlank() },
+            id = section.name) { open(section) }
     val personal = listOf(
         row(APPEARANCE, icons.Appearance, green),
         row(CHAT_NAVIGATION, icons.Chat, blue),
@@ -54,9 +57,13 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
             ThemeCard(orange) { open(THEMES) }
             Spacer(Modifier.height(SettingsGap))
         }
+        item("label:personal") { SettingsGroupLabel(L.settings.home.groupPersonalize) }
         navigationGroup("personal", personal, card)
+        item("label:ai") { SettingsGroupLabel(L.settings.home.groupAgents) }
         navigationGroup("ai", ai, card)
+        item("label:workspace") { SettingsGroupLabel(L.settings.home.groupWorkspace) }
         navigationGroup("workspace", workspace, card)
+        item("label:app") { SettingsGroupLabel(L.settings.home.groupApp) }
         navigationGroup("app", app, card)
     }
 }
