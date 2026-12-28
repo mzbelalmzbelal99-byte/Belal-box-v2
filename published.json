@@ -28,27 +28,5 @@
       "size": 37036355,
       "sha256": "f68c0e377822f001b4cfc21f1dd9ed3ea7cf08045e87c884e178ccdcd6efcacb"
     }
-  },
-  "alpha": {
-    "version_code": 171,
-    "version_name": "3.0.0-alpha.2",
-    "changelog": [
-      "Added more options to Settings. The update is still in progress."
-    ],
-    "published_at": "2026-12-17T17:08:45Z",
-    "assets": {
-      "BelalBox-v3.0.0-alpha.2.apk": {
-        "size": 23778954,
-        "sha256": "affc1e92243a5fab064ac7b5e83b85fdd285fad3975c69d35761c602eeb1ac92"
-      },
-      "BelalBox-v3.0.0-alpha.2-chroot.apk": {
-        "size": 28276254,
-        "sha256": "9899b8021f9c8966e98ee1bdae92cc72beed75a34bc99bbc77c3d2d66f8ee83f"
-      },
-      "BelalBox-v3.0.0-alpha.2-x86_64.apk": {
-        "size": 29728658,
-        "sha256": "1b20f79d5ab3d088e0c0a64905129020545257d316abcb1b56eafca8e86a9dfb"
-      }
-    }
   }
 }
