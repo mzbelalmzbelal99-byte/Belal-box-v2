@@ -1,0 +1,219 @@
+# Belal-box-Update — বেলাল বক্স ভি২ আপডেট গাইড (A থেকে Z)
+
+> **এই ফাইল কী?** Belal Box v2 প্রজেক্টের সম্পূর্ণ আপডেট নথি — কীভাবে আপডেট করতে হয়, কী কী আপডেট হয়েছে,
+> কোন কোন ফাইল কী করে, GitHub Action কীভাবে চলে আর ফোনে কীভাবে ইনস্টল করতে হয় — সব এখানে আছে।
+>
+> **সর্বশেষ হালনাগাদ:** ৩১ ডিসেম্বর ২০২৬ · **সংস্করণ:** ২.২.০ (version_code ১৭১, stable চ্যানেল)
+
+---
+
+## ১. প্রজেক্ট পরিচিতি
+
+| বিষয় | মান |
+|---|---|
+| GitHub রিপো | `https://github.com/mzbelalmzbelal99-byte/Belal-box-v2.git` |
+| ডিফল্ট ব্রাঞ্চ | `main` |
+| অ্যাপের নাম (release) | Belal Box v2 |
+| অ্যাপের নাম (debug/CI) | Belal Box v2 Dev |
+| প্যাকেজ আইডি (release) | `ai.belalv2` |
+| প্যাকেজ আইডি (debug/CI) | `ai.beldev2` |
+| প্যাকেজ আইডি (alpha) | `ai.belalpx` |
+| বর্তমান ভার্সন | ২.২.০ · version_code ১৭১ |
+| সর্বনিম্ন সমর্থিত ভার্সন | version_code ২ |
+| স্বাক্ষর কীস্টোর (debug) | `app/debug.keystore` (পিন করা — প্রতিটি CI বিল্ড আগের উপর ইনস্টল হয়) |
+| বিল্ড টুলচেইন | JDK ২১ · Go (agy_ide_bridge) · Gradle · Android NDK `27.1.12297006` |
+| সাবমডিউল | `termux-am` (TermuxAm), `termux-terminal-emulator` (termux-app) — বিল্ডের আগে `--depth 1` দিয়ে আনতে হয় |
+
+**গুরুত্বপূর্ণ:** debug আর release প্যাকেজ আইডি আলাদা (`ai.beldev2` vs `ai.belalv2`) — তাই CI-র debug APK ইনস্টল করলে
+সাথে সাথে release অ্যাপের উপর ওভারলেট হয় না, আলাদা অ্যাপ হিসেবে বসে। ডেটা চাইলে পুরনো অ্যাপ থেকে ব্যাকআপ নিয়ে
+নতুন অ্যাপে রিস্টোর করুন।
+
+---
+
+## ২. কোন ফাইল কী করে (কোথায় কী এডিট করবে)
+
+| ফাইল/ফোল্ডার | কাজ |
+|---|---|
+| `version.json` | ভার্সনের সত্য: `version_code`, `version_name`, `changelog`, `min_supported_version_code`। **শুধু এখান থেকেই** ভার্সন বদলায় |
+| `published.json` | পাবলিশ হওয়া ফিড: ভার্সন, changelog, প্রকাশিত APK-এর sha256 ও সাইজ। `scripts/publish_updates.py` বানায়, হাতে লেখা নয় |
+| `CHANGELOG.md` | সব রিলিজের ইতিহাস, নতুন আগে। `scripts/changelog_history.py` version.json এর ইতিহাস থেকে বানায় — **হাতে এডিট নয়** |
+| `app/` | অ্যাপের মূল Kotlin/সোর্স, আইকন, গাইড (`app/src/main/guide/app.md`), ম্যানিফেস্ট |
+| `buildSrc/.../ReleaseConfig.kt` | ভার্সন পড়ার নিয়ম ও প্যাকেজ আইডি নীতি (হাতে এডিট নয়, নিয়ম বুঝতে) |
+| `.github/workflows/build-apk.yml` | প্রতিটি কোড-পুশে CI debug APK বানায় ও Release-এ প্রকাশ করে |
+| `.github/workflows/release.yml` | `version.json` বদলালে পূর্ণ সাইনড release (arm64/chroot/x86_64) বানায় |
+| `.github/workflows/downloads.yml` | প্রতিদিন ডাউনলোড চার্ট আপডেট করে (`scripts/download_chart.py`) |
+| `.github/workflows/contribution-triage.yml` | নতুন issue/PR ট্রায়াজ |
+| `app-guide/README.md`, `user_docs/` | ব্যবহারকারীর গাইড; release workflow বিল্ডের কপি রিফ্রেশ করে |
+| `AGENTS.md` | AI এজেন্টের নিয়ম — নতুন ফিচারের আগে multiplatform roadmap দেখা, generated asset না ছোঁয়া ইত্যাদি |
+| `notes.md`, `todo_dump.txt` | প্রকল্প নোট ও বিলম্বিত ফিক্সের তালিকা |
+| `Belal-box-Update.md` | এই নথিটিই — প্রতিবার আপডেটের পর হালনাগাদ করবে |
+
+---
+
+## ৩. আপডেট করার ধাপ — A থেকে Z (ধারাবাহিকভাবে)
+
+### A. প্রস্তুতি
+1. রিপো ক্লোন/পুল করুন:
+   ```bash
+   git clone https://github.com/mzbelalmzbelal99-byte/Belal-box-v2.git
+   cd Belal-box-v2 && git pull origin main
+   ```
+2. নিশ্চিত করুন `main` ব্রাঞ্চে আছেন এবং কোনো অসমাপ্ত কাজ আগে থেকে যায়নি (`git status` পরিষ্কার)।
+
+### B. কোড পরিবর্তন
+3. প্রয়োজনীয় ফাইল এডিট করুন (`app/`, workflow, docs — উপরের টেবিল অনুযায়ী)।
+4. **নতুন Settings রো যোগ করলে** সেটিকে search-এ ট্যাগ করুন (`SearchableSetting(...)`), নচেৎকরে বিল্ড ব্যর্থ হবে —
+   `generateSettingsIndex` ভুল আর্গুমেন্টে বিল্ড থামিয়ে দেয় ও ফাইল-লাইন বলে।
+5. **ইউজার-ফেসিং ওয়ার্কফ্লো বদলালে** `app/src/main/guide/app.md` ও সাথে হালনাগাদ করুন।
+6. **Settings পাতা/সাবপেজ ঘোষণা বদলালে** `buildSrc/src/main/kotlin/ai/belalbox/guide/GuideWriter.kt` সাথে সামঞ্জস্য রাখুন।
+
+### C. ভার্সন বাড়ানো (রিলিজ হলে অবশ্যই)
+7. `version.json`-এ:
+   - `version_code` এক ধাপ বাড়ান (১৭১ → ১৭২);
+   - `version_name` ঠিক রাখুন (`x.y.z` ফরম্যাট, stable-এ সাফিক্স নয়);
+   - `changelog` তালিকায় নতুন পয়েন্ট সবার আগে যোগ করুন (বাংলা);
+   - `min_supported_version_code` অপরিবর্তিত রাখুন যদি ডেটা-মাইগ্রেশন না থাকে।
+8. নিয়ম ভাঙলে Gradle নিজে থেকে ত্রুটি দেখাবে (ভুল ফরম্যাট, এক কোডে দুই চ্যানেল, beta-র base version stable-এর চেয়ে ছোট হওয়া ইত্যাদি) — সেই ত্রুটি মিলিয়ে নিন।
+
+### D. কমিট ও পুশ
+9. পরিষ্কার কমিট দিন, উদাহরণস্বরূপ:
+   ```bash
+   git add -A && git commit -m "Release 2.2.1 (172): <সংক্ষিপ্ত বর্ণনা>"
+   git push origin main
+   ```
+10. **কোড পুশ করলে** → `Build APK` workflow নিজে থেকে চলবে (শুধু code path ট্রিগার করে; `*.md`/docs পুশ করলে অপ্রয়োজনীয় বিল্ড চলে না)।
+11. **`version.json` পুশ করলে** → `Build & Publish Release` workflow চলবে ও নতুন সাইনড release প্রকাশ হবে।
+
+### E. বিল্ড মনিটর করা
+12. Actions: `https://github.com/mzbelalmzbelal99-byte/Belal-box-v2/actions`
+13. কমান্ড দিয়েও দেখা যায়:
+    ```bash
+    gh run list --workflow "Build APK" -L 5
+    gh run watch <RUN_ID>
+    gh run view <RUN_ID> --log-failed   # ব্যর্থ হলে কারণ
+    ```
+14. হাতে চালাতে চাইলে: `gh workflow run "Build APK" --ref main`
+
+### F. APK নেওয়া
+15. সফল বিল্ডের artifact:
+    ```bash
+    gh run download <RUN_ID> -n belal-box-v2-debug -D ./apk
+    ```
+16. অথবা Release পেজ থেকে: প্রতিটি `main` push-এর সফল বিল্ড
+    `dev-YYYYMMDD-<sha>` নামে pre-release হিসেবে APK পায়। স্থায়ী রিলিজ (`v2.2.0` ইত্যাদি) `Build & Publish Release` থেকে আসে।
+
+### G. ফোনে ইনস্টল/আপডেট (ADB)
+17. ডিভাইস যাচাই:
+    ```bash
+    adb devices        # ডিভাইস "device" অবস্থায় থাকতে হবে, "unauthorized"/"offline" হলে ফোনে Allow দিন
+    ```
+18. ইনস্টল (ডেটা অক্ষত থাকে, ওভার-ইনস্টল):
+    ```bash
+    adb install -r ./apk/belal-box-v2-debug.apk
+    ```
+19. পুরনো প্যাকেজ থাকলে সরান:
+    ```bash
+    adb uninstall ai.beldev2      # debug
+    adb uninstall ai.belalv2      # release
+    ```
+    ⚠️ আলাদা প্যাকেজ আইডিতে স্বাক্ষর-বৈষম্য হলে ইনস্টল ব্যর্থ হবে — তখন পুরনোটি আনইনস্টল করে নতুনটি বসান
+    (আগে অ্যাপের ভেতরে ব্যাকআপ নিয়ে নিন)।
+20. যাচাই:
+    ```bash
+    adb shell dumpsys package ai.beldev2 | grep -E "versionCode|versionName"
+    adb shell monkey -p ai.beldev2 -c android.intent.category.LAUNCHER 1   # অ্যাপ খোলা
+    ```
+
+### H. কাজ শেষে
+21. এই `Belal-box-Update.md` হালনাগাদ করুন (নতুন ভার্সন, নতুন কাজ, নতুন নিয়ম) এবং `git push` করুন।
+
+---
+
+## ৪. GitHub Actions — কোনটা কখন চলে
+
+| Workflow | কখন চলে | ফলাফল |
+|---|---|---|
+| **Build APK** | `main`-এ কোড পুশ (`app/**`, `gradle*`, `buildSrc/**`, `termux-*`, workflow নিজে) বা হাতে চালানো | Artifact `belal-box-v2-debug`; `main` push-হলে সাথে সাথে `dev-YYYYMMDD-<sha>` pre-release |
+| **Build & Publish Release** | `version.json` পুশ বা হাতে চালানো | সাইনড APK (arm64 / chroot / x86_64), update feed, changelog, app guide প্রকাশ |
+| **Update README download chart** | প্রতিদিন ০২:২৩ UTC অথবা chart script পুশ | `downloads.svg`, `history.json` হালনাগাদ |
+| **Contribution triage** | নতুন issue/PR | ট্রায়াজ লেবেল |
+
+**নিয়ম:** একই ref-এ নতুন push হলে পুরনো চলমান বিল্ড ক্যানসেল হয় (concurrency group `build-apk-<ref>`)।
+`permissions: contents: write` থাকে তাই release প্রকাশ সম্ভব।
+
+---
+
+## ৫. যা যা আপডেট হয়েছে (সম্প্রতি — git ইতিহাস অনুযায়ী)
+
+**২.২.০ (১৭১) — বর্তমান স্থিতি (২৭ ডিসেম্বর ২০২৬):**
+- সম্পূর্ণ রিব্র্যান্ড: রিপো, কোড, ডকুমেন্টেশন ও ইন্টারফেস থেকে পুরনো নাম সরিয়ে শুধু **Belal Box v2**
+- নতুন প্যাকেজ আইডি `ai.belalv2`; নতুন রিলিজ সাইনিং কীস্টোর
+- নেটক্যাপ ও Termux:X11 companion এখন এই রিপোর নিজস্ব রিলিজ থেকে; প্লাগইন/পেট/মিনিঅ্যাপ স্টোরের নিজস্ব মিরর
+- নতুন বাংলা README, সব বাগ ফিক্স ও ডকুমেন্টেশন হালনাগাদ
+
+**২.১.০ (১৭০):** চ্যাট রিডিজাইন, Settings রিডিজাইন, সম্পূর্ণ বাংলা প্যাক; বাটোম নেভিগেশন, টুল কার্ড রঙ, প্রতি-রো বর্ণনা।
+
+**২.০.৯ সহ আগের ধারা:** ইন-অ্যাপ আপডেট, সাইনড রিলিজ পাইপলাইন ও দ্রুত CI; প্রতিটি `main` বিল্ড ডাউনলোডযোগ্য pre-release;
+পিন করা debug keystore (সব CI বিল্ড একই স্বাক্ষরে ওভার-ইনস্টল হয়); NDK পিনিং ও SDK প্রোব দিয়ে CI দ্রুততর।
+
+**CI/পাইপলাইন আপডেট:** `build-apk.yml` (path ফিল্টার, artifact + auto pre-release), `release.yml` (feed টেস্টসহ),
+`downloads.yml`, সাবমডিউল `--depth 1` ফেচ।
+
+---
+
+## ৬. সমস্যা ও সমাধান
+
+| সমস্যা | সমাধান |
+|---|---|
+| `git clone` মাঝপথে বন্ধ (`RPC failed`, `early EOF`) | `git config --global http.version HTTP/1.1` দিন, `--depth 50` দিয়ে আবার চেষ্টা করুন; আংশিক ক্লোন মুছে নতুন করে নিন |
+| Actions বিল্ড ফেল | `gh run view <ID> --log-failed` দেখুন — সাধারণত NDK/সাবমডিউল/`generateSettingsIndex` ট্যাগ ত্রুটি |
+| Artifact পাওয়া যাচ্ছে না | `gh run download <ID> -n belal-box-v2-debug`; artifact retention মেয়াদ পার হলে বিল্ডটি আবার চালান |
+| ইনস্টলে `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | পুরনো অ্যাপ আনইনস্টল করে নতুন ইনস্টল (আগে ব্যাকআপ) |
+| ADB ডিভাইস দেখাচ্ছে না | কেবল একটু সময় দিন — কাজ অসমাপ্ত থাকলে ঠিক সেখান থেকে আবার শুরু করুন; `adb kill-server && adb start-server && adb devices` |
+| নেটওয়ার্কে কাজ থেমে গেছে | **যেখানে থেমেছিল সেখান থেকেই** শুরু করুন: `git status` → অসমাপ্ত ধাপ চেনুন → সেটি পুনরায় করুন। আগের ধাপ ইতিমধ্যে সফল হলে আবার করবেন না |
+| workflow_dispatch-এ release প্রকাশ হয় না | স্বাভাবিক — release শুধু `main` push-এ (বা release workflow) হয়; artifact থেকে APK নিন |
+
+---
+
+## ৭. আপডেটের আগে ও পরে চেকলিস্ট
+
+**আগে:**
+- [ ] `git pull origin main` — লোকাল সবসময় আপডেটেড
+- [ ] কোনো generated ফাইল (CHANGELOG, published.json, গাইড ইনডেক্স) হাতে এডিট হয়নি
+- [ ] Settings নতুন রো হলে `SearchableSetting` ট্যাগ ও সঠিক `L.…` টেক্সট
+- [ ] `version.json` নিয়ম মেনেছে (code +১, ফরম্যাট ঠিক, changelog নতুন পয়েন্ট আগে)
+
+**পরে:**
+- [ ] Actions সবুজ (Build APK / Release)
+- [ ] APK artifact/release থেকে নেওয়া হয়েছে
+- [ ] `adb install -r` সফল; `dumpsys`-এ নতুন versionCode দেখা যাচ্ছে
+- [ ] অ্যাপ খুলে চেক — চ্যাট, Settings, টার্মিনাল চলছে
+- [ ] এই ফাইল (`Belal-box-Update.md`) হালনাগাদ করে পুশ করা হয়েছে
+
+---
+
+## ৮. সংক্ষিপ্ত কমান্ড রেফারেন্স
+
+```bash
+# সবসময় একবারে
+git clone https://github.com/mzbelalmzbelal99-byte/Belal-box-v2.git
+cd Belal-box-v2
+
+# আপডেট চক্র
+git pull origin main
+# ...এডিট...
+git add -A && git commit -m "..." && git push origin main
+
+# বিল্ড
+gh workflow run "Build APK" --ref main
+gh run list --workflow "Build APK" -L 3
+gh run watch <RUN_ID>
+gh run download <RUN_ID> -n belal-box-v2-debug -D ./apk
+
+# ইনস্টল
+adb devices
+adb install -r ./apk/*.apk
+adb shell dumpsys package ai.beldev2 | grep versionName
+```
+
+*এই নথি Belal Box v2 প্রজেক্টের অংশ। প্রতিটি আপডেটের সাথে সাথে এটি হালনাগাদ রাখুন।*
