@@ -145,6 +145,12 @@
 
 ## ৫. যা যা আপডেট হয়েছে (সম্প্রতি — git ইতিহাস অনুযায়ী)
 
+**৩১ ডিসেম্বর ২০২৬ — ফার্স্ট-লঞ্চ ক্র্যাশ ফিক্স:**
+- **সমস্যা:** নতুন ইনস্টলে অন-বোর্ডিং (Welcome) স্ক্রিনে অ্যাপ ক্র্যাশ করত — `java.lang.IllegalArgumentException: Only VectorDrawables and rasterized asset types are supported ex. PNG, JPG, WEBP`
+- **কারণ:** `AppIconImage` আইকনের foreground হিসেবে `ic_launcher_foreground` লোড করত, যেটি আসলে `<bitmap>` র‍্যাপার XML (শুধু adaptive-icon-এর জন্য)। Compose-এর `painterResource` non-vector/non-raster রিসোর্স পারে না
+- **সমাধান:** `AppIconImage.kt` এ সরাসরি PNG `ic_launcher_fg` লোড করা হয়েছে — অ্যাপ এখন প্রথম লঞ্চেই খোলে
+- যাচাই: `res/`-এ আর কোনো `<bitmap>`/non-vector drawable Compose-এ ব্যবহৃত হয় না
+
 **২.২.০ (১৭১) — বর্তমান স্থিতি (২৭ ডিসেম্বর ২০২৬):**
 - সম্পূর্ণ রিব্র্যান্ড: রিপো, কোড, ডকুমেন্টেশন ও ইন্টারফেস থেকে পুরনো নাম সরিয়ে শুধু **Belal Box v2**
 - নতুন প্যাকেজ আইডি `ai.belalv2`; নতুন রিলিজ সাইনিং কীস্টোর
