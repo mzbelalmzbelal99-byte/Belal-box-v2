@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
@@ -73,7 +74,7 @@ internal fun Modifier.workShimmer(active: Boolean): Modifier {
             listOf(Color.Transparent, highlight, Color.Transparent),
             startX = 0f, endX = band * 2f
         )
-        onDrawContent {
+        onDrawWithContent {
             drawContent()
             val left = (size.width + 2f * band) * phase.value - 2f * band
             translate(left = left) {
