@@ -1,0 +1,33 @@
+{
+ "format": "belalbox-language-index",
+ "format_version": 1,
+ "app_version": "2.3.1",
+ "languages": [
+  {
+   "id": "bn",
+   "code": "bn",
+   "name": "Bengali",
+   "native_name": "বাংলা",
+   "variant": "",
+   "rtl": false,
+   "description": "পুরো অ্যাপের জন্য স্বাভাবিক বাংলা অনুবাদ — অর্থ অনুযায়ী করা, আক্ষরিক নয়।",
+   "authors": [
+    {
+     "name": "MD Tamim Hasan Akando",
+     "github": "mthtamim",
+     "role": "Translation"
+    }
+   ],
+   "based_on": "",
+   "app_version": "2.0.9-beta.4",
+   "translated": 13514,
+   "outdated": 0,
+   "total": 13514,
+   "path": "languages/bn/bn.json",
+   "commit": "",
+   "updated": "2027-01-01",
+   "size": 2501538,
+   "sha256": "134e2d27bb200f5cca95af8779975363c697f494777a966caec963f4d5383605"
+  }
+ ]
+}

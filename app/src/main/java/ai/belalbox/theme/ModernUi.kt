@@ -83,12 +83,13 @@ internal object ModernUi {
     fun init(context: Context) {
         prefs = context.getSharedPreferences("anti_gem_sync_prefs", Context.MODE_PRIVATE)
         economical = Build.VERSION.SDK_INT < 29 || context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
-        // The old wallpaper blur is unrelated. Only migrate the chat surface choice once.
-        effects = if (prefs.contains("chat_effects")) prefs.getBoolean("chat_effects", false)
-        else {
-            val initial = !economical && shadersAvailable() && prefs.getString("chat_material", "LIQUID") == "LIQUID"
-            prefs.edit().putBoolean("chat_effects", initial).apply()
-            initial
+        // Live blur/glass is opt-in: on mid-range phones it is the single most expensive
+        // thing while opening or scrolling a chat. Older builds switched it on by default,
+        // so that automatic value is migrated once; an explicit choice in Settings is kept.
+        val chosen = prefs.getBoolean("chat_effects_chosen", false)
+        effects = if (chosen) prefs.getBoolean("chat_effects", false) else false
+        if (!chosen || !prefs.contains("chat_effects")) {
+            prefs.edit().putBoolean("chat_effects", false).apply()
         }
         blurPercent = readBlurPercent(prefs.getString("glass_strength", null))
         // The legacy LIQUID migration above authorizes standard blur only.
@@ -119,7 +120,7 @@ internal object ModernUi {
 
     fun useEffects(value: Boolean) {
         effects = value
-        val edit = prefs.edit().putBoolean("chat_effects", value)
+        val edit = prefs.edit().putBoolean("chat_effects_chosen", true).putBoolean("chat_effects", value)
         if (!value) {
             liquidEnabled = false
             edit.putBoolean("liquid_glass", false)

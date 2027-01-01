@@ -143,7 +143,7 @@
     if (Array.isArray(o.messages)) o.messages = o.messages.map(function (m) { return Object.assign({}, m, m.time instanceof Date ? { time: m.time.getTime() } : {}); });
     return o;
   }
-  define(G, 'BelalBox', {
+  var BelalBox = {
     sdk: BOOT.sdk || 1,
     worker: true,
     app: Object.freeze(Object.assign({}, BOOT.app)),
@@ -175,5 +175,8 @@
       list: function (server) { return call('mcp.list', { server: String(server) }); },
       call: function (server, tool, args) { return call('mcp.call', { server: String(server), tool: String(tool), args: args || {} }); }
     }
-  });
+  };
+  define(G, 'BelalBox', BelalBox);
+  // Compatibility for signed catalog apps that still read the old SDK global in workers.
+  if (!G.AntiGem) define(G, 'AntiGem', BelalBox);
 })();

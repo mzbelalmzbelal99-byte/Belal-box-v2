@@ -287,7 +287,10 @@ class MiniAppPage(private val host: MiniAppHost, app: MiniApp, override val path
 
     private fun serveLocal(request: WebResourceRequest): WebResourceResponse {
         val url = request.url
-        val path = url.path ?: "/"
+        val rawPath = url.path ?: "/"
+        // Older signed catalog apps were written against the upstream prefix. Their package
+        // (and its signature) is kept as-is, so route that prefix to the same local handlers.
+        val path = if (rawPath.startsWith("/_antigem/")) "/_belalbox/" + rawPath.removePrefix("/_antigem/") else rawPath
         return try {
             when {
                 path == "/_belalbox/sdk.js" -> text("text/javascript", 200, "OK", sdkScript())

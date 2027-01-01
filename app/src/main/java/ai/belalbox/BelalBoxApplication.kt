@@ -139,28 +139,32 @@ class BelalBoxApplication : Application(), coil.ImageLoaderFactory, androidx.wor
         ai.belalbox.data.remote.core.hubws.HubTransport.init(this)
         // where chat pictures that arrive as data are kept as files (its trim runs in the background)
         ai.belalbox.data.media.InlineMediaStore.init(this)
-        // picture pets (pet packs): the list loads in the background; power state for their still frames
-        ai.belalbox.ui.components.pet.pack.PetPacks.init(this)
-        ai.belalbox.ui.components.pet.pack.PetStore.init(this)
-        ai.belalbox.ui.components.pet.pack.PackPower.start(this)
-        UpdateCheckWorker.schedule(this)
-        PluginUpdateCheckWorker.schedule(this)
         // mini app reminders and exact-time tasks: alarms again (Android may have dropped them), off the main thread
         ai.belalbox.data.miniapps.MiniAppScheduler.rearmAsync(this)
         Thread { ai.belalbox.ui.miniapps.MiniAppShortcuts.migrate(this) }.start()
-        // Reconnects adb when Wireless debugging turns back on (it gets a new port every time)
-        AdbConnectManager.init(this)
-        // ADB / Shizuku / root: which one Android Automation uses, and Shizuku's binder listeners
-        ai.belalbox.data.adb.DeviceAccess.init(this)
-        // the rooted Ubuntu chroot runtime: its installs and which one is in use (no root call here)
-        ai.belalbox.data.local.chroot.ChrootManager.init(this)
-        // the normal APK installed over the chroot one: back to Belal Box v2's environment (the chroot can't run here)
-        ai.belalbox.data.local.chroot.ChrootManager.leaveIfNotInThisBuild(this)
-        ai.belalbox.data.ssh.SshSessionFactory.init(this)
-        // Connect to PC: the paired PCs and the one in use (AuthPreferences reads the latter on its own too)
-        ai.belalbox.data.pc.PcConnect.init(this)
-        // the cloud project new Antigravity chats start in (Remote Agents), before the first chat is created
-        ai.belalbox.data.agent.agy.AgyCloud.init(this)
+        // The rest is not needed to draw the first screen. Let the launch frame go first:
+        // pet catalogs, worker scheduling, adb/Shizuku listeners and chroot checks are all secondary.
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            // picture pets (pet packs): the list loads in the background; power state for their still frames
+            ai.belalbox.ui.components.pet.pack.PetPacks.init(this)
+            ai.belalbox.ui.components.pet.pack.PetStore.init(this)
+            ai.belalbox.ui.components.pet.pack.PackPower.start(this)
+            UpdateCheckWorker.schedule(this)
+            PluginUpdateCheckWorker.schedule(this)
+            // Reconnects adb when Wireless debugging turns back on (it gets a new port every time)
+            AdbConnectManager.init(this)
+            // ADB / Shizuku / root: which one Android Automation uses, and Shizuku's binder listeners
+            ai.belalbox.data.adb.DeviceAccess.init(this)
+            // the rooted Ubuntu chroot runtime: its installs and which one is in use (no root call here)
+            ai.belalbox.data.local.chroot.ChrootManager.init(this)
+            // the normal APK installed over the chroot one: back to Belal Box v2's environment (the chroot can't run here)
+            ai.belalbox.data.local.chroot.ChrootManager.leaveIfNotInThisBuild(this)
+            ai.belalbox.data.ssh.SshSessionFactory.init(this)
+            // Connect to PC: the paired PCs and the one in use (AuthPreferences reads the latter on its own too)
+            ai.belalbox.data.pc.PcConnect.init(this)
+            // the cloud project new Antigravity chats start in (Remote Agents), before the first chat is created
+            ai.belalbox.data.agent.agy.AgyCloud.init(this)
+        }, 200L)
     }
 }
 

@@ -13,9 +13,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.icon.MiuixIcons
@@ -65,15 +67,19 @@ internal fun Modifier.workShimmer(active: Boolean): Modifier {
     val phase = transition.animateFloat(
         0f, 1f, infiniteRepeatable(tween(1600, easing = LinearEasing)), label = "shimmer"
     )
-    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
-        drawContent()
+    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithCache {
         val band = maxOf(size.width * .35f, 72.dp.toPx())
-        val center = -band + (size.width + 2f * band) * phase.value
-        drawRect(
-            brush = Brush.horizontalGradient(listOf(Color.Transparent, highlight, Color.Transparent),
-                startX = center - band, endX = center + band),
-            blendMode = BlendMode.SrcAtop
+        val sweep = Brush.horizontalGradient(
+            listOf(Color.Transparent, highlight, Color.Transparent),
+            startX = 0f, endX = band * 2f
         )
+        onDrawContent {
+            drawContent()
+            val left = (size.width + 2f * band) * phase.value - 2f * band
+            translate(left = left) {
+                drawRect(brush = sweep, size = Size(band * 2f, size.height), blendMode = BlendMode.SrcAtop)
+            }
+        }
     }
 }
 

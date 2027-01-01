@@ -3,7 +3,7 @@
 > **এই ফাইল কী?** Belal Box v2 প্রজেক্টের সম্পূর্ণ আপডেট নথি — কীভাবে আপডেট করতে হয়, কী কী আপডেট হয়েছে,
 > কোন কোন ফাইল কী করে, GitHub Action কীভাবে চলে আর ফোনে কীভাবে ইনস্টল করতে হয় — সব এখানে আছে।
 >
-> **সর্বশেষ হালনাগাদ:** ১ জানুয়ারি ২০২৭ · **সংস্করণ:** ২.৩.০ (version_code ১৭২, stable চ্যানেল)
+> **সর্বশেষ হালনাগাদ:** ১ জানুয়ারি ২০২৭ · **সংস্করণ:** ২.৩.১ (version_code ১৭৩, stable চ্যানেল)
 
 ---
 
@@ -18,7 +18,7 @@
 | প্যাকেজ আইডি (release) | `ai.belalv2` |
 | প্যাকেজ আইডি (debug/CI) | `ai.beldev2` |
 | প্যাকেজ আইডি (alpha) | `ai.belalpx` |
-| বর্তমান ভার্সন | ২.৩.০ · version_code ১৭২ |
+| বর্তমান ভার্সন | ২.৩.১ · version_code ১৭৩ |
 | সর্বনিম্ন সমর্থিত ভার্সন | version_code ২ |
 | স্বাক্ষর কীস্টোর (debug) | `app/debug.keystore` (পিন করা — প্রতিটি CI বিল্ড আগের উপর ইনস্টল হয়) |
 | বিল্ড টুলচেইন | JDK ২১ · Go (agy_ide_bridge) · Gradle · Android NDK `27.1.12297006` |
@@ -166,6 +166,16 @@
 ---
 
 ## ৫. যা যা আপডেট হয়েছে (git ইতিহাস অনুযায়ী)
+
+**২.৩.১ (১৭৩) — ১ জানুয়ারি ২০২৭ — পারফরম্যান্স, REA, মিনি অ্যাপ ও ভাষা স্টোর ফিক্স (stable release):**
+- **পারফরম্যান্স (চ্যাট ও অ্যাপ ওপেন):** লাইভ গ্লাস/ব্লার (`RenderEffect` ভিত্তিক) এখন ডিফল্টভাবে বন্ধ — পুরনো অটো-সেট `chat_effects` একবার মাইগ্রেট হয়; Settings → Appearance → Glass & motion থেকে ইচ্ছেমতো চালু করা যায় (`chat_effects_chosen` দিয়ে ইউজারের স্পষ্ট পছন্দ সংরক্ষিত থাকে)
+- **স্টার্টআপ:** `MainActivity.prepareMain` ও `BelalBoxApplication.startBackgroundFeatures`-এর সেকেন্ডারি কাজ (IDE daemon, Browser/Notes/Explorer, Local Bridge, Jarvis/Team/Overlay, Pet ও Mini-app ক্যাটালগ, update worker, ADB/Shizuku, chroot check) প্রথম ফ্রেমের পরে ২৫০–৩৫০ms বিলম্বে শুরু হয় — কোল্ড স্টার্টে মেইন থ্রেড ব্লক কমে
+- **ড্র পাস অ্যালোকেশন:** `AgentToolCallCard` ও `ThinkingAccordion`-এর অ্যাকসেন্ট রেল ব্রাশ `remember`-এ ক্যাশড; `ThinkingAccordion` ফেড ও `WorkTimeline` শিমার `drawWithCache`-এ স্থানান্তরিত; `MessageBubble`-এর ইউজার বাবল গ্রেডিয়েন্ট/রিম ব্রাশ ক্যাশড — প্রতি ফ্রেমে নতুন `Brush` তৈরি বন্ধ
+- **REA:** ডিফল্ট সোর্স `mzbelalmzbelal99-byte/belalbox_plugins@main`-এ `rea/skills/rea/scripts/files.json` সহ সব ফাইল প্রকাশিত ও যাচাইকৃত (`belalbox-rea` ফোল্ডার, `rea-setup.sh` লিংক) — "পাওয়া যায়নি" এরর ও আংশিক সেটআপ ফিক্স
+- **মিনি অ্যাপ:** পুরনো সাইনড ক্যাটালগ অ্যাপের জন্য `window.AntiGem` অ্যালিয়াস (পেজ ও ওয়ার্কার SDK) এবং `/_antigem/` → `/_belalbox/` রুট ম্যাপিং — সাইনড প্যাকেজ অপরিবর্তিত রেখে পুরনো অ্যাপ চলে
+- **ভাষা স্টোর:** রিপোর রুটে `index.json` (`belalbox-language-index`) ও `languages/bn/bn.json` প্রকাশ — Language পেজে কমিউনিটি বাংলা প্যাক দেখা যায় ও ইনস্টল হয়; "not published" এরর আর নেই
+- **প্লাগইন/পেট/Android Dev:** `belalbox_plugins` (`belalbox-plugins.json`, community plugins, `android-dev` স্ক্রিপ্ট), `belalbox_pets` (`belalbox-pet-index`, dist zip) ও `belalbox_mini_apps` (`belalbox-mini-apps.json`) ডিফল্ট সোর্স যাচাইকৃত
+- **রিলিজ:** `version.json` → `version_code 173`, `version_name 2.3.1`; `Belal-box-Update.md` হালনাগাদ
 
 **২.৩.০ (১৭২) — ১ জানুয়ারি ২০২৭ — নতুন চ্যাট ও অন-বোর্ডিং ডিজাইন (stable release):**
 - **টুল কার্ড ও টাইমলাইন:** অবস্থা-ভিত্তিক রঙিন আইকন ব্যাজ (Pending/Running/Failed/Terminated/Rejected), সূক্ষ্ম বর্ডার ও ওয়াশ, এক্সপ্যান্ডেড আউটপুট প্যানেলে দৃশ্যমান গ্রেডিয়েন্ট অ্যাকসেন্ট রেল (`drawBehind`), রেলের সাথে ২৪dp ব্যাজের নিখুঁত সারিবদ্ধতা, monospace `tnum` ডিউরেশন ও `exit` ব্যাজ, কমান্ড/ফাইল অ্যাকশনে টিন্টেড পিল ও ডিভাইডার

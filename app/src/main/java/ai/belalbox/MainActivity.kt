@@ -146,28 +146,12 @@ class MainActivity : ComponentActivity() {
         ai.belalbox.ui.browser.WebViewDataDir.noticeIfSpare(this)
 
         ai.belalbox.data.service.BelalBoxService.startForChatScreen(this)
-        ai.belalbox.data.daemon.IdeDaemonManager.init(this)
-        ai.belalbox.ui.browser.BrowserSessionManager.instance.init(this)
-        ai.belalbox.data.local.LocalTerminalBridge.instance.init(this)
-        ai.belalbox.data.notes.NotesRepository.init(this)
-        ai.belalbox.data.files.ExplorerPrefs.init(this)
         // temporary video / attachment / share copies left from earlier runs
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { ai.belalbox.data.files.CacheJanitor.trimAll(applicationContext, force = true) }
         resetTerminalLauncherOnce()
         ai.belalbox.data.preferences.TerminalLauncherManager.restoreTerminalActivity(this)
         // the Network Interceptor's on/off switch (its page, MCP presets and switcher item follow it)
         ai.belalbox.data.netcap.NetcapFeature.init(this)
-        ai.belalbox.data.remote.AndroidLocalBridgeServer.instance.start(this)
-        ai.belalbox.data.jarvis.JarvisController.attach(application, chatViewModel)
-        ai.belalbox.data.teams.TeamCore.attach(application, chatViewModel)
-        // Jarvis over other apps (Settings → Jarvis → Screen & look → Float over other apps)
-        ai.belalbox.ui.jarvis.JarvisFloating.attach(this)
-        // the pet over other apps (Settings → Pets → Outside Belal Box v2)
-        ai.belalbox.ui.components.pet.PetFloating.attach(this, chatViewModel)
-        ai.belalbox.data.agent.ChatCompletionMonitor.start(application, chatViewModel)
-        // notifications and the in-app banner when a chat needs you or finishes (Settings → Agents)
-        ai.belalbox.data.attention.AgentNotifier.start(application, chatViewModel)
-        ai.belalbox.data.memory.MemorySync.start(chatViewModel)
         handleIncomingFileIntent(intent)
         handleJarvisIntent(intent)
         handleVoiceCallIntent(intent)
@@ -177,11 +161,8 @@ class MainActivity : ComponentActivity() {
         // Home-screen shortcuts and widgets: the chat / page / script they asked for (not again when recreated); the
         // chat list they show is kept up to date from here on
         if (savedInstanceState == null) ai.belalbox.data.homescreen.HomeRouter.handle(this, chatViewModel, intent)
-        ai.belalbox.data.homescreen.HomeSnapshot.start(application, chatViewModel)
         // links are signed one by one now: shortcuts and widgets made before get their signature once
         lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { ai.belalbox.data.homescreen.HomeLinks.resignOnce(applicationContext) }
-        ai.belalbox.ui.homescreen.HomeWidgets.publishPreviews(this)
-        ai.belalbox.ui.homescreen.HomeWidgets.redrawOncePerVersion(this)
         // Voice call tile / shortcut: the floating call window stays away while this screen is up; the long-press menu
         // of the app icon gets "Voice call"
         lifecycle.addObserver(androidx.lifecycle.LifecycleEventObserver { _, event ->
@@ -198,8 +179,6 @@ class MainActivity : ComponentActivity() {
             }
         })
         ai.belalbox.data.voice.AgyVoicePreferences.init(this)
-        ai.belalbox.data.voice.VoiceCallLauncher.publishShortcut(this)
-        ai.belalbox.ui.voice.AgyVoiceBubble.attach(this)
 
         // Back that no screen handles (the chat root) puts the app in the background instead of closing it, on every
         // Android version. Registered before the main screens compose so their own BackHandlers run first.
@@ -218,6 +197,33 @@ class MainActivity : ComponentActivity() {
         }
 
         mainReady = true
+
+        // Secondary services and floating overlays do not paint the first screen. Start them
+        // once the launch frame is out, so opening the app stays responsive.
+        val app = application
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+            ai.belalbox.data.daemon.IdeDaemonManager.init(app)
+            ai.belalbox.ui.browser.BrowserSessionManager.instance.init(app)
+            ai.belalbox.data.local.LocalTerminalBridge.instance.init(app)
+            ai.belalbox.data.notes.NotesRepository.init(app)
+            ai.belalbox.data.files.ExplorerPrefs.init(app)
+            ai.belalbox.data.remote.AndroidLocalBridgeServer.instance.start(app)
+            ai.belalbox.data.jarvis.JarvisController.attach(app, chatViewModel)
+            ai.belalbox.data.teams.TeamCore.attach(app, chatViewModel)
+            // Jarvis over other apps (Settings → Jarvis → Screen & look → Float over other apps)
+            ai.belalbox.ui.jarvis.JarvisFloating.attach(app)
+            // the pet over other apps (Settings → Pets → Outside Belal Box v2)
+            ai.belalbox.ui.components.pet.PetFloating.attach(app, chatViewModel)
+            ai.belalbox.data.agent.ChatCompletionMonitor.start(app, chatViewModel)
+            // notifications and the in-app banner when a chat needs you or finishes (Settings → Agents)
+            ai.belalbox.data.attention.AgentNotifier.start(app, chatViewModel)
+            ai.belalbox.data.memory.MemorySync.start(chatViewModel)
+            ai.belalbox.data.homescreen.HomeSnapshot.start(app, chatViewModel)
+            ai.belalbox.ui.homescreen.HomeWidgets.publishPreviews(app)
+            ai.belalbox.ui.homescreen.HomeWidgets.redrawOncePerVersion(app)
+            ai.belalbox.data.voice.VoiceCallLauncher.publishShortcut(app)
+            ai.belalbox.ui.voice.AgyVoiceBubble.attach(app)
+        }, 400L)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

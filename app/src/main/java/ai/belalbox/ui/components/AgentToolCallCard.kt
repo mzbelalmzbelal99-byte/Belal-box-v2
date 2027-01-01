@@ -616,6 +616,10 @@ fun AgentToolCallCard(
                 else -> cardAccent
             }
             val mutedInk = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
+            // Build the rail brush once per color, never inside the draw pass.
+            val railBrush = remember(railColor) {
+                Brush.verticalGradient(listOf(railColor.copy(alpha = .85f), railColor.copy(alpha = .08f)))
+            }
             Box(
                 modifier = Modifier.fillMaxWidth()
                     .padding(start = 36.dp, top = 4.dp, bottom = 6.dp)
@@ -626,7 +630,7 @@ fun AgentToolCallCard(
                         val w = 3.dp.toPx()
                         val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
                         drawRoundRect(
-                            brush = Brush.verticalGradient(listOf(railColor.copy(alpha = .85f), railColor.copy(alpha = .08f))),
+                            brush = railBrush,
                             topLeft = Offset(x, 0f),
                             size = Size(w, size.height),
                             cornerRadius = CornerRadius(w / 2f, w / 2f)

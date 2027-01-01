@@ -465,6 +465,11 @@
     reload: function () { send('app.reload'); }
   };
   Object.defineProperty(window, 'BelalBox', { value: BelalBox, configurable: false, enumerable: true, writable: false });
+  // Compatibility for signed catalog apps that still call the old SDK global.
+  if (!window.AntiGem) {
+    try { Object.defineProperty(window, 'AntiGem', { value: BelalBox, configurable: false, enumerable: false, writable: false }); }
+    catch (e) { try { window.AntiGem = BelalBox; } catch (x) {} }
+  }
 
   // ------------------------------------------------------------------ running a background task
   // This page is the invisible one of a background task: once the background script has run, call its handler.

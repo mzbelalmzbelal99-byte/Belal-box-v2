@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -94,13 +95,16 @@ fun ThinkingAccordion(
         }
         AnimatedVisibility(visible = expanded, enter = WorkEnter, exit = WorkExit) {
             val railColor = accentAlt
+            val railBrush = remember(railColor) {
+                Brush.verticalGradient(listOf(railColor.copy(alpha = .55f), railColor.copy(alpha = .08f)))
+            }
             Box(
                 Modifier.fillMaxWidth().padding(start = 36.dp, end = 4.dp, top = 4.dp, bottom = 10.dp)
                     .drawBehind {
                         val w = 2.5.dp.toPx()
                         val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
                         drawRoundRect(
-                            brush = Brush.verticalGradient(listOf(railColor.copy(alpha = .55f), railColor.copy(alpha = .08f))),
+                            brush = railBrush,
                             topLeft = Offset(x, 0f),
                             size = Size(w, size.height),
                             cornerRadius = CornerRadius(w / 2f, w / 2f)
@@ -126,12 +130,13 @@ private fun Modifier.thoughtWindow(enabled: Boolean): Modifier {
     val limit = with(LocalDensity.current) { 84.sp.toDp() }
     return heightIn(max = limit).clipToBounds()
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-        .drawWithContent {
-            drawContent()
-            if (size.height >= limit.toPx() - 1f) drawRect(
-                brush = Brush.verticalGradient(0f to Color.Transparent, .35f to Color.Black),
-                blendMode = BlendMode.DstIn
-            )
+        .drawWithCache {
+            val limitPx = limit.toPx()
+            val fade = Brush.verticalGradient(0f to Color.Transparent, .35f to Color.Black)
+            onDrawWithContent {
+                drawContent()
+                if (size.height >= limitPx - 1f) drawRect(brush = fade, blendMode = BlendMode.DstIn)
+            }
         }
 }
 

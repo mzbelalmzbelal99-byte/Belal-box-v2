@@ -167,13 +167,15 @@ fun MessageBubble(
             val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
                 else Color(0xFF14161B)
             val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)
+            val promptFill = remember(bubbleStart, bubbleEnd) { Brush.linearGradient(listOf(bubbleStart, bubbleEnd)) }
+            val promptRim = remember { Brush.linearGradient(listOf(Color.White.copy(alpha = .26f), Color.White.copy(alpha = .08f))) }
             Column(horizontalAlignment = Alignment.End) {
                 Box(
                     modifier = Modifier
                         .widthIn(max = 320.dp)
                         .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
-                        .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)))
-                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .26f), Color.White.copy(alpha = .08f))), RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
+                        .background(promptFill)
+                        .border(1.dp, promptRim, RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 5.dp))
                         // TalkBack: the actions under the bubble are also in its actions menu (no need to open the row).
                         // A heading: TalkBack's heading navigation jumps prompt to prompt in a long chat (the reply follows each)
                         .semantics {
@@ -551,10 +553,12 @@ fun UserMessageBubble(
                 val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
                     else Color(0xFF14161B)
                 val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)
+                val promptFill = remember(bubbleStart, bubbleEnd) { Brush.linearGradient(listOf(bubbleStart, bubbleEnd)) }
+                val promptRim = remember { Brush.linearGradient(listOf(Color.White.copy(alpha = .32f), Color.White.copy(alpha = .10f))) }
                 Column(
                     modifier = Modifier.clip(bubble)
-                        .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)), bubble)
-                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .32f), Color.White.copy(alpha = .10f))), bubble)
+                        .background(promptFill, bubble)
+                        .border(1.dp, promptRim, bubble)
                         .then(if (editing) Modifier.border(1.dp, bubbleInk, bubble) else Modifier)
                         .then(actions)
                         .padding(horizontal = 16.dp, vertical = 11.dp),
