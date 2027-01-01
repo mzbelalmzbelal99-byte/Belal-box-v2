@@ -1,8 +1,10 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, AgentAppShell.kt, TopBarButtons.kt,
 // SymbolIcons.kt and ConversationPaneChrome.kt, 2026-12-15, GPL-3.0.
+// Belal Aurora (2.4.0): squircle chrome buttons with tonal fills and the custom icon pack.
 package ai.belalbox.ui.components
 
 import ai.belalbox.i18n.L
+import ai.belalbox.theme.BelalShapes
 import ai.belalbox.theme.LocalUiSurfaceConfig
 import ai.belalbox.theme.adjustBlur
 import ai.belalbox.theme.isAppInDarkTheme
@@ -14,10 +16,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.outlined.AddComment
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -50,6 +49,7 @@ internal fun ChatCircleButton(
     modifier: Modifier = Modifier,
     backdrop: Backdrop? = LocalChatPage.current,
     size: Dp = GlassTopAppBarDefaults.ButtonSize,
+    accent: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val config = LocalUiSurfaceConfig.current
@@ -68,17 +68,20 @@ internal fun ChatCircleButton(
     } else {
         val interaction = remember { MutableInteractionSource() }
         val reducedMotion = LocalReducedMotion.current
+        val shape = remember(size) { RoundedCornerShape(size * 0.36f) }
+        val colors = MaterialTheme.colorScheme
         val paint = if (backdrop == null) {
-            Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainer)
-                .border(.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = .5f), CircleShape)
+            val fill = if (accent) colors.primaryContainer else colors.surfaceContainer
+            val line = if (accent) colors.primary.copy(alpha = .22f) else colors.outlineVariant.copy(alpha = .85f)
+            Modifier.clip(shape).background(fill).border(1.dp, line, shape)
         } else {
             Modifier.appGlassPanel(
                 backdrop = backdrop,
-                shape = remember(size) { GlassShape(size / 2) },
+                shape = remember(size) { GlassShape(size * 0.36f) },
                 style = GlassDefaults.style(isAppInDarkTheme()),
                 material = GlassTopAppBarDefaults.buttonMaterial(),
                 stroke = GlassTopAppBarDefaults.buttonStroke(),
-            ).clip(CircleShape)
+            ).clip(shape)
         }
         Box(
             modifier.size(size).then(paint)
@@ -91,17 +94,18 @@ internal fun ChatCircleButton(
 
 internal val ChatActionSlot = 48.dp
 internal val ChatActionCircle = 40.dp
-internal val ChatActionIcon = 24.dp
-internal val NewChatIconSize = 22.dp
+internal val ChatActionIcon = 22.dp
+internal val NewChatIconSize = 21.dp
 internal val ChatTitleGap = 4.dp
 
 /** Reserve the full Compose minimum touch area without enlarging the painted
- * glass or the bounds used to animate the More menu. */
+ * button or the bounds used to animate the More menu. */
 @Composable
 internal fun ChatHeaderButton(
     onClick: () -> Unit,
     backdrop: Backdrop?,
     anchor: ChatAnchor? = null,
+    accent: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val slot = Modifier.size(ChatActionSlot).wrapContentSize(Alignment.Center)
@@ -109,6 +113,7 @@ internal fun ChatHeaderButton(
         onClick = onClick,
         backdrop = backdrop,
         size = ChatActionCircle,
+        accent = accent,
         modifier = if (anchor == null) slot else slot.chatAnchor(anchor, ChatActionCircle / 2),
         content = content
     )
@@ -136,18 +141,18 @@ internal fun ChatDrawerButton(
     label: String,
     onClick: () -> Unit,
     backdrop: Backdrop? = LocalChatPage.current,
-    tint: Color = MaterialTheme.colorScheme.onSurface
+    tint: Color = MaterialTheme.colorScheme.primary
 ) {
-    ChatHeaderButton(onClick, backdrop) {
-        Icon(Icons.Default.Menu, label, Modifier.size(ChatActionIcon), tint = tint)
+    ChatHeaderButton(onClick, backdrop, accent = true) {
+        Icon(BelalIcons.Menu, label, Modifier.size(ChatActionIcon), tint = tint)
     }
 }
 
-internal val NewChatIcon: ImageVector get() = Icons.Outlined.AddComment
+internal val NewChatIcon: ImageVector get() = BelalIcons.Compose
 
 @Composable
 internal fun NewChatButton(onClick: () -> Unit, backdrop: Backdrop? = LocalChatPage.current) {
-    ChatHeaderButton(onClick, backdrop) {
-        Icon(NewChatIcon, L.chat.screen.newChat, Modifier.size(NewChatIconSize), tint = MaterialTheme.colorScheme.onSurface)
+    ChatHeaderButton(onClick, backdrop, accent = true) {
+        Icon(NewChatIcon, L.chat.screen.newChat, Modifier.size(NewChatIconSize), tint = MaterialTheme.colorScheme.primary)
     }
 }

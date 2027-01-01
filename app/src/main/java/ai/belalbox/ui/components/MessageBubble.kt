@@ -163,7 +163,7 @@ fun MessageBubble(
             // Belal Box v2 prompt bubble: a primary → info gradient with light rim,
             // ink chosen from the gradient's luminance so every theme stays readable.
             val bubbleStart = MaterialTheme.colorScheme.primary
-            val bubbleEnd = GeminiBlue
+            val bubbleEnd = MaterialTheme.colorScheme.tertiary
             val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
                 else Color(0xFF14161B)
             val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)
@@ -229,7 +229,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.ContentCopy,
+                                imageVector = ChatActionIcons.Copy,
                                 contentDescription = L.common.copy,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(15.dp)
@@ -265,7 +265,7 @@ fun MessageBubble(
                             modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Outlined.Refresh,
+                                imageVector = ChatActionIcons.Refresh,
                                 contentDescription = L.components.messageBubble.retryPrompt,
                                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                                 modifier = Modifier.size(16.dp)
@@ -345,7 +345,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.ContentCopy,
+                                    imageVector = ChatActionIcons.Copy,
                                     contentDescription = L.components.messageBubble.copyMessage,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(15.dp)
@@ -366,7 +366,7 @@ fun MessageBubble(
                                 modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(28.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.Refresh,
+                                    imageVector = ChatActionIcons.Refresh,
                                     contentDescription = L.components.messageBubble.regenerateResponse,
                                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
                                     modifier = Modifier.size(16.dp)
@@ -549,7 +549,7 @@ fun UserMessageBubble(
                 // Belal Box v2 prompt bubble: primary → info gradient, light rim,
                 // ink from the gradient's luminance so every theme stays readable.
                 val bubbleStart = MaterialTheme.colorScheme.primary
-                val bubbleEnd = GeminiBlue
+                val bubbleEnd = MaterialTheme.colorScheme.tertiary
                 val bubbleInk = if (maxOf(bubbleStart.luminance(), bubbleEnd.luminance()) < .55f) Color.White
                     else Color(0xFF14161B)
                 val commandInk = if (bubbleInk == Color.White) Color(0xFFFFDD8C) else Color(0xFF8A5A00)

@@ -103,24 +103,28 @@ internal fun ComposerActions(
                     if (overflow && onCall != null && onDictate != null) {
                         val anchor = rememberChatAnchor()
                         var open by remember(anchor) { mutableStateOf(false) }
+                        val toolTint = if (callActive) colors.primary else colors.onSurfaceVariant
                         IconButton({ open = true }, Modifier.size(button).chatAnchor(anchor, button / 2)) {
-                            Icon(Icons.Default.MoreHoriz, "$callLabel, $dictateLabel", Modifier.size(24.dp).chatAnchorContent(anchor),
-                                tint = if (callActive) colors.primary else colors.onSurface)
+                            Icon(BelalIcons.More, "$callLabel, $dictateLabel", Modifier.size(22.dp).chatAnchorContent(anchor), tint = toolTint)
                         }
-                        ChatDropdownMenu(anchor, open, { open = false }, visual = { Icon(Icons.Default.MoreHoriz, null) }) {
-                            ChatMenuRow(callLabel, Icons.Rounded.HeadsetMic, active = callActive) { open = false; onCall() }
-                            ChatMenuRow(dictateLabel, Icons.Rounded.GraphicEq) { open = false; onDictate() }
+                        ChatDropdownMenu(anchor, open, { open = false }, visual = { Icon(BelalIcons.More, null) }) {
+                            ChatMenuRow(callLabel, BelalIcons.Call, active = callActive) { open = false; onCall() }
+                            ChatMenuRow(dictateLabel, BelalIcons.Voice) { open = false; onDictate() }
                         }
                     } else {
+                        val toolShape = RoundedCornerShape(13.dp)
                         if (onCall != null) {
-                            IconButton(onCall, Modifier.size(button).semantics { if (callActive) stateDescription = L.common.active }) {
-                                Icon(Icons.Rounded.HeadsetMic, callLabel, Modifier.size(24.dp),
+                            IconButton(onCall, Modifier.size(button).clip(toolShape)
+                                .background(colors.onSurface.copy(alpha = .05f))
+                                .semantics { if (callActive) stateDescription = L.common.active }) {
+                                Icon(BelalIcons.Call, callLabel, Modifier.size(22.dp),
                                     tint = if (callActive) colors.primary else colors.onSurfaceVariant)
                             }
                         }
                         if (onDictate != null) {
-                            IconButton(onDictate, Modifier.size(button)) {
-                                Icon(Icons.Rounded.GraphicEq, dictateLabel, Modifier.size(24.dp), tint = colors.onSurfaceVariant)
+                            IconButton(onDictate, Modifier.size(button).clip(toolShape)
+                                .background(colors.onSurface.copy(alpha = .05f))) {
+                                Icon(BelalIcons.Voice, dictateLabel, Modifier.size(22.dp), tint = colors.onSurfaceVariant)
                             }
                         }
                     }
@@ -171,14 +175,15 @@ internal fun ComposerButton(
         ComposerAction.Transcribe -> L.components.chatInputBar.recordAndTranscribe
         else -> L.common.send
     }
+    val actionShape = RoundedCornerShape(13.dp)
     Box(modifier, contentAlignment = Alignment.Center) {
         Box(
-            Modifier.size(34.dp)
+            Modifier.size(36.dp)
                 .then(
-                    if (gradient) Modifier.border(0.75.dp, Color.White.copy(alpha = .24f), CircleShape)
+                    if (gradient) Modifier.border(0.75.dp, Color.White.copy(alpha = .24f), actionShape)
                     else Modifier
                 )
-                .background(fill, CircleShape),
+                .background(fill, actionShape),
             contentAlignment = Alignment.Center
         ) {
             AnimatedContent(
@@ -191,17 +196,17 @@ internal fun ComposerButton(
                 label = "Composer glyph"
             ) { glyph ->
                 when (glyph) {
-                    ComposerAction.Stop -> Icon(rememberSymbolPainter(MiuixIcons.Symbol.Close1), null, Modifier.size(15.dp), tint = ink)
-                    ComposerAction.Queue -> Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null, Modifier.size(20.dp), tint = ink)
-                    ComposerAction.Record, ComposerAction.Transcribe -> Icon(Icons.Rounded.Mic, null, Modifier.size(20.dp), tint = ink)
-                    else -> Icon(rememberSymbolPainter(MiuixIcons.Symbol.Send), null, Modifier.size(17.dp), tint = ink)
+                    ComposerAction.Stop -> Icon(BelalIcons.Stop, null, Modifier.size(14.dp), tint = ink)
+                    ComposerAction.Queue -> Icon(BelalIcons.Queue, null, Modifier.size(19.dp), tint = ink)
+                    ComposerAction.Record, ComposerAction.Transcribe -> Icon(BelalIcons.Mic, null, Modifier.size(19.dp), tint = ink)
+                    else -> Icon(BelalIcons.Send, null, Modifier.size(19.dp), tint = ink)
                 }
             }
         }
         // Only the glyph animates. Replacing this target cancels a down in progress
         // if, for example, the agent finishes before a finger lifts from Queue.
         key(action, blocked, warning) {
-            Box(Modifier.matchParentSize().clip(CircleShape)
+            Box(Modifier.matchParentSize().clip(RoundedCornerShape(16.dp))
                 .clickable(enabled = action != ComposerAction.Inactive, role = Role.Button, onClick = onClick)
                 .semantics {
                     contentDescription = label
@@ -247,14 +252,14 @@ internal fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: C
         val pillColors = MaterialTheme.colorScheme
         Row(
             Modifier
-                .clip(RoundedCornerShape(12.dp))
-                .background(pillColors.onSurface.copy(alpha = 0.045f))
-                .border(0.5.dp, pillColors.outlineVariant.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .clip(RoundedCornerShape(50))
+                .background(pillColors.surfaceVariant.copy(alpha = .75f))
+                .border(1.dp, pillColors.outlineVariant, RoundedCornerShape(50))
+                .padding(horizontal = 9.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (showIcon) {
-                Icon(Icons.Outlined.AutoAwesome, null, tint = familyColor, modifier = Modifier.size(15.dp))
+                Icon(BelalIcons.Spark, null, tint = familyColor, modifier = Modifier.size(14.dp))
                 Spacer(Modifier.width(5.dp))
             }
             Column(Modifier.weight(1f, fill = false)) {
@@ -272,7 +277,7 @@ internal fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: C
             }
             if (showChevron) {
                 Spacer(Modifier.width(3.dp))
-                Icon(Icons.Default.KeyboardArrowDown, null, Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(BelalIcons.ChevronDown, null, Modifier.size(13.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

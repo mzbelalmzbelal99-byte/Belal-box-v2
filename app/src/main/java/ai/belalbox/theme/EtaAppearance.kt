@@ -103,15 +103,20 @@ internal fun buildBaseScheme(
     val name = remember(languageVersion, appearance, dark) { appearance.summary(dark) }
     // Controller results precede the mutable copy held by MiuixTheme.
     return remember(raw, dark, appearance, name) {
-        val colors = if (dark && appearance.monet && appearance.pureBlack) {
-            raw.copy(background = Color.Black, surface = Color.Black)
-        } else raw
+        val colors = if (appearance.monet) {
+            if (dark && appearance.pureBlack) {
+                raw.copy(background = Color.Black, surface = Color.Black)
+            } else raw
+        } else {
+            // Belal Aurora (2.4.0): curated brand palette for the default look.
+            BelalPalette.brand(raw, dark, appearance.pureBlack, appearance.accent.seed)
+        }
         EtaScheme(colors, dark, name)
     }
 }
 
 internal fun Colors.homeChat(appearance: EtaAppearance, dark: Boolean): Colors = when {
-    !dark -> copy(surfaceVariant = if (appearance.monet) surfaceContainer else Color(0xFFF3F3F3))
+    !dark -> copy(surfaceVariant = if (appearance.monet) surfaceContainer else Color(0xFFECEEF9))
     !appearance.monet && surface.luminance() <= .004f -> copy(
         surface = Color(0xFF141414), background = Color(0xFF141414), surfaceVariant = Color(0xFF1C1C1C),
         onSurfaceVariantSummary = onSurface.copy(alpha = .65f),
@@ -132,7 +137,7 @@ internal fun Colors.asAppTheme(dark: Boolean, name: String): AppTheme {
         // Miuix secondary is a neutral fill, so pair it with readable neutral ink.
         role("secondary", secondary); role("on_secondary", onSurface)
         role("secondary_container", secondaryContainer); role("on_secondary_container", onSurfaceSecondary)
-        role("tertiary", onTertiaryContainer); role("on_tertiary", tertiaryContainer)
+        role("tertiary", onTertiaryContainer); role("on_tertiary", ThemeTokens.on(onTertiaryContainer))
         role("tertiary_container", tertiaryContainer); role("on_tertiary_container", onTertiaryContainer)
         role("background", background); role("on_background", onBackground)
         role("surface", surface); role("on_surface", onSurface)
@@ -145,9 +150,12 @@ internal fun Colors.asAppTheme(dark: Boolean, name: String): AppTheme {
         role("error", error); role("on_error", onError)
         role("error_container", errorContainer); role("on_error_container", onErrorContainer)
         role("card", surfaceContainer); role("text_secondary", onSurfaceVariantSummary)
-        role("user_bubble", surfaceContainerHigh); role("thinking_bg", surfaceContainer)
-        role("code_bg", surfaceContainer); role("code_text", onSurface)
-        role("border", dividerLine); role("fill", surfaceContainerHigh)
+        // Belal Aurora chat surfaces: tinted bubble, calm thinking panel, outlined code card.
+        role("user_bubble", lerp(surfaceContainer, primary, if (dark) .22f else .10f))
+        role("thinking_bg", lerp(surfaceContainer, primary, if (dark) .07f else .035f))
+        role("code_bg", if (dark) Color(0xFF0E1322) else Color(0xFFF1F3FB))
+        role("code_text", if (dark) Color(0xFFE6E9FF) else Color(0xFF1B2038))
+        role("border", dividerLine); role("fill", surfaceVariant)
         role("danger", error); role("danger_container", errorContainer)
         // The old light theme used a dark code canvas. Use dark syntax ink on light cards.
         if (!dark) {
@@ -177,7 +185,12 @@ internal fun EtaSurface(scheme: EtaScheme, content: @Composable () -> Unit) {
     val styles = remember(family) { top.yukonga.miuix.kmp.theme.defaultTextStyles().withAppFont(family) }
     MiuixTheme(colors = scheme.colors, textStyles = styles) {
         CompositionLocalProvider(LocalContentColor provides scheme.colors.onBackground) {
-            MaterialTheme(colorScheme = scheme.material, typography = typography, content = content)
+            MaterialTheme(
+                colorScheme = scheme.material,
+                typography = typography,
+                shapes = BelalMaterialShapes,
+                content = content
+            )
         }
     }
 }

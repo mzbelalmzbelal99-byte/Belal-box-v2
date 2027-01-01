@@ -5,6 +5,8 @@ package ai.belalbox.ui.settings.home
 import ai.belalbox.i18n.L
 import ai.belalbox.theme.isAppInDarkTheme
 import ai.belalbox.ui.settings.components.settingsFocusRing
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,22 +43,28 @@ internal fun ThemeCard(iconTint: Color, onOpen: () -> Unit) {
         val availableArt = maxWidth - 96.dp - 164.dp * scale
         val art = if (availableArt >= 60.dp && scale <= 1.3f)
             minOf(maxWidth * .26f, availableArt, 144.dp) else 0.dp
-        val sky = lerp(colors.surfaceContainer, colors.primary, if (dark) .09f else .07f)
+        val sky = lerp(colors.surfaceContainer, colors.primary, if (dark) .12f else .06f)
         val mode = if (dark) L.settings.home.darkMode else L.settings.home.lightMode
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 104.dp)
-                .clip(RoundedCornerShape(16.dp))
+            Modifier.fillMaxWidth().heightIn(min = 108.dp)
+                .clip(RoundedCornerShape(20.dp))
                 .landscape(sky, colors.primary, dark, with(LocalDensity.current) { art.toPx() })
+                .border(1.dp, colors.outlineVariant, RoundedCornerShape(20.dp))
                 .semantics { stateDescription = mode }
                 .settingsFocusRing().clickable(role = Role.Button, onClick = onOpen)
                 .padding(start = 16.dp, end = art + 12.dp, top = 16.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Icon(SettingsHomeIcons.Theme, null, Modifier.size(24.dp), tint = iconTint)
+            Box(
+                Modifier.size(42.dp).clip(RoundedCornerShape(13.dp)).background(colors.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(SettingsHomeIcons.Theme, null, Modifier.size(23.dp), tint = colors.primary)
+            }
             Text(L.common.theme, Modifier.weight(1f, fill = false),
-                color = colors.onSurface, fontWeight = FontWeight.Medium,
-                fontSize = 16.sp, lineHeight = 21.sp, letterSpacing = 0.sp)
+                color = colors.onSurface, fontWeight = FontWeight.SemiBold,
+                fontSize = 16.sp, lineHeight = 21.sp, letterSpacing = (-.05).sp)
             HomeChevron()
         }
     }

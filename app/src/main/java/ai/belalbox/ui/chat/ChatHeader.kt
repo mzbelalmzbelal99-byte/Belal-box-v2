@@ -114,7 +114,9 @@ internal fun ChatHeader(
             start = {
                 Box {
                     if (onBack != null) {
-                        ChatSymbolButton(MiuixIcons.Symbol.ChevronBackward, L.common.back, onBack, backdrop)
+                        ChatHeaderButton(onBack, backdrop) {
+                            Icon(BelalIcons.ChevronLeft, L.common.back, Modifier.size(ChatActionIcon), tint = ink)
+                        }
                     } else {
                         MenuTipAnchor(enabled = showMenuTip, menuOpen = drawerOpen) {
                             ChatDrawerButton(L.chat.screen.openDrawer, onHistory, backdrop, ink)
@@ -128,9 +130,9 @@ internal fun ChatHeader(
                         key(id) {
                             when (id) {
                                 "newchat" -> NewChatButton(onNewChat, backdrop)
-                                "more" -> ChatSymbolButton(
-                                    MiuixIcons.Symbol.More, label(id), { menuOpen = true }, backdrop, anchor = more
-                                )
+                                "more" -> ChatHeaderButton({ menuOpen = true }, backdrop, anchor = more) {
+                                    Icon(BelalIcons.More, label(id), Modifier.size(ChatActionIcon).chatAnchorContent(more), tint = ink)
+                                }
                                 else -> ChatHeaderButton(onClick = { onShortcut(id) }, backdrop = backdrop) {
                                     Box(contentAlignment = Alignment.Center) {
                                         if (id == "run" && running) {
@@ -177,7 +179,7 @@ internal fun ChatHeader(
                     }
                 }
                 if (compactActions) {
-                    if (canChooseProject) ChatMenuRow(L.chat.screen.chooseProject, Icons.Outlined.FolderOpen) {
+                    if (canChooseProject) ChatMenuRow(L.chat.screen.chooseProject, BelalIcons.Folder) {
                         menuOpen = false
                         onProject()
                     }
@@ -185,13 +187,13 @@ internal fun ChatHeader(
                         menuOpen = false
                         statusOpen = true
                     }
-                    if (awakeReasons != null) ChatMenuRow(L.chat.screen.screenStaysOn, Icons.Rounded.LightMode) {
+                    if (awakeReasons != null) ChatMenuRow(L.chat.screen.screenStaysOn, BelalIcons.Sun) {
                         menuOpen = false
                         awakeOpen = true
                     }
                 }
                 if (hidden.isEmpty() && !compactActions) {
-                    if (menuTarget == null) ChatMenuRow(L.settings.personal.chatHeader, Icons.Outlined.Tune) {
+                    if (menuTarget == null) ChatMenuRow(L.settings.personal.chatHeader, BelalIcons.Sliders) {
                         menuOpen = false
                         onShortcut("headerSettings")
                     }
@@ -204,7 +206,7 @@ internal fun ChatHeader(
     if (awakeOpen && awakeReasons != null) {
         AlertDialog(
             onDismissRequest = { awakeOpen = false },
-            icon = { Icon(Icons.Rounded.LightMode, null, tint = AppColors.warning) },
+            icon = { Icon(BelalIcons.Sun, null, tint = AppColors.warning) },
             title = { Text(L.chat.screen.screenStaysOn) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -220,15 +222,15 @@ internal fun ChatHeader(
 
 private fun shortcutIcon(id: String): ImageVector = when (id) {
     "newchat" -> NewChatIcon
-    "ide" -> Icons.Outlined.Code
-    "browser" -> Icons.Outlined.Language
-    "notes" -> Icons.Outlined.EditNote
-    "files" -> Icons.Outlined.FolderOpen
-    "run" -> Icons.Outlined.PlayCircle
-    "minimize" -> Icons.Default.Remove
-    "fullscreen" -> Icons.AutoMirrored.Outlined.OpenInNew
-    "telemetry" -> Icons.Outlined.Analytics
-    else -> Icons.Outlined.Terminal
+    "ide" -> BelalIcons.Code
+    "browser" -> BelalIcons.Globe
+    "notes" -> BelalIcons.Note
+    "files" -> BelalIcons.Folder
+    "run" -> BelalIcons.PlayCircle
+    "minimize" -> BelalIcons.Minus
+    "fullscreen" -> BelalIcons.Expand
+    "telemetry" -> BelalIcons.Chart
+    else -> BelalIcons.Terminal
 }
 
 @Composable
@@ -254,7 +256,7 @@ private fun ChatTitle(title: String, pinTarget: Conversation?) {
             anchor = anchor, expanded = open, onDismissRequest = { open = false },
             visual = { Text(title, style = ChatType.title, maxLines = 1) }
         ) {
-            ChatMenuRow(L.common.addToHomeScreen, Icons.Outlined.AppShortcut) {
+            ChatMenuRow(L.common.addToHomeScreen, BelalIcons.Pin) {
                 open = false
                 HomeShortcuts.pinChat(context, pinTarget.id, pinTarget.agent, title)
             }
@@ -338,7 +340,7 @@ private fun ProjectLine(
         }
         if (onAwake != null) {
             Icon(
-                Icons.Rounded.LightMode, L.chat.screen.screenStaysOn,
+                BelalIcons.Sun, L.chat.screen.screenStaysOn,
                 Modifier.projectAction(L.chat.screen.screenStaysOn, onAwake).padding(horizontal = 5.dp).size(13.dp),
                 tint = AppColors.warning
             )

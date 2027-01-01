@@ -16,6 +16,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -61,7 +62,7 @@ import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 @Composable
 internal fun historyCardColor(): Color {
     val colors = MaterialTheme.colorScheme
-    return if (colors.surface.luminance() < .5f) colors.surfaceContainer else colors.background
+    return if (colors.surface.luminance() < .5f) colors.surfaceContainerHigh else colors.surfaceContainer
 }
 
 // The bars are opaque. Fade only the edge facing the list, without sampling any content.
@@ -99,18 +100,34 @@ private fun Modifier.historyBar(state: LazyListState, bottom: Boolean = false): 
 
 @Composable
 internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().historyBar(state)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-            .padding(horizontal = 16.dp).height(56.dp),
+            .padding(horizontal = 16.dp).height(64.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            "Belal Box v2", Modifier.weight(1f).semantics { heading() },
-            color = MaterialTheme.colorScheme.onSurface, fontSize = 20.sp,
-            fontWeight = FontWeight.SemiBold, letterSpacing = (-.3).sp,
-            maxLines = 1, overflow = TextOverflow.Ellipsis
-        )
+        Box(
+            Modifier.size(36.dp).clip(RoundedCornerShape(12.dp))
+                .background(Brush.linearGradient(listOf(colors.primary, colors.tertiary))),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(BelalIcons.Spark, null, Modifier.size(20.dp), tint = Color.White)
+        }
+        Spacer(Modifier.width(11.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                "Belal Box", Modifier.semantics { heading() },
+                color = colors.onSurface, fontSize = 19.sp,
+                fontWeight = FontWeight.Bold, letterSpacing = (-.3).sp,
+                maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                "v2 · ${ai.belalbox.BuildConfig.VERSION_NAME}",
+                color = colors.onSurfaceVariant, fontSize = 11.sp,
+                letterSpacing = .3.sp, maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
+        }
         NewChatButton(onNewChat, backdrop = null)
     }
 }
@@ -118,7 +135,7 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
 @Composable
 internal fun HistoryShortcuts(onAccounts: (() -> Unit)?, pcButton: (@Composable () -> Unit)?) {
     val context = LocalContext.current
-    Column(Modifier.fillMaxWidth().squircleSurface(color = historyCardColor(), cornerRadius = 16.dp)) {
+    Column(Modifier.fillMaxWidth().squircleSurface(color = historyCardColor(), cornerRadius = 20.dp)) {
         HistoryShortcut(MiuixIcons.Symbol.GridView, L.drawer.chatHistoryDrawer.miniApps) {
             context.startActivity(Intent(context, ai.belalbox.ui.miniapps.MiniAppsActivity::class.java))
         }
@@ -147,16 +164,21 @@ internal fun HistoryShortcut(
     status: String? = null,
     onClick: () -> Unit
 ) {
+    val colors = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick)
-            .heightIn(min = 48.dp).padding(horizontal = 12.dp),
+            .heightIn(min = 54.dp).padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(rememberSymbolPainter(symbol), status, Modifier.size(22.dp), tint = tint)
-        Spacer(Modifier.width(13.dp))
+        Box(
+            Modifier.size(36.dp).clip(RoundedCornerShape(12.dp)).background(colors.primaryContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(rememberSymbolPainter(symbol), status, Modifier.size(20.dp), tint = colors.primary)
+        }
+        Spacer(Modifier.width(12.dp))
         Text(label, Modifier.weight(1f), style = ChatType.history, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        Icon(rememberSymbolPainter(MiuixIcons.Symbol.ChevronForward), null, Modifier.size(14.dp),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Icon(BelalIcons.ChevronRight, null, Modifier.size(16.dp), tint = colors.onSurfaceVariant.copy(alpha = .7f))
     }
 }
 
@@ -199,7 +221,7 @@ internal fun HistoryDock(
     var menu by remember { mutableStateOf(false) }
     val searchLabel = L.drawer.chatHistoryDrawer.searchChats
     val capsule = Modifier.clip(CircleShape).background(historyCardColor())
-        .border(.5.dp, colors.outline.copy(alpha = .28f), CircleShape)
+        .border(1.dp, colors.outlineVariant, CircleShape)
     Layout(
         modifier = Modifier.fillMaxWidth().historyBar(state, bottom = true)
             .windowInsetsPadding(floatingBarInsets(safe.only(WindowInsetsSides.Bottom)))
@@ -215,11 +237,11 @@ internal fun HistoryDock(
             Row(Modifier.fillMaxHeight().then(capsule).then(activate), verticalAlignment = Alignment.CenterVertically) {
                 if (searching) {
                     IconButton(onClick = onAdvanced, modifier = Modifier.size(44.dp)) {
-                        Icon(Icons.Default.Tune, L.drawer.chatHistoryDrawer.advancedSearch, Modifier.size(20.dp),
+                        Icon(BelalIcons.Sliders, L.drawer.chatHistoryDrawer.advancedSearch, Modifier.size(20.dp),
                             tint = colors.primary)
                     }
                 } else Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                    Icon(rememberSymbolPainter(MiuixIcons.Symbol.Search), null, Modifier.size(20.dp),
+                    Icon(BelalIcons.Search, null, Modifier.size(20.dp),
                         tint = colors.onSurfaceVariant)
                 }
                 if (searching) {
@@ -252,18 +274,18 @@ internal fun HistoryDock(
                             overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(onClick = { onQuery("") }, modifier = Modifier.size(40.dp)) {
-                        Icon(rememberSymbolPainter(MiuixIcons.Symbol.SearchBoxClear), L.common.clear, Modifier.size(18.dp))
+                        Icon(BelalIcons.Close, L.common.clear, Modifier.size(18.dp))
                     }
                 } else Spacer(Modifier.width(8.dp))
             }
             Row(
                 Modifier.hiddenWhileOffscreen(!searching), horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                DockButton(MiuixIcons.Symbol.More, L.common.options, !searching,
+                DockButton(BelalIcons.More, L.common.options, !searching,
                     Modifier.chatAnchor(anchor, 22.dp)) { menu = true }
-                DockButton(MiuixIcons.Symbol.Settings, L.common.settings, !searching, onClick = onSettings)
+                DockButton(BelalIcons.Sliders, L.common.settings, !searching, onClick = onSettings)
             }
-            DockButton(MiuixIcons.Symbol.Close1, L.common.close, searching,
+            DockButton(BelalIcons.Close, L.common.close, searching,
                 Modifier.hiddenWhileOffscreen(searching), iconSize = 20.dp, onClick = onClose)
         }
     ) { children, bounds ->
@@ -302,15 +324,16 @@ internal fun HistoryDock(
 
 @Composable
 private fun DockButton(
-    symbol: VariableSymbol, label: String, enabled: Boolean, modifier: Modifier = Modifier,
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, enabled: Boolean, modifier: Modifier = Modifier,
     iconSize: androidx.compose.ui.unit.Dp = ChatActionIcon, onClick: () -> Unit
 ) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
     Box(
-        modifier.size(44.dp).clip(CircleShape).background(historyCardColor())
-            .border(.5.dp, MaterialTheme.colorScheme.outline.copy(alpha = .28f), CircleShape)
+        modifier.size(44.dp).clip(shape).background(historyCardColor())
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(rememberSymbolPainter(symbol), label, Modifier.size(iconSize), tint = MaterialTheme.colorScheme.onSurface)
+        Icon(icon, label, Modifier.size(iconSize), tint = MaterialTheme.colorScheme.onSurface)
     }
 }

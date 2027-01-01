@@ -85,10 +85,11 @@ internal val SettingsSection.homeSummary: String
 @Composable
 internal fun homeAccents(): List<Color> {
     val dark = isAppInDarkTheme()
-    val blue = if (dark) Color(0xFF3287FF) else Color(0xFF1264D5)
-    val green = if (dark) Color(0xFF28BC4B) else Color(0xFF098340)
-    val amber = if (dark) Color(0xFFECA900) else Color(0xFF996200)
-    val orange = if (dark) Color(0xFFFF850D) else Color(0xFFC45300)
-    val violet = if (dark) Color(0xFFA388FF) else Color(0xFF7651C7)
+    // Belal Aurora accent set: indigo, aqua, amber, coral, violet.
+    val blue = if (dark) Color(0xFF8B85FF) else Color(0xFF4F46E5)
+    val green = if (dark) Color(0xFF5AD6E6) else Color(0xFF0E8F9E)
+    val amber = if (dark) Color(0xFFF5B454) else Color(0xFFB45309)
+    val orange = if (dark) Color(0xFFFF8A65) else Color(0xFFD9480F)
+    val violet = if (dark) Color(0xFFB79CFF) else Color(0xFF7C3AED)
     return listOf(blue, green, amber, orange, violet)
 }

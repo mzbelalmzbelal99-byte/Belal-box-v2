@@ -60,15 +60,15 @@ internal fun AttachButton(size: androidx.compose.ui.unit.Dp, openSheet: () -> Un
     androidx.compose.material3.IconButton(
         onClick = { if (choices != null && fits()) choices.attachOpen = true else openSheet() },
         modifier = Modifier.size(size)
-            .clip(CircleShape)
-            // Belal Box v2: the "+" sits on a soft primary disc instead of a bare icon
-            .background(colors.primary.copy(alpha = .10f))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(13.dp))
+            // Belal Aurora: paperclip on a soft primary tile, matching the voice / call controls.
+            .background(colors.primaryContainer)
             .then(if (choices == null) Modifier else Modifier.chatAnchor(choices.attach, size / 2))
     ) {
         Icon(
-            rememberSymbolPainter(MiuixIcons.Symbol.Add),
+            BelalIcons.Attach,
             L.components.chatInputBar.addAttachments,
-            modifier = Modifier.size(24.dp).chatAnchorContent(choices?.attach),
+            modifier = Modifier.size(22.dp).chatAnchorContent(choices?.attach),
             tint = colors.primary
         )
     }

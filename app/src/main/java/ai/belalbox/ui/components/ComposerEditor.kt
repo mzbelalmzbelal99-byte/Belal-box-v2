@@ -10,6 +10,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -74,33 +75,30 @@ internal fun Modifier.composerPanel(voice: Boolean, cancelling: Boolean): Modifi
     val page = LocalChatPage.current
     val colors = MaterialTheme.colorScheme
     val dark = colors.surface.luminance() < .5f
-    val shape = remember { GlassShape(24.dp) }
-    val width by animateDpAsState(if (voice || cancelling) 1.25.dp else .75.dp, tween(160), label = "Voice rim width")
-    // Belal Box v2's gradient rim: primary → secondary → tertiary, stronger while recording,
-    // red while cancelling. null = the glass page draws its own edge, no rim of ours.
+    val shape = remember { GlassShape(26.dp) }
+    val corner = remember { RoundedCornerShape(26.dp) }
+    val width by animateDpAsState(if (voice || cancelling) 1.5.dp else 1.dp, tween(160), label = "Voice rim width")
+    // Belal Aurora: a calm outlined panel that lights up in the accent while recording and red while cancelling.
     val rim: Brush? = remember(colors, voice, cancelling, page) {
-        when {
-            cancelling -> Brush.horizontalGradient(
-                listOf(colors.error.copy(alpha = .72f), colors.error.copy(alpha = .40f)))
-            voice -> Brush.horizontalGradient(
-                listOf(colors.primary.copy(alpha = .85f), colors.tertiary.copy(alpha = .55f)))
-            page == null -> Brush.horizontalGradient(
-                listOf(colors.primary.copy(alpha = .50f), colors.secondary.copy(alpha = .38f), colors.tertiary.copy(alpha = .50f)))
-            else -> null
+        val line = when {
+            cancelling -> colors.error.copy(alpha = .72f)
+            voice -> colors.primary
+            page == null -> colors.outlineVariant
+            else -> return@remember null
         }
+        Brush.horizontalGradient(listOf(line, line))
     }
     if (page == null) {
-        val fill = if (!dark && colors.surfaceContainer == colors.surface) Color(0xFFF5F6F8)
-            else colors.surfaceContainer
-        val panel = clip(shape).background(fill)
-        return if (rim != null) panel.border(width, rim, shape) else panel
+        val fill = if (dark) colors.surfaceContainerHigh else colors.surfaceContainer
+        val panel = clip(corner).background(fill)
+        return if (rim != null) panel.border(width, rim, corner) else panel
     }
     return appGlassPanel(
         backdrop = page, shape = shape, style = GlassDefaults.style(dark),
         material = GlassMaterials.puredThinGlass(dark),
         stroke = GlassEdgeStrokes.forTheme(dark, GlassEdgeStrokes.SmallLight, GlassEdgeStrokes.SmallDark),
         shadow = null
-    ).then(if (rim != null) Modifier.border(width, rim, shape) else Modifier)
+    ).then(if (rim != null) Modifier.border(width, rim, corner) else Modifier)
 }
 
 private data class PickerReturn(val showIme: Boolean, val range: TextRange, val draft: String?)
@@ -199,7 +197,7 @@ internal fun ComposerEditor(
                     .background(colors.onSurface.copy(alpha = 0.06f))
             ) {
                 Icon(
-                    if (expanded) Icons.Rounded.CloseFullscreen else Icons.Rounded.OpenInFull,
+                    if (expanded) BelalIcons.Collapse else BelalIcons.Expand,
                     if (expanded) L.components.chatInputBar.shrinkTheTextBox else L.components.chatInputBar.expandTheTextBox,
                     Modifier.size(17.dp), tint = colors.onSurfaceVariant
                 )

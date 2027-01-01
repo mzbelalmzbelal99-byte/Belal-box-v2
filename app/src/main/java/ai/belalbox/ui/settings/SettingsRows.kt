@@ -71,28 +71,30 @@ internal fun SettingsRow(
 ) {
     val scheme = MaterialTheme.colorScheme
     val tint = item.tint
-    // With a tint the icon sits on a soft rounded disc of its own colour (34 dp slot);
+    // With a tint the icon sits on a soft rounded tile of its own colour (38 dp slot);
     // the separator under the card follows the text edge either way.
-    SettingsCardRow(index, count, color, separatorStart = if (tint != null) 66.dp else 56.dp) {
+    val dark = ai.belalbox.theme.isAppInDarkTheme()
+    SettingsCardRow(index, count, color, separatorStart = if (tint != null) 68.dp else 56.dp) {
         Row(
             Modifier.fillMaxWidth().settingsFocusRing().clickable(role = Role.Button, onClick = item.onClick)
-                .heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)
+                .heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             if (tint != null) {
                 Box(
-                    Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = .16f)),
+                    Modifier.size(38.dp).clip(RoundedCornerShape(12.dp))
+                        .background(tint.copy(alpha = if (dark) .22f else .13f)),
                     contentAlignment = Alignment.Center
-                ) { item.icon(Modifier.size(20.dp)) }
+                ) { item.icon(Modifier.size(21.dp)) }
             } else {
                 item.icon(Modifier.size(24.dp))
             }
             Column(Modifier.weight(1f)) {
-                Text(item.title, fontSize = 16.sp, lineHeight = 21.sp,
-                    letterSpacing = 0.sp, fontWeight = FontWeight.Medium, color = scheme.onSurface)
+                Text(item.title, fontSize = 15.5.sp, lineHeight = 21.sp,
+                    letterSpacing = (-.05).sp, fontWeight = FontWeight.SemiBold, color = scheme.onSurface)
                 if (!item.subtitle.isNullOrBlank()) {
                     Spacer(Modifier.height(2.dp))
-                    Text(item.subtitle, fontSize = 13.sp, lineHeight = 17.5.sp,
+                    Text(item.subtitle, fontSize = 12.5.sp, lineHeight = 17.sp,
                         letterSpacing = 0.sp, color = scheme.onSurfaceVariant)
                 }
             }

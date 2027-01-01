@@ -1,6 +1,7 @@
 package ai.belalbox.ui.settings.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -20,8 +21,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-internal val SettingsGap = 12.dp
-internal val SettingsCorner = 16.dp
+internal val SettingsGap = 14.dp
+internal val SettingsCorner = 20.dp
 
 @Composable
 internal fun Modifier.settingsFocusRing(): Modifier {
@@ -36,13 +37,13 @@ internal fun Modifier.settingsFocusRing(): Modifier {
 @Composable
 internal fun settingsCardColor(): Color {
     val c = MaterialTheme.colorScheme
-    return if (ai.belalbox.theme.isAppInDarkTheme() && c.surface == Color.Black) Color(0xFF1B1B1B) else c.surfaceContainer
+    return if (ai.belalbox.theme.isAppInDarkTheme() && c.surface == Color.Black) Color(0xFF10131D) else c.surfaceContainer
 }
 
 @Composable
 internal fun SettingsRule(start: Dp = 16.dp) {
-    HorizontalDivider(Modifier.padding(start = start, end = 16.dp), thickness = .5.dp,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = .20f))
+    HorizontalDivider(Modifier.padding(start = start, end = 16.dp), thickness = 1.dp,
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .75f))
 }
 
 /** Measure each action against the whole line so a long label can't squeeze the next button. */
@@ -96,9 +97,10 @@ internal fun SettingsPreview(
 
 @Composable
 internal fun SettingsGroupLabel(title: String, recovery: Boolean = false) {
-    Text(title, Modifier.semantics { heading() }.padding(horizontal = 16.dp, vertical = 10.dp),
+    Text(title, Modifier.semantics { heading() }.padding(horizontal = 18.dp, vertical = 8.dp),
         fontFamily = if (recovery) androidx.compose.ui.text.font.FontFamily.Default else null,
-        fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = .15.sp, fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        fontSize = 12.5.sp, lineHeight = 18.sp, letterSpacing = .6.sp, fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .92f))
 }
 
 /** Each item owns its own fill and clipping, so neither end of a group needs to be mounted. */
@@ -114,8 +116,9 @@ internal fun SettingsCardRow(
     val top = if (index == 0) corner else 0.dp
     val bottom = if (index == count - 1) corner else 0.dp
     val shape = RoundedCornerShape(top, top, bottom, bottom)
+    val border = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .80f)
     Column(Modifier.fillMaxWidth()
-        .clip(shape).background(color)) {
+        .clip(shape).background(color).border(1.dp, border, shape)) {
         if (index > 0) SettingsRule(separatorStart)
         content()
     }

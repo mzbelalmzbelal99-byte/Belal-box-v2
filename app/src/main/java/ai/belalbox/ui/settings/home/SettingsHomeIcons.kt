@@ -348,5 +348,5 @@ internal object SettingsHomeIcons {
 @Composable
 internal fun HomeChevron() {
     Icon(SettingsHomeIcons.Chevron, contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = .32f))
+        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .55f))
 }

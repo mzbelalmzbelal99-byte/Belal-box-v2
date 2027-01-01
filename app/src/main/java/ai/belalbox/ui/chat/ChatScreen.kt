@@ -3114,16 +3114,28 @@ fun ChatScreen(
                                 }
                             } else {
                                 if (minHeight >= 124.dp || !isFreshNewChat) {
-                                    Text(
-                                        text = L.chat.screen.whatAreWeBuilding,
-                                        fontSize = 22.sp,
-                                        lineHeight = 28.sp,
-                                        letterSpacing = (-0.55).sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.semantics { heading() }
-                                    )
+                                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                        // Belal Aurora welcome mark: porcelain tile with the indigo→aqua spark.
+                                        Box(
+                                            Modifier.size(46.dp).clip(RoundedCornerShape(15.dp))
+                                                .background(MaterialTheme.colorScheme.primaryContainer),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(ai.belalbox.ui.components.BelalIcons.Spark, null,
+                                                Modifier.size(25.dp), tint = MaterialTheme.colorScheme.primary)
+                                        }
+                                        Spacer(Modifier.height(12.dp))
+                                        Text(
+                                            text = L.chat.screen.whatAreWeBuilding,
+                                            fontSize = 22.sp,
+                                            lineHeight = 28.sp,
+                                            letterSpacing = (-0.55).sp,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier.semantics { heading() }
+                                        )
+                                    }
                                 }
                             }
                         }
