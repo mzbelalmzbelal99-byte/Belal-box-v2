@@ -137,7 +137,9 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
         Spacer(Modifier.height(24.dp))
         Column(
             Modifier.fillMaxWidth().staggerIn(2)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, SetupShape)
+                .clip(SetupShape)
+                .background(MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.60f))
+                .border(0.75.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.70f), SetupShape)
                 .padding(16.dp)
         ) {
             FeatureRow(Icons.Outlined.SmartToy, L.onboarding.steps.featureAgentsTitle, L.onboarding.steps.featureAgentsText)
@@ -189,11 +191,19 @@ internal fun FeatureRow(icon: ImageVector, title: String, text: String) {
     val colors = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().semantics(mergeDescendants = true) { },
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top
     ) {
-        Icon(icon, null, Modifier.size(22.dp), tint = colors.onSurface)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+        Box(
+            Modifier.size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(colors.primary.copy(alpha = 0.12f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, null, Modifier.size(20.dp), tint = colors.primary)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(title, fontSize = 15.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface)
             Text(text, fontSize = 13.sp, lineHeight = 18.sp, color = colors.onSurfaceVariant)
         }
     }

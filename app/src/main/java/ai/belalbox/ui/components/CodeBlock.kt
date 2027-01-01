@@ -262,10 +262,11 @@ fun CodeBlock(
                     .border(1.dp, AppColors.border, RoundedCornerShape(12.dp)))
     ) {
         // Header Bar
+        val headerMuted = panel?.secondary ?: AppColors.codeText.copy(alpha = 0.68f)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 34.dp)
+                .heightIn(min = 36.dp)
                 .background(panel?.codeHeader ?: CodeBlockBgDark.copy(alpha = 0.95f))
                 .then(if (panel == null) Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                     else Modifier.padding(start = 14.dp, end = 4.dp)),
@@ -286,7 +287,7 @@ fun CodeBlock(
                     text = if (panel == null) language.ifEmpty { "code" }.uppercase() else language.ifBlank { L.common.code },
                     fontSize = 11.5.sp,
                     fontFamily = if (panel != null && language.isNotBlank()) ChatMono else null,
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = FontWeight.SemiBold,
                     color = panel?.secondary ?: ClaudeTerracotta,
                     maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
@@ -295,7 +296,7 @@ fun CodeBlock(
                         text = "· " + L.components.toolOutput.lineCount(lineCount),
                         maxLines = 1, overflow = TextOverflow.Ellipsis,
                         fontSize = 10.5.sp,
-                        color = AppColors.codeText.copy(alpha = 0.5f)
+                        color = headerMuted.copy(alpha = 0.72f)
                     )
                 }
             }
@@ -310,7 +311,7 @@ fun CodeBlock(
                     Icon(
                         imageVector = if (selectedTab == 1) Icons.Outlined.Code else Icons.Outlined.Visibility,
                         contentDescription = if (selectedTab == 1) L.components.codeBlock.showCode else L.components.codeBlock.showPreview,
-                        tint = if (selectedTab == 1) ClaudeTerracotta else AppColors.codeText.copy(alpha = 0.7f),
+                        tint = if (selectedTab == 1) ClaudeTerracotta else headerMuted,
                         modifier = Modifier.size(15.dp)
                     )
                 }
@@ -326,7 +327,7 @@ fun CodeBlock(
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = L.components.codeBlock.reloadPreview,
-                            tint = AppColors.codeText.copy(alpha = 0.7f),
+                            tint = headerMuted,
                             modifier = Modifier.size(15.dp)
                         )
                     }
@@ -341,7 +342,7 @@ fun CodeBlock(
                 Icon(
                     imageVector = Icons.Outlined.OpenInFull,
                     contentDescription = L.components.codeBlock.fullscreen,
-                    tint = AppColors.codeText.copy(alpha = 0.7f),
+                    tint = headerMuted,
                     modifier = Modifier.size(14.dp)
                 )
             }
@@ -355,7 +356,7 @@ fun CodeBlock(
                     Icon(
                         imageVector = if (isExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
                         contentDescription = if (isExpanded) L.components.codeBlock.collapseCodeBlock else L.components.codeBlock.expandFullHeight,
-                        tint = if (isExpanded) ClaudeTerracotta else AppColors.codeText.copy(alpha = 0.7f),
+                        tint = if (isExpanded) ClaudeTerracotta else headerMuted,
                         modifier = Modifier.size(17.dp)
                     )
                 }
@@ -389,7 +390,7 @@ fun CodeBlock(
                     Icon(
                         imageVector = Icons.Outlined.ContentCopy,
                         contentDescription = L.components.codeBlock.copyCode,
-                        tint = AppColors.codeText.copy(alpha = 0.7f),
+                        tint = headerMuted,
                         modifier = Modifier.size(15.dp)
                     )
                 }

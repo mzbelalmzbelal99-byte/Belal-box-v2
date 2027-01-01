@@ -554,10 +554,10 @@ fun UserMessageBubble(
                 Column(
                     modifier = Modifier.clip(bubble)
                         .background(Brush.linearGradient(listOf(bubbleStart, bubbleEnd)), bubble)
-                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .26f), Color.White.copy(alpha = .08f))), bubble)
+                        .border(1.dp, Brush.linearGradient(listOf(Color.White.copy(alpha = .32f), Color.White.copy(alpha = .10f))), bubble)
                         .then(if (editing) Modifier.border(1.dp, bubbleInk, bubble) else Modifier)
                         .then(actions)
-                        .padding(horizontal = 16.dp, vertical = 10.5.dp),
+                        .padding(horizontal = 16.dp, vertical = 11.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     // a request said in an Antigravity voice call (the bubble shows what was said, not the call's prompt)
@@ -1029,22 +1029,36 @@ fun ModelTypingIndicator(
 
     val phrase = WAITING_PHRASES.getOrElse(phraseIndex) { WAITING_PHRASES[0] }
 
+    val pulseTransition = rememberInfiniteTransition(label = "typingPulse")
+    val pulseAlpha by pulseTransition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "typingDot"
+    )
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        color = Color.Transparent,
+        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.90f),
         border = BorderStroke(
             1.dp,
-            Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.34f), GeminiBlue.copy(alpha = 0.34f)))
+            Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.38f), GeminiBlue.copy(alpha = 0.38f)))
         )
     ) {
-        Box(
+        Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))
-                .background(Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.10f), GeminiBlue.copy(alpha = 0.10f))))
-                .padding(horizontal = 14.dp, vertical = 7.dp),
-            contentAlignment = Alignment.CenterStart
+                .background(Brush.linearGradient(listOf(ClaudeTerracotta.copy(alpha = 0.11f), GeminiBlue.copy(alpha = 0.11f))))
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .graphicsLayer { alpha = pulseAlpha }
+                    .background(Brush.linearGradient(listOf(ClaudeTerracotta, GeminiBlue)), CircleShape)
+            )
             WaitingDotsText(phrase = phrase)
         }
     }
@@ -1293,11 +1307,12 @@ private fun UserMessageDocumentItem(
     }
 
     Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.background.copy(alpha = 0.55f),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.85f),
+        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(12.dp))
             .clickable(role = Role.Button, onClickLabel = L.components.messageBubble.openName(attachment.name)) {
                 if (attachment.reference && attachment.path.isNotBlank()) {
                     // a file on the agent's machine (sent by path): opened like any file link (encoded, the handler decodes)

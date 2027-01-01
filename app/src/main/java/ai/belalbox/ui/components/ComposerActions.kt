@@ -8,6 +8,7 @@ import ai.belalbox.theme.ChatType
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -171,7 +172,15 @@ internal fun ComposerButton(
         else -> L.common.send
     }
     Box(modifier, contentAlignment = Alignment.Center) {
-        Box(Modifier.size(32.dp).background(fill, CircleShape), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(34.dp)
+                .then(
+                    if (gradient) Modifier.border(0.75.dp, Color.White.copy(alpha = .24f), CircleShape)
+                    else Modifier
+                )
+                .background(fill, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
             AnimatedContent(
                 targetState = action,
                 transitionSpec = {
@@ -218,19 +227,32 @@ internal fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: C
         @Composable
         fun QuotaLabel() {
             if (quota != null && left != null && pct != null) {
+                val quotaTint = lerp(ai.belalbox.ui.models.quotaLeftColor(left), AppColors.onBackground, .20f)
                 Text(
                     if (quota.pillIsWeekly) "7d $pct" else pct,
-                    fontSize = 10.5.sp, lineHeight = 14.sp, fontWeight = FontWeight.SemiBold,
-                    color = lerp(ai.belalbox.ui.models.quotaLeftColor(left), AppColors.onBackground, .22f),
+                    fontSize = 10.sp, lineHeight = 13.sp, fontWeight = FontWeight.SemiBold,
+                    color = quotaTint,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.clearAndSetSemantics {
-                        contentDescription = if (quota.pillIsWeekly) L.components.a11y.quotaLeftWeekly(pct)
-                            else L.components.a11y.quotaLeft(pct)
-                    }
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(quotaTint.copy(alpha = 0.12f))
+                        .padding(horizontal = 5.dp, vertical = 1.dp)
+                        .clearAndSetSemantics {
+                            contentDescription = if (quota.pillIsWeekly) L.components.a11y.quotaLeftWeekly(pct)
+                                else L.components.a11y.quotaLeft(pct)
+                        }
                 )
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        val pillColors = MaterialTheme.colorScheme
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(pillColors.onSurface.copy(alpha = 0.045f))
+                .border(0.5.dp, pillColors.outlineVariant.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             if (showIcon) {
                 Icon(Icons.Outlined.AutoAwesome, null, tint = familyColor, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(5.dp))

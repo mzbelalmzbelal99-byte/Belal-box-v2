@@ -3,12 +3,15 @@ package ai.belalbox.ui.components
 
 import androidx.compose.animation.*
 import androidx.compose.animation.core.*
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -40,14 +43,16 @@ internal fun Modifier.workConnector(expanded: Boolean): Modifier {
     val step = LocalWorkStep.current ?: return this
     val ink = messageInk() ?: return this
     // the live step's rail wears the primary accent; finished steps stay quiet
-    val color = if (step.active) MaterialTheme.colorScheme.primary.copy(alpha = if (ink.dark) .55f else .40f)
-        else ink.base.copy(alpha = if (ink.dark) .12f else .085f)
+    val color = if (step.active) MaterialTheme.colorScheme.primary.copy(alpha = if (ink.dark) .58f else .44f)
+        else ink.base.copy(alpha = if (ink.dark) .14f else .10f)
+    val stroke = if (step.active) 1.25f else 1f
     return drawBehind {
-        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - 9.dp.toPx() else 9.dp.toPx()
-        val start = 26.dp.toPx()
-        drawLine(color, Offset(x, 0f), Offset(x, 4.dp.toPx()), 1.dp.toPx(), StrokeCap.Round)
+        // Aligns precisely with the center of the inset 24.dp badge (4.dp start padding + 12.dp half width)
+        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - 16.dp.toPx() else 16.dp.toPx()
+        val start = 30.dp.toPx()
+        drawLine(color, Offset(x, 0f), Offset(x, 3.dp.toPx()), stroke.dp.toPx(), StrokeCap.Round)
         if ((step.connect || expanded) && size.height > start) {
-            drawLine(color, Offset(x, start), Offset(x, size.height), 1.dp.toPx(), StrokeCap.Round)
+            drawLine(color, Offset(x, start), Offset(x, size.height), stroke.dp.toPx(), StrokeCap.Round)
         }
     }
 }
@@ -75,16 +80,25 @@ internal fun Modifier.workShimmer(active: Boolean): Modifier {
 @Composable
 internal fun WorkIcon(active: Boolean, thought: Boolean = false) {
     val colors = MaterialTheme.colorScheme
-    Box(Modifier.width(18.dp), contentAlignment = Alignment.Center) {
+    val tint = when {
+        active -> colors.primary
+        thought -> ai.belalbox.theme.AppColors.accentAlt
+        else -> colors.onSurfaceVariant
+    }
+    val disc = when {
+        active -> colors.primary.copy(alpha = .16f)
+        thought -> ai.belalbox.theme.AppColors.accentAlt.copy(alpha = .14f)
+        else -> colors.onSurfaceVariant.copy(alpha = .10f)
+    }
+    Box(
+        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(disc),
+        contentAlignment = Alignment.Center
+    ) {
         Icon(
             rememberSymbolPainter(if (thought || active) MiuixIcons.Symbol.MemoryFunction else MiuixIcons.Symbol.MultiSelect),
-            null, Modifier.size(14.5.dp),
+            null, Modifier.size(14.dp),
             // a reasoning row wears its own violet; the running step keeps the primary accent
-            tint = when {
-                active -> colors.primary
-                thought -> ai.belalbox.theme.AppColors.accentAlt
-                else -> colors.onSurfaceVariant
-            }
+            tint = tint
         )
     }
     Spacer(Modifier.width(8.dp))

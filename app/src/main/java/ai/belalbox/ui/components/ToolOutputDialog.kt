@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
@@ -48,8 +49,17 @@ fun ToolOutputDialog(
     var wrapLines by remember { mutableStateOf(true) }
     val rows = remember(output) { toolOutputRows(output) }
     val lineCount = remember(output) { countLines(output) }
+    val dialogBg = if (sourceLanguage != null) MaterialTheme.colorScheme.surface else ai.belalbox.theme.AppColors.editorBg
+    val isLightDialog = dialogBg.luminance() > 0.5f
+    val onDialog = if (isLightDialog) Color(0xFF1A1C1E) else Color(0xFFF3F4F6)
+    val onDialogMuted = onDialog.copy(alpha = 0.65f)
+    val dialogBorder = onDialog.copy(alpha = if (isLightDialog) 0.14f else 0.16f)
+    val outputBg = if (sourceLanguage != null) MaterialTheme.colorScheme.surfaceContainer
+        else ai.belalbox.theme.AppColors.terminalBg
+    val outputIsLight = outputBg.luminance() > 0.5f
     val textColor = if (sourceLanguage != null) MaterialTheme.colorScheme.onSurface
-        else ai.belalbox.theme.AppColors.onTerminal(ai.belalbox.theme.AppColors.editorText)
+        else if (outputIsLight) Color(0xFF1A1C1E) else ai.belalbox.theme.AppColors.onTerminal(ai.belalbox.theme.AppColors.editorText)
+    val panelButtonBg = if (isLightDialog) MaterialTheme.colorScheme.surfaceContainerHigh else ai.belalbox.theme.AppColors.editorPanel
     val type = ai.belalbox.theme.LocalChatType.current
     val style = remember(textColor, type) {
         type?.code?.copy(color = textColor) ?: TextStyle(fontFamily = FontFamily.Monospace, fontSize = 11.sp, lineHeight = 16.sp, color = textColor)
@@ -66,9 +76,9 @@ fun ToolOutputDialog(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = ai.belalbox.theme.AppColors.editorBg,
-            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+            shape = RoundedCornerShape(18.dp),
+            color = dialogBg,
+            border = BorderStroke(1.dp, dialogBorder),
             modifier = Modifier
                 .fillMaxWidth(0.98f)
                 .fillMaxHeight(0.9f)
@@ -96,7 +106,7 @@ fun ToolOutputDialog(
                         Text(
                             text = L.components.toolOutput.lineCount(lineCount),
                             fontSize = 11.sp,
-                            color = Color.White.copy(alpha = 0.6f)
+                            color = onDialogMuted
                         )
                     }
                     Spacer(modifier = Modifier.width(8.dp))
@@ -112,23 +122,22 @@ fun ToolOutputDialog(
                             )
                         },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = ClaudeTerracotta.copy(alpha = 0.25f),
-                            selectedLabelColor = Color.White,
+                            selectedContainerColor = ClaudeTerracotta.copy(alpha = 0.22f),
+                            selectedLabelColor = onDialog,
                             selectedLeadingIconColor = ClaudeTerracotta,
-                            containerColor = ai.belalbox.theme.AppColors.editorPanel,
-                            labelColor = Color.White.copy(alpha = 0.7f)
+                            containerColor = panelButtonBg,
+                            labelColor = onDialogMuted
                         ),
-                        border = BorderStroke(1.dp, if (wrapLines) ClaudeTerracotta.copy(alpha = 0.6f) else Color.White.copy(alpha = 0.1f))
+                        border = BorderStroke(1.dp, if (wrapLines) ClaudeTerracotta.copy(alpha = 0.6f) else dialogBorder)
                     )
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color = if (sourceLanguage != null) MaterialTheme.colorScheme.surfaceContainer
-                        else ai.belalbox.theme.AppColors.terminalBg,
-                    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.08f)),
+                    shape = RoundedCornerShape(12.dp),
+                    color = outputBg,
+                    border = BorderStroke(0.5.dp, dialogBorder),
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
@@ -172,23 +181,26 @@ fun ToolOutputDialog(
                         onClick = {
                             if (SafeClipboard.copy(context, "Tool Output", output)) Toast.makeText(context, L.components.agentToolCallCard.outputCopied, Toast.LENGTH_SHORT).show()
                         },
-                        colors = ButtonDefaults.buttonColors(containerColor = ai.belalbox.theme.AppColors.editorPanel),
-                        shape = RoundedCornerShape(8.dp)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = panelButtonBg,
+                            contentColor = onDialog
+                        ),
+                        border = BorderStroke(0.5.dp, dialogBorder),
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.ContentCopy,
                             contentDescription = L.common.copy,
-                            tint = Color.White,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(L.components.agentToolCallCard.copyOutput, fontSize = 12.5.sp, color = Color.White)
+                        Text(L.components.agentToolCallCard.copyOutput, fontSize = 12.5.sp)
                     }
 
                     Button(
                         onClick = onDismiss,
                         colors = ButtonDefaults.buttonColors(containerColor = ClaudeTerracotta),
-                        shape = RoundedCornerShape(8.dp)
+                        shape = RoundedCornerShape(10.dp)
                     ) {
                         Text(L.common.close, fontSize = 13.sp, color = Color.White)
                     }

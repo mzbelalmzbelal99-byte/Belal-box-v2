@@ -1,6 +1,9 @@
 package ai.belalbox.ui.chat
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,8 +67,8 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
             val parts = mutableListOf<Pair<String, Color?>>()
             if (summary.tools > 0) parts += plural(summary.tools, L.chat.stepGroupPill.toolCall, L.chat.stepGroupPill.toolCalls) to null
             if (summary.thoughts > 0) parts += plural(summary.thoughts, "thought", "thoughts") to null
-            if (group.live && summary.running > 0) parts += "${summary.running} running" to accent
-            else if (group.live && summary.thinking) parts += "thinking" to accent
+            if (group.live && summary.running > 0) parts += "${summary.running} ${L.common.running.lowercase()}" to accent
+            else if (group.live && summary.thinking) parts += L.chat.stepGroupPill.thinking to accent
             if (summary.failed > 0) parts += L.chat.stepGroupPill.failedCount(summary.failed) to danger
             if (summary.nonZero > 0) parts += L.chat.stepGroupPill.nonZeroCount(summary.nonZero) to null
             parts.forEachIndexed { i, (text, color) ->
@@ -77,20 +80,38 @@ fun StepGroupPill(group: ChatFeedItem.StepGroup, onToggle: () -> Unit, modifier:
     val titleStyle = ai.belalbox.theme.ChatType.thinking.body.copy(
         color = MaterialTheme.colorScheme.onSurfaceVariant, fontFeatureSettings = "tnum"
     )
+    val pillBg = when {
+        summary.failed > 0 -> danger.copy(alpha = 0.08f)
+        group.live -> accent.copy(alpha = 0.08f)
+        else -> MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.65f)
+    }
+    val pillBorder = when {
+        summary.failed > 0 -> danger.copy(alpha = 0.28f)
+        group.live -> accent.copy(alpha = 0.30f)
+        else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.50f)
+    }
     Row(
-        modifier = modifier.fillMaxWidth().padding(vertical = 2.dp)
-            .heightIn(min = 30.dp)
+        modifier = modifier.fillMaxWidth().padding(vertical = 3.dp)
+            .heightIn(min = 32.dp)
             .a11yMinTouchTarget(LocalTalkBackOn.current)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(10.dp))
+            .background(pillBg)
+            .border(.5.dp, pillBorder, RoundedCornerShape(10.dp))
             .clickable(
                 onClickLabel = if (group.expanded) L.chat.stepGroupPill.hideSteps else L.chat.stepGroupPill.showSteps,
                 role = Role.Button, onClick = onToggle
             )
+            .padding(start = 4.dp, end = 6.dp, top = 3.dp, bottom = 3.dp)
             .semantics { stateDescription = if (group.expanded) L.components.a11y.expanded else L.components.a11y.collapsed },
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (summary.failed > 0) {
-            Icon(Icons.Default.Warning, L.common.failed, Modifier.size(18.dp), tint = danger)
+            Box(
+                Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(danger.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Default.Warning, L.common.failed, Modifier.size(14.dp), tint = danger)
+            }
             Spacer(Modifier.width(8.dp))
         } else WorkIcon(group.live)
         Row(Modifier.weight(1f, fill = false).workShimmer(group.live), verticalAlignment = Alignment.CenterVertically) {

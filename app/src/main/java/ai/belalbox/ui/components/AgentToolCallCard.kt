@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
@@ -27,6 +28,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
@@ -46,6 +51,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
@@ -229,22 +235,36 @@ fun AgentToolCallCard(
     val active = isRunning && LocalWorkStep.current?.active != false
     // the card's own colour: the tool type's accent, used for the icon disc, the header wash and the output rail
     val cardAccent = toolIconTint(toolCall.toolType)
-    val headerWash = remember(cardAccent) {
-        Brush.horizontalGradient(listOf(cardAccent.copy(alpha = .13f), cardAccent.copy(alpha = 0f)))
+    val headerBorderColor = when {
+        isPendingApproval -> AppColors.warning.copy(alpha = .42f)
+        isTerminated || isFailed -> AppColors.danger.copy(alpha = .38f)
+        isRunning -> cardAccent.copy(alpha = .42f)
+        isExpanded -> cardAccent.copy(alpha = .30f)
+        else -> cardAccent.copy(alpha = .14f)
+    }
+    val washTint = when {
+        isPendingApproval -> AppColors.warning
+        isFailed || isTerminated -> AppColors.danger
+        else -> cardAccent
+    }
+    val headerWash = remember(washTint) {
+        Brush.horizontalGradient(listOf(washTint.copy(alpha = .14f), washTint.copy(alpha = .02f)))
     }
     Column(
         modifier = modifier.fillMaxWidth().blockMargin(2.dp).workConnector(isExpanded)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().heightIn(min = 30.dp)
+            modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp)
                 .a11yMinTouchTarget(LocalTalkBackOn.current)
-                .clip(RoundedCornerShape(8.dp))
+                .clip(RoundedCornerShape(9.dp))
                 .background(headerWash)
+                .border(.5.dp, headerBorderColor, RoundedCornerShape(9.dp))
                 .semantics { stateDescription = if (isExpanded) L.components.a11y.expanded else L.components.a11y.collapsed }
                 .clickable(onClickLabel = if (isExpanded) L.common.collapse else L.common.expand) {
                     if (!isExpanded) work?.onExpand?.invoke()
                     ToolCallExpansionCache.setExpanded(toolCall, !isExpanded)
-                },
+                }
+                .padding(start = 4.dp, end = 6.dp, top = 3.dp, bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             val isTimer = toolCall.command.contains("timer", ignoreCase = true) || toolCall.command.contains("schedule", ignoreCase = true)
@@ -266,36 +286,56 @@ fun AgentToolCallCard(
             // Tool / State Icon — the tool's accent disc, like the settings rows
             Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
                 if (isPendingApproval) {
-                    Icon(
-                        imageVector = Icons.Default.HourglassEmpty,
-                        contentDescription = L.components.agentToolCallCard.pendingApproval,
-                        tint = ai.belalbox.theme.AppColors.warning,
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(AppColors.warning.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.HourglassEmpty,
+                            contentDescription = L.components.agentToolCallCard.pendingApproval,
+                            tint = AppColors.warning,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 } else if (isTerminated) {
-                    Icon(
-                        imageVector = Icons.Default.Cancel,
-                        contentDescription = L.components.agentToolCallCard.terminated,
-                        tint = ai.belalbox.theme.AppColors.danger,
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(AppColors.danger.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Cancel,
+                            contentDescription = L.components.agentToolCallCard.terminated,
+                            tint = AppColors.danger,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 } else if (isRejected) {
-                    Icon(
-                        imageVector = Icons.Default.Close,
-                        contentDescription = L.components.agentToolCallCard.rejected2,
-                        tint = Color.Gray,
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.14f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = L.components.agentToolCallCard.rejected2,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 } else if (isFailed) {
-                    Icon(
-                        imageVector = Icons.Default.Warning,
-                        contentDescription = L.common.failed,
-                        tint = AppColors.danger,
-                        modifier = Modifier.size(14.dp)
-                    )
+                    Box(
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(AppColors.danger.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Warning,
+                            contentDescription = L.common.failed,
+                            tint = AppColors.danger,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
                 } else {
                     Box(
-                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(cardAccent.copy(alpha = 0.15f)),
+                        Modifier.size(24.dp).clip(RoundedCornerShape(7.dp)).background(cardAccent.copy(alpha = 0.16f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -364,14 +404,14 @@ fun AgentToolCallCard(
                 Row(
                     modifier = Modifier
                         .padding(horizontal = 4.dp)
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(6.dp))
                         .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f))
-                        .padding(horizontal = 5.dp, vertical = 1.dp),
+                        .padding(horizontal = 6.dp, vertical = 2.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(Icons.Default.Image, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(11.dp))
                     Spacer(modifier = Modifier.width(3.dp))
-                    Text(badgeCount.toString(), fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(badgeCount.toString(), fontSize = 9.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
@@ -380,9 +420,11 @@ fun AgentToolCallCard(
             if (duration != null && duration > 0) {
                 Text(
                     text = formatDuration(duration),
-                    fontSize = 10.5.sp,
-                    fontFamily = FontFamily.Monospace,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    style = ai.belalbox.theme.ChatType.thinking.code.copy(
+                        fontSize = 10.sp,
+                        fontFeatureSettings = "tnum"
+                    ),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.68f),
                     modifier = Modifier.padding(horizontal = 4.dp)
                 )
             }
@@ -391,13 +433,13 @@ fun AgentToolCallCard(
             if (isTerminated) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(AppColors.danger.copy(alpha = 0.12f))
-                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(AppColors.danger.copy(alpha = 0.14f))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = L.components.agentToolCallCard.stopped2,
-                        fontSize = 9.sp,
+                        fontSize = 9.5.sp,
                         fontWeight = FontWeight.Bold,
                         color = AppColors.danger
                     )
@@ -410,13 +452,14 @@ fun AgentToolCallCard(
                 }
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
-                        .background(exitColor.copy(alpha = 0.12f))
-                        .padding(horizontal = 4.dp, vertical = 1.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(exitColor.copy(alpha = 0.14f))
+                        .padding(horizontal = 6.dp, vertical = 2.dp)
                 ) {
                     Text(
                         text = "exit ${toolCall.exitCode}",
-                        fontSize = 9.sp,
+                        fontSize = 9.5.sp,
+                        fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.Bold,
                         color = exitColor
                     )
@@ -430,11 +473,12 @@ fun AgentToolCallCard(
             val displayUri = resolvedImageUri.orEmpty()
             val coilData = displayUri.takeIf { it.isNotBlank() }
             Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = ai.belalbox.theme.AppColors.terminalBg,
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    border = BorderStroke(0.5.dp, panel?.border ?: MaterialTheme.colorScheme.outlineVariant),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 12.dp, top = 4.dp, bottom = 4.dp)
+                        .padding(start = 36.dp, top = 4.dp, bottom = 4.dp)
                 ) {
                     Column(
                         modifier = Modifier
@@ -446,7 +490,7 @@ fun AgentToolCallCard(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(ai.belalbox.theme.AppColors.editorBg)
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                                 .clickable(onClickLabel = L.components.agentToolCallCard.fullView) {
                                     if (displayUri.isNotBlank()) showFullScreenViewer = true
                                 },
@@ -491,7 +535,7 @@ fun AgentToolCallCard(
                             Text(
                                 text = L.components.agentToolCallCard.tapImageToEnlargeDoubleTap,
                                 fontSize = 11.sp,
-                                color = Color.Gray,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
                                 modifier = Modifier.weight(1f)
                             )
 
@@ -566,23 +610,32 @@ fun AgentToolCallCard(
             enter = WorkEnter,
             exit = WorkExit
         ) {
+            val railColor = when {
+                isPendingApproval -> AppColors.warning
+                isFailed || isTerminated -> AppColors.danger
+                else -> cardAccent
+            }
+            val mutedInk = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
             Box(
                 modifier = Modifier.fillMaxWidth()
-                    .padding(start = 26.dp, top = 4.dp, bottom = 6.dp)
+                    .padding(start = 36.dp, top = 4.dp, bottom = 6.dp)
                     .messagePanel(MaterialTheme.colorScheme.surfaceContainer,
                         panel?.border ?: MaterialTheme.colorScheme.outlineVariant)
-            ) {
-                Row(Modifier.fillMaxWidth()) {
-                    // a soft accent rail down the output's left edge, fading out at the bottom
-                    Box(
-                        Modifier.width(3.dp).fillMaxHeight().background(
-                            Brush.verticalGradient(listOf(cardAccent, cardAccent.copy(alpha = 0f))),
-                            RoundedCornerShape(topStart = 1.5.dp, bottomStart = 1.5.dp)
+                    .drawBehind {
+                        // Reliable left accent rail spanning the exact panel height without IntrinsicSize.Min
+                        val w = 3.dp.toPx()
+                        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - w else 0f
+                        drawRoundRect(
+                            brush = Brush.verticalGradient(listOf(railColor.copy(alpha = .85f), railColor.copy(alpha = .08f))),
+                            topLeft = Offset(x, 0f),
+                            size = Size(w, size.height),
+                            cornerRadius = CornerRadius(w / 2f, w / 2f)
                         )
-                    )
+                    }
+            ) {
                 Column(
-                    modifier = Modifier.weight(1f)
-                        .padding(horizontal = 14.dp, vertical = 11.dp)
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(start = 15.dp, end = 12.dp, top = 11.dp, bottom = 11.dp)
                 ) {
                     // Command Bar with copy
                     Row(
@@ -611,13 +664,13 @@ fun AgentToolCallCard(
                             Text(
                                 text = buildAnnotatedString {
                                     append((if (isListDir) L.components.agentToolCallCard.folderLabel else L.components.agentToolCallCard.fileLabel) + " ")
-                                    withStyle(SpanStyle(color = Color.Gray, fontWeight = FontWeight.Normal)) { append(folder) }
+                                    withStyle(SpanStyle(color = mutedInk, fontWeight = FontWeight.Normal)) { append(folder) }
                                     append(name.ifBlank { folder.ifBlank { toolCall.command } })
-                                    if (range.isNotBlank()) withStyle(SpanStyle(color = Color.Gray, fontWeight = FontWeight.Normal)) { append(range) }
+                                    if (range.isNotBlank()) withStyle(SpanStyle(color = mutedInk, fontWeight = FontWeight.Normal)) { append(range) }
                                 },
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 11.5.sp,
-                                color = ClaudeTerracotta,
+                                color = cardAccent,
                                 modifier = Modifier.weight(1f).pathGestures(toolCall.filePath.orEmpty())
                             )
                         } else {
@@ -632,7 +685,7 @@ fun AgentToolCallCard(
                                     text = commandPrefix,
                                     style = ai.belalbox.theme.ChatType.answer.code,
                                     fontWeight = FontWeight.Bold,
-                                    color = ClaudeTerracotta,
+                                    color = cardAccent,
                                     maxLines = if (commandOpen) Int.MAX_VALUE else COMMAND_FOLD_LINES,
                                     overflow = TextOverflow.Ellipsis,
                                     onTextLayout = {
@@ -646,7 +699,7 @@ fun AgentToolCallCard(
                                         text = if (commandOpen) L.components.agentToolCallCard.showLess else L.components.agentToolCallCard.showFullCommand,
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = ClaudeTerracotta.copy(alpha = 0.75f),
+                                        color = cardAccent.copy(alpha = 0.85f),
                                         modifier = Modifier
                                             .padding(top = 2.dp)
                                             .clip(RoundedCornerShape(6.dp))
@@ -661,43 +714,54 @@ fun AgentToolCallCard(
                         val openPath = toolCall.filePath?.takeIf { it.isNotBlank() && (isViewFile || isEditFile) }
                         if (openPath != null) {
                             val fileLinks = LocalFileLinkHandler.current
+                            Spacer(Modifier.width(6.dp))
                             IconButton(
                                 onClick = { fileLinks.onOpenFile(java.net.URLEncoder.encode(openPath, "UTF-8")) },
-                                modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
+                                modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current)
+                                    .size(26.dp)
+                                    .clip(RoundedCornerShape(7.dp))
+                                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Outlined.OpenInNew,
                                     contentDescription = L.components.agentToolCallCard.openFile,
-                                    tint = Color.Gray,
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(13.dp)
                                 )
                             }
-                            Spacer(Modifier.width(4.dp))
                         }
 
+                        Spacer(Modifier.width(6.dp))
                         IconButton(
                             onClick = {
                                 if (SafeClipboard.copy(context, "Tool Output", toolCall.output)) Toast.makeText(context, L.components.agentToolCallCard.outputCopied, Toast.LENGTH_SHORT).show()
                             },
-                            modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current).size(24.dp)
+                            modifier = Modifier.a11yMinTouchTarget(LocalTalkBackOn.current)
+                                .size(26.dp)
+                                .clip(RoundedCornerShape(7.dp))
+                                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
                         ) {
                             Icon(
                                 imageVector = ChatActionIcons.Copy,
                                 contentDescription = L.components.agentToolCallCard.copyOutput,
-                                tint = Color.Gray,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(13.dp)
                             )
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(6.dp))
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        thickness = 0.5.dp,
+                        color = panel?.border ?: MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
+                    )
 
                     // a search: the folder it ran in
                     if (shownPath != null && (isGrep || isFind)) {
                         Text(
                             text = L.components.agentToolCallCard.searchedIn(shownPath.first + shownPath.second),
                             fontSize = 10.5.sp,
-                            color = Color.Gray,
+                            color = mutedInk,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.padding(bottom = 4.dp).pathGestures(toolCall.filePath.orEmpty())
@@ -709,7 +773,7 @@ fun AgentToolCallCard(
                         Text(
                             text = L.components.agentToolCallCard.permissionLine(it),
                             fontSize = 10.5.sp,
-                            color = Color.Gray,
+                            color = mutedInk,
                             modifier = Modifier.padding(bottom = 4.dp)
                         )
                     }
@@ -762,7 +826,7 @@ fun AgentToolCallCard(
                             text = emptyMessage,
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
-                            color = Color.Gray
+                            color = mutedInk
                         )
                     } else {
                         ToolOutputText(
@@ -777,7 +841,6 @@ fun AgentToolCallCard(
                     }
 
                     if (isBash) ToolPictures(shownImages, pictureNames, pictureFolder, Modifier.padding(top = 8.dp), detailPending = toolCall.detailPending, onRetryDetail = retryToolDetail)
-                }
                 }
             }
         }

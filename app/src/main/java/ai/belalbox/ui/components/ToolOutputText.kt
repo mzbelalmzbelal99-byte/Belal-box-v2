@@ -3,6 +3,7 @@ package ai.belalbox.ui.components
 import ai.belalbox.domain.model.ToolCall
 import ai.belalbox.i18n.L
 import ai.belalbox.theme.ClaudeTerracotta
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -46,12 +49,14 @@ internal fun ToolOutputText(
     isFailed: Boolean,
     onOpenFullOutput: () -> Unit
 ) {
+    val mutedInk = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
     val diffColors = DiffColors(
         addedText = ai.belalbox.theme.AppColors.editorAddedText,
         addedBg = ai.belalbox.theme.AppColors.editorAddedBg,
         removedText = ai.belalbox.theme.AppColors.editorRemovedText,
         removedBg = ai.belalbox.theme.AppColors.editorRemovedBg,
-        hunk = ClaudeTerracotta
+        hunk = ClaudeTerracotta,
+        gutter = mutedInk.copy(alpha = 0.65f)
     )
     val diff = remember(shownText, isEditFile) {
         if (isEditFile && looksLikeUnifiedDiff(shownText)) {
@@ -78,7 +83,7 @@ internal fun ToolOutputText(
     // a file read: its line numbers as a gutter
     val firstNumber = toolCall.firstLine?.takeIf { isViewFile && diff == null }
         ?.let { it + if (folded && fromEnd) preview.totalLines - foldAt else 0 }
-    val plainOutput = remember(visible, diff, firstNumber, diffColors.addedText, diffColors.addedBg, diffColors.removedText, diffColors.removedBg, diffColors.hunk) {
+    val plainOutput = remember(visible, diff, firstNumber, diffColors.addedText, diffColors.addedBg, diffColors.removedText, diffColors.removedBg, diffColors.hunk, diffColors.gutter) {
         when {
             diff != null -> highlightDiffView(visible, diff, diffColors)
             firstNumber != null -> {
@@ -87,7 +92,7 @@ internal fun ToolOutputText(
                     append(text)
                     var at = 0
                     while (at < text.length) {
-                        addStyle(SpanStyle(color = Color.Gray), at, minOf(at + gutter, text.length))
+                        addStyle(SpanStyle(color = mutedInk.copy(alpha = 0.65f)), at, minOf(at + gutter, text.length))
                         val next = text.indexOf('\n', at)
                         if (next < 0) break
                         at = next + 1
@@ -128,21 +133,27 @@ internal fun ToolOutputText(
                 else -> L.components.agentToolCallCard.showAllLines(preview.shownLines, preview.shownLines - foldAt)
             },
             fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.SemiBold,
             color = ClaudeTerracotta,
             modifier = Modifier
-                .padding(top = 6.dp)
-                .clip(RoundedCornerShape(6.dp))
+                .padding(top = 8.dp)
+                .clip(RoundedCornerShape(7.dp))
+                .background(ClaudeTerracotta.copy(alpha = 0.10f))
                 .clickable(role = Role.Button) { ToolCallExpansionCache.togglePart(toolCall, "lines") }
-                .padding(vertical = 4.dp)
+                .padding(horizontal = 10.dp, vertical = 5.dp)
         )
     }
     if (preview.shortened) {
+        Spacer(modifier = Modifier.height(8.dp))
+        HorizontalDivider(
+            thickness = 0.5.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
+        )
         Spacer(modifier = Modifier.height(6.dp))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(6.dp))
+                .clip(RoundedCornerShape(7.dp))
                 .clickable(role = Role.Button) { onOpenFullOutput() }
                 .padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -154,14 +165,18 @@ internal fun ToolOutputText(
                     L.components.agentToolCallCard.longLinesShortened
                 },
                 fontSize = 10.5.sp,
-                color = Color.Gray,
+                color = mutedInk,
                 modifier = Modifier.weight(1f)
             )
             Text(
                 text = L.components.agentToolCallCard.openFullOutput,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                color = ClaudeTerracotta
+                fontWeight = FontWeight.SemiBold,
+                color = ClaudeTerracotta,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(ClaudeTerracotta.copy(alpha = 0.10f))
+                    .padding(horizontal = 8.dp, vertical = 3.dp)
             )
         }
     }

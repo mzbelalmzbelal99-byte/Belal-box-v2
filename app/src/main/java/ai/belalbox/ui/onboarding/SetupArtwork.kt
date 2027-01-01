@@ -70,6 +70,7 @@ internal fun WelcomeLogo() {
             modifier = Modifier.size(104.dp)
                 .graphicsLayer { translationY = -6.dp.toPx() * phase }
                 .clip(RoundedCornerShape(30.dp))
+                .border(1.5.dp, primary.copy(alpha = .28f), RoundedCornerShape(30.dp))
         )
     }
 }

@@ -75,17 +75,17 @@ internal fun Modifier.composerPanel(voice: Boolean, cancelling: Boolean): Modifi
     val colors = MaterialTheme.colorScheme
     val dark = colors.surface.luminance() < .5f
     val shape = remember { GlassShape(24.dp) }
-    val width by animateDpAsState(if (voice) 1.dp else .5.dp, tween(160), label = "Voice rim width")
+    val width by animateDpAsState(if (voice || cancelling) 1.25.dp else .75.dp, tween(160), label = "Voice rim width")
     // Belal Box v2's gradient rim: primary → secondary → tertiary, stronger while recording,
     // red while cancelling. null = the glass page draws its own edge, no rim of ours.
     val rim: Brush? = remember(colors, voice, cancelling, page) {
         when {
             cancelling -> Brush.horizontalGradient(
-                listOf(colors.error.copy(alpha = .55f), colors.error.copy(alpha = .30f)))
+                listOf(colors.error.copy(alpha = .72f), colors.error.copy(alpha = .40f)))
             voice -> Brush.horizontalGradient(
-                listOf(colors.primary.copy(alpha = .70f), colors.primary.copy(alpha = .40f)))
+                listOf(colors.primary.copy(alpha = .85f), colors.tertiary.copy(alpha = .55f)))
             page == null -> Brush.horizontalGradient(
-                listOf(colors.primary.copy(alpha = .45f), colors.secondary.copy(alpha = .35f), colors.tertiary.copy(alpha = .45f)))
+                listOf(colors.primary.copy(alpha = .50f), colors.secondary.copy(alpha = .38f), colors.tertiary.copy(alpha = .50f)))
             else -> null
         }
     }
@@ -192,12 +192,16 @@ internal fun ComposerEditor(
         if (expandSlot) {
             IconButton(
                 onClick = { onExpandedChange(!expanded) },
-                modifier = Modifier.align(Alignment.TopEnd).size(expandSize)
+                modifier = Modifier.align(Alignment.TopEnd)
+                    .padding(top = 2.dp, end = 2.dp)
+                    .size(expandSize)
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(10.dp))
+                    .background(colors.onSurface.copy(alpha = 0.06f))
             ) {
                 Icon(
                     if (expanded) Icons.Rounded.CloseFullscreen else Icons.Rounded.OpenInFull,
                     if (expanded) L.components.chatInputBar.shrinkTheTextBox else L.components.chatInputBar.expandTheTextBox,
-                    Modifier.size(18.dp), tint = colors.onSurfaceVariant
+                    Modifier.size(17.dp), tint = colors.onSurfaceVariant
                 )
             }
         }
