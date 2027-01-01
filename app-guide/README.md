@@ -2,7 +2,7 @@
 
 These are the Markdown files bundled with Belal Box v2’s `/belal` command. Choose the channel and version that match your app. Use stable by default when available. Beta and alpha builds may have different controls and menu paths.
 
-## Stable · 2.3.1 (stable, build 173)
+## Stable · 2.4.0 (stable, build 174)
 
 - [Settings and exact menu paths](stable/references/settings.md) — search for a label or keyword and read the heading above it for the full path.
 - [How to use Belal Box v2](stable/references/app.md) — chat controls, agents, shortcuts, slash commands and troubleshooting.
