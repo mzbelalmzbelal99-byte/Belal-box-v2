@@ -205,7 +205,8 @@ internal fun Modifier.chatWallpaper(
                     return@onDrawWithContent
                 }
                 // Below the short transition the rows are not drawn at all: the wallpaper shows through.
-                clipRect(bottom = end) { drawContent() }
+                val content = this
+                clipRect(bottom = end) { content.drawContent() }
                 drawImage(strip, topLeft = Offset(0f, top))
             }
         }
