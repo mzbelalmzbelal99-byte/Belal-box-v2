@@ -1,40 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Belal Aurora launcher mark: a soft porcelain tile carrying the indigo→aqua spark.
-     Vector artwork inside the 66dp adaptive-icon safe zone, also used by AppIconImage and the splash. -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!-- Porcelain tile -->
-    <path android:pathData="M46,30h16a16,16 0,0 1,16 16v16a16,16 0,0 1,-16 16h-16a16,16 0,0 1,-16 -16v-16a16,16 0,0 1,16 -16z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="54"
-                android:startY="30"
-                android:endX="54"
-                android:endY="78"
-                android:startColor="#FFFFFFFF"
-                android:endColor="#FFEDEBFF" />
-        </aapt:attr>
-    </path>
-    <!-- Main spark -->
-    <path android:pathData="M54,37.5C55.4,46.2 61.8,51.8 70.5,53.2C61.8,54.6 55.4,60.2 54,69C52.6,60.2 46.2,54.6 37.5,53.2C46.2,51.8 52.6,46.2 54,37.5Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:type="linear"
-                android:startX="38"
-                android:startY="38"
-                android:endX="70"
-                android:endY="69"
-                android:startColor="#FF4F46E5"
-                android:endColor="#FF0E8F9E" />
-        </aapt:attr>
-    </path>
-    <!-- Companion droplet -->
-    <path
-        android:pathData="M64.8,63.4m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0"
-        android:fillColor="#FF0E8F9E" />
-</vector>
+<!-- Belal Box v2 launcher foreground: the BELAL YT emblem inside the adaptive-icon safe zone.
+     The PNG carries the artwork; this wrapper keeps every existing @drawable/ic_launcher_foreground reference working. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_fg"
+    android:gravity="fill" />

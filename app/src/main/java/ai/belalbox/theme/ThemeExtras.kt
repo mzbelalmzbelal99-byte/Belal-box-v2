@@ -2,7 +2,9 @@ package ai.belalbox.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -119,6 +121,96 @@ internal fun Modifier.chatWallpaper(
     val fade = max(chatWallpaperMinimumFade(), previewFade ?: if (image == null) ChatWallpaper.artFade else ChatWallpaper.fade)
     val window = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
     val preview = previewFade != null
+    // Belal Box v2 performance (2.4.1): with live blur / glass off (the default), the wallpaper is a finished
+    // picture rendered once on a background thread. Each frame only copies that picture; the rows are clipped
+    // above the footer and a short 32 dp strip fades them in. Glass (opt-in) still needs the recorded layer.
+    if (!preview && ai.belalbox.ui.components.LocalChatPage.current == null) {
+        val density = androidx.compose.ui.platform.LocalDensity.current
+        val width = window.width
+        val height = window.height
+        if (width <= 0 || height <= 0) return Modifier.background(base).then(capture)
+        val pictureId = if (picture == null) 0 else System.identityHashCode(picture)
+        val key = "chat|${scene?.id.orEmpty()}|$pictureId|${System.identityHashCode(image)}|${width}x$height|${base.value}|$fade|${density.density}"
+        var bitmap by remember(key) {
+            mutableStateOf(PageWallpaperCache.image?.takeIf { it.first == key }?.second)
+        }
+        LaunchedEffect(key) {
+            if (bitmap == null) {
+                bitmap = try {
+                    PageWallpaperCache.request(key) {
+                        renderChatWallpaper(IntSize(width, height), density, base, scene?.let { artOf(it.id) }, image, fade)
+                    }.await()
+                } catch (_: Throwable) {
+                    null
+                }
+            }
+        }
+        val backdrop = Modifier.drawWithCache {
+            val picture = bitmap
+            onDrawBehind {
+                clipRect {
+                    if (picture != null) {
+                        drawImage(picture, topLeft = Offset.Zero)
+                    } else {
+                        drawRect(base)
+                        if (fade > 0f) drawRect(base.copy(alpha = fade))
+                    }
+                }
+            }
+        }
+        val cover = if (footer <= 0.dp) Modifier else Modifier.drawWithCache {
+            val art = bitmap
+            val footerPx = footer.roundToPx().toFloat()
+            val top = (size.height - footerPx).coerceAtLeast(0f)
+            val end = minOf(size.height, top + 32.dp.roundToPx())
+            if (end <= top) return@drawWithCache onDrawBehind {}
+            // The 32 dp transition is a ready-made strip: an offscreen layer is made once here (when the size,
+            // footer or wallpaper changes), never on every frame. Each frame only copies the strip.
+            val strip = if (art == null) null else runCatching {
+                val w = size.width.toInt().coerceAtLeast(1)
+                val h = (end - top).toInt().coerceAtLeast(1)
+                val layer = ImageBitmap(w, h)
+                androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(
+                    this, androidx.compose.ui.unit.LayoutDirection.Ltr,
+                    androidx.compose.ui.graphics.Canvas(layer), Size(w.toFloat(), h.toFloat())
+                ) {
+                    val paint = Paint()
+                    val stripRect = Rect(0f, 0f, w.toFloat(), h.toFloat())
+                    drawContext.canvas.saveLayer(stripRect, paint)
+                    try {
+                        drawImage(
+                            art,
+                            srcOffset = IntOffset(0, top.toInt().coerceAtMost((art.height - 1).coerceAtLeast(0))),
+                            srcSize = IntSize(
+                                w.coerceAtMost(art.width),
+                                h.coerceAtMost(art.height - top.toInt().coerceAtLeast(0)).coerceAtLeast(1)
+                            ),
+                            dstOffset = IntOffset(0, 0),
+                            dstSize = IntSize(w, h)
+                        )
+                        val mask = Brush.verticalGradient(
+                            listOf(Color.Transparent, Color.Black), startY = 0f, endY = h.toFloat()
+                        )
+                        drawRect(mask, topLeft = Offset.Zero, size = Size(w.toFloat(), h.toFloat()), blendMode = BlendMode.DstIn)
+                    } finally {
+                        drawContext.canvas.restore()
+                    }
+                }
+                layer
+            }.getOrNull()
+            onDrawWithContent {
+                if (strip == null) {
+                    // The picture is not ready yet: keep the rows visible, like the plain background.
+                    drawContent()
+                    return@onDrawWithContent
+                }
+                // Below the short transition the rows are not drawn at all: the wallpaper shows through.
+                clipRect(bottom = end) { drawContent() }
+                drawImage(strip, topLeft = Offset(0f, top))
+            }
+        }
+        return backdrop.then(cover).then(capture)
+    }
     val layer = rememberGraphicsLayer()
     val drawing = remember(layer, scene, image, window, preview) {
         val art = scene?.let { artOf(it.id) }
@@ -354,6 +446,30 @@ fun trimPageWallpaper() = PageWallpaperCache.trim()
 /** Existing callers paint their opaque surface with chatPartBackground. */
 @Suppress("UNUSED_PARAMETER")
 fun Modifier.pageWallpaper(dense: Boolean = false): Modifier = this
+
+/** The chat's wallpaper (scene or picture) plus its theme fade as a finished picture, drawn on a background thread. */
+private fun renderChatWallpaper(
+    target: IntSize,
+    density: androidx.compose.ui.unit.Density,
+    base: Color,
+    art: (DrawScope.() -> Unit)?,
+    picture: ImageBitmap?,
+    fade: Float
+): ImageBitmap {
+    val image = ImageBitmap(target.width.coerceAtLeast(1), target.height.coerceAtLeast(1))
+    androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(
+        density,
+        androidx.compose.ui.unit.LayoutDirection.Ltr,
+        androidx.compose.ui.graphics.Canvas(image),
+        Size(image.width.toFloat(), image.height.toFloat())
+    ) {
+        drawRect(base)
+        if (picture != null) pictureWallpaper(picture, Color.Transparent, 0f)
+        else if (art != null) art()
+        if (fade > 0f) drawRect(base.copy(alpha = fade))
+    }
+    return image
+}
 
 /** The pages' shared wallpaper as a finished picture of [size], drawn on the calling (background) thread. */
 private fun renderPageWallpaper(

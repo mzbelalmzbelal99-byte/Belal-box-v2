@@ -121,6 +121,8 @@ internal fun ComposerEditor(
     val talkBack = rememberTalkBackOn()
     val expandSize = if (talkBack) 48.dp else 32.dp
     var longDraft by remember(state) { mutableStateOf(false) }
+    // Only the empty/non-empty flip matters here: derived state keeps key presses from recomposing the decorator.
+    val draftEmpty by remember(state) { derivedStateOf { state.text.isEmpty() } }
     val expandSlot = expanded || longDraft
     val keyboard = LocalSoftwareKeyboardController.current
     val window = LocalWindowInfo.current
@@ -173,7 +175,7 @@ internal fun ComposerEditor(
                 // 48 dp controls and 8 dp padding at both edges. Eta starts at 36 dp.
                 Box(Modifier.fillMaxWidth().heightIn(min = maxOf(36.dp, 120.dp - 48.dp - 16.dp))
                     .padding(horizontal = 6.dp, vertical = 5.dp)) {
-                    if (state.text.isEmpty()) {
+                    if (draftEmpty) {
                         val ink by animateColorAsState(
                             when {
                                 cancelling -> colors.error

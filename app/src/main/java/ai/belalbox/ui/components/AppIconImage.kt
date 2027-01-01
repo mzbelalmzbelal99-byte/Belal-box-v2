@@ -11,12 +11,14 @@ import androidx.compose.ui.res.painterResource
 import ai.belalbox.R
 
 /**
- * The real launcher icon (Belal Aurora), drawn from its adaptive-icon layers: the indigo background and the
- * porcelain spark mark. Both layers are 108 units with the visible part in the middle 72, so they are scaled
- * 1.5x and clipped to this box. Clip the caller's modifier to the shape you want (rounded square, circle).
+ * The real launcher icon (Prism), drawn from its adaptive-icon layers: the graphite background and the gem foreground.
+ * Both layers are 108 units with the visible part in the middle 72, so they are scaled 1.5x and clipped to this box.
+ * Clip the caller's modifier to the shape you want (rounded square, circle).
  *
- * The foreground is a plain vector ([R.drawable.ic_launcher_foreground]), so Compose's painterResource
- * accepts it directly (the old <bitmap> wrapper crashed the welcome screen on first launch).
+ * The foreground loads [R.drawable.ic_launcher_fg] (the PNG) directly: [R.drawable.ic_launcher_foreground] is a
+ * <bitmap> wrapper kept only for the adaptive-icon XML, and Compose's painterResource rejects non-vector,
+ * non-raster resources with "Only VectorDrawables and rasterized asset types are supported" — which crashed the
+ * welcome screen on first launch.
  */
 @Composable
 fun AppIconImage(contentDescription: String?, modifier: Modifier = Modifier) {
@@ -29,7 +31,7 @@ fun AppIconImage(contentDescription: String?, modifier: Modifier = Modifier) {
             modifier = layer
         )
         Image(
-            painter = painterResource(id = R.drawable.ic_launcher_foreground),
+            painter = painterResource(id = R.drawable.ic_launcher_fg),
             contentDescription = contentDescription,
             contentScale = ContentScale.FillBounds,
             modifier = layer

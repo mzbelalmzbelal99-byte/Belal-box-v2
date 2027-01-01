@@ -214,6 +214,8 @@ private fun FollowTail(
 
 /** How often the chat screen takes message updates while the newest message is off screen (see [pacedMessages]). */
 private const val MESSAGE_PACE_MS = 250L
+/** How often streamed words reach the rows while the newest message is on screen (2.4.1). */
+private const val STREAM_PACE_MS = 80L
 
 /**
  * The messages for the chat screen. While [slow] (no row of the newest message is on screen: the user reads older
@@ -251,10 +253,24 @@ private fun pacedMessages(
         val list = feed.messages
         val lastList = last?.messages
         // (the loading flag changing passes at once too: it goes with its messages)
-        val urgent = last == null || lastList == null || !slow() || feed.chatId != last.chatId || feed.loading != last.loading || list.isEmpty() ||
+        val urgent = last == null || lastList == null || feed.chatId != last.chatId || feed.loading != last.loading || list.isEmpty() ||
             lastList.isEmpty() || list.size < lastList.size || list.first().conversationId != lastList.first().conversationId
-        val wait = MESSAGE_PACE_MS - (android.os.SystemClock.uptimeMillis() - sentAt)
-        if (urgent || wait <= 0) {
+        // Streamed words in the same last message: at most every STREAM_PACE_MS while it is on screen (the reveal
+        // animation stays smooth between updates), MESSAGE_PACE_MS while the reader is away from it. A finished
+        // message (isStreaming off) is not paced: the last text arrives at once.
+        val previousTail = lastList?.lastOrNull()
+        val currentTail = list.lastOrNull()
+        val streamingTail = previousTail != null && currentTail != null &&
+            previousTail.id == currentTail.id && previousTail.isStreaming && currentTail.isStreaming &&
+            lastList != null && list.size == lastList.size
+        val pace = when {
+            urgent -> 0L
+            slow() -> MESSAGE_PACE_MS
+            streamingTail -> STREAM_PACE_MS
+            else -> 0L
+        }
+        val wait = pace - (android.os.SystemClock.uptimeMillis() - sentAt)
+        if (pace == 0L || wait <= 0) {
             timer?.cancel()
             timer = null
             pass(feed)
