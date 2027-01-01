@@ -100,3 +100,5 @@ chat_issue.md
 
 # Local CI build downloads (never commit APKs)
 /apk/
+
+release-apk/
