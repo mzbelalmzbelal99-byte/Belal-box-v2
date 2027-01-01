@@ -1,4 +1,4 @@
-# Belal Box v2 2.4.0 (stable, build 174) · Settings
+# Belal Box v2 2.4.1 (stable, build 175) · Settings
 English labels follow Settings search. Some controls depend on the device, provider, enabled agents or connection.
 Choose a language or pet before opening its editor. With Ubuntu chroot active, X11 Desktop is directly under Linux integrations.
 
