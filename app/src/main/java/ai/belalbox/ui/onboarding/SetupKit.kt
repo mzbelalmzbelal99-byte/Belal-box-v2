@@ -285,7 +285,9 @@ internal fun SetupCard(modifier: Modifier = Modifier, tint: Color? = null, conte
     val tone = if (tint == null) Modifier else Modifier.background(tint.copy(alpha = .08f), SetupShape)
         .border(1.dp, tint.copy(alpha = .32f), SetupShape)
     Column(
-        modifier.fillMaxWidth().clip(SetupShape).background(MaterialTheme.colorScheme.surfaceContainer)
+        modifier.fillMaxWidth().clip(SetupShape)
+            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .border(0.75.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = .55f), SetupShape)
             .then(tone).padding(16.dp),
         content = content
     )

@@ -3,7 +3,7 @@
 > **এই ফাইল কী?** Belal Box v2 প্রজেক্টের সম্পূর্ণ আপডেট নথি — কীভাবে আপডেট করতে হয়, কী কী আপডেট হয়েছে,
 > কোন কোন ফাইল কী করে, GitHub Action কীভাবে চলে আর ফোনে কীভাবে ইনস্টল করতে হয় — সব এখানে আছে।
 >
-> **সর্বশেষ হালনাগাদ:** ৩১ ডিসেম্বর ২০২৬ · **সংস্করণ:** ২.২.০ (version_code ১৭১, stable চ্যানেল)
+> **সর্বশেষ হালনাগাদ:** ১ জানুয়ারি ২০২৭ · **সংস্করণ:** ২.৩.০ (version_code ১৭২, stable চ্যানেল)
 
 ---
 
@@ -18,7 +18,7 @@
 | প্যাকেজ আইডি (release) | `ai.belalv2` |
 | প্যাকেজ আইডি (debug/CI) | `ai.beldev2` |
 | প্যাকেজ আইডি (alpha) | `ai.belalpx` |
-| বর্তমান ভার্সন | ২.২.০ · version_code ১৭১ |
+| বর্তমান ভার্সন | ২.৩.০ · version_code ১৭২ |
 | সর্বনিম্ন সমর্থিত ভার্সন | version_code ২ |
 | স্বাক্ষর কীস্টোর (debug) | `app/debug.keystore` (পিন করা — প্রতিটি CI বিল্ড আগের উপর ইনস্টল হয়) |
 | বিল্ড টুলচেইন | JDK ২১ · Go (agy_ide_bridge) · Gradle · Android NDK `27.1.12297006` |
@@ -27,6 +27,15 @@
 **গুরুত্বপূর্ণ:** debug আর release প্যাকেজ আইডি আলাদা (`ai.beldev2` vs `ai.belalv2`) — তাই CI-র debug APK ইনস্টল করলে
 সাথে সাথে release অ্যাপের উপর ওভারলেট হয় না, আলাদা অ্যাপ হিসেবে বসে। ডেটা চাইলে পুরনো অ্যাপ থেকে ব্যাকআপ নিয়ে
 নতুন অ্যাপে রিস্টোর করুন।
+
+**ইন-অ্যাপ আপডেটের নিয়ম:**
+- **release APK (`ai.belalv2`)** নিজে থেকেই `published.json` ফিড দেখে নতুন ভার্সন খোঁজে ও ডাউনলোড করে ইনস্টল করতে দেয়।
+- **debug/dev APK (`ai.beldev2`)**-এ আপডেট চেক ইচ্ছাকৃতভাবে বন্ধ ("Update checks are off in debug builds.") —
+  ডেভ বিল্ড রিলিজ APK-এর উপর ইনস্টল করা যায় না বলে। ডেভ বিল্ড আপডেট করতে নতুন debug APK ম্যানুয়ালি ইনস্টল করতে হয়।
+- তাই ফোনের পুরনো APK-তে আপডেট আসতে হলে **`version.json`-এর `version_code` বাড়িয়ে পুশ করুন** (নিচের ধাপ ৭) —
+  এতে `Build & Publish Release` চলবে, নতুন সাইনড release ও `published.json` ফিড প্রকাশ হবে; release অ্যাপের
+  "আপডেট" পাতায় নতুন ভার্সন দেখা যাবে। শুধু কোড কমিট করলে ভার্সন নম্বর একই থাকে, তাই অ্যাপে "নতুন কী আছে" বা
+  আপডেট কিছুই দেখায় না (আগের-day symptom: "কোনো আপডেট আসেনি")।
 
 ---
 
@@ -69,16 +78,16 @@
 
 ### C. ভার্সন বাড়ানো (রিলিজ হলে অবশ্যই)
 7. `version.json`-এ:
-   - `version_code` এক ধাপ বাড়ান (১৭১ → ১৭২);
-   - `version_name` ঠিক রাখুন (`x.y.z` ফরম্যাট, stable-এ সাফিক্স নয়);
-   - `changelog` তালিকায় নতুন পয়েন্ট সবার আগে যোগ করুন (বাংলা);
+   - `version_code` এক ধাপ বাড়ান (১৭২ → ১৭৩);
+   - `version_name` ঠিক রাখুন (`x.y.z` ফরম্যাট, stable-এ সাফিক্স নয়; নতুন ফিচার/ডিজাইন = minor বাড়ান, যেমন ২.৩.০ → ২.৪.০);
+   - `changelog` তালিকায় নতুন পয়েন্ট সবার আগে যোগ করুন (বাংলা — "নতুন কী আছে" পাতায় এগুলোই দেখায়);
    - `min_supported_version_code` অপরিবর্তিত রাখুন যদি ডেটা-মাইগ্রেশন না থাকে।
 8. নিয়ম ভাঙলে Gradle নিজে থেকে ত্রুটি দেখাবে (ভুল ফরম্যাট, এক কোডে দুই চ্যানেল, beta-র base version stable-এর চেয়ে ছোট হওয়া ইত্যাদি) — সেই ত্রুটি মিলিয়ে নিন।
 
 ### D. কমিট ও পুশ
 9. পরিষ্কার কমিট দিন, উদাহরণস্বরূপ:
    ```bash
-   git add -A && git commit -m "Release 2.2.1 (172): <সংক্ষিপ্ত বর্ণনা>"
+   git add -A && git commit -m "Release 2.3.0 (172): <সংক্ষিপ্ত বর্ণনা>"
    git push origin main
    ```
 10. **কোড পুশ করলে** → `Build APK` workflow নিজে থেকে চলবে (শুধু code path ট্রিগার করে; `*.md`/docs পুশ করলে অপ্রয়োজনীয় বিল্ড চলে না)।
@@ -100,7 +109,9 @@
     gh run download <RUN_ID> -n belal-box-v2-debug -D ./apk
     ```
 16. অথবা Release পেজ থেকে: প্রতিটি `main` push-এর সফল বিল্ড
-    `dev-YYYYMMDD-<sha>` নামে pre-release হিসেবে APK পায়। স্থায়ী রিলিজ (`v2.2.0` ইত্যাদি) `Build & Publish Release` থেকে আসে।
+    `dev-YYYYMMDD-<sha>` নামে pre-release হিসেবে APK পায়। স্থায়ী রিলিজ (`v2.3.0` ইত্যাদি) `Build & Publish Release` থেকে আসে।
+    রিলিজের APK গুলো: `BelalBox-v2.3.0.apk` (arm64), `BelalBox-v2.3.0-chroot.apk`, `BelalBox-v2.3.0-x86_64.apk` —
+    `gh release download v2.3.0 -R mzbelalmzbelal99-byte/Belal-box-v2 -D ./release-apk` দিয়ে নামানো যায়।
 
 ### G. ফোনে ইনস্টল/আপডেট (ADB)
 17. ডিভাইস যাচাই:
@@ -109,8 +120,19 @@
     ```
 18. ইনস্টল (ডেটা অক্ষত থাকে, ওভার-ইনস্টল):
     ```bash
-    adb install -r ./apk/belal-box-v2-debug.apk
+    adb install -r ./apk/belalBox-debug.apk          # debug/dev বিল্ড (ai.beldev2)
+    adb install -r ./release-apk/BelalBox-v2.3.0.apk # সাইনড release (ai.belalv2)
     ```
+    **Work profile / অন্য প্রোফাইল থাকলে:** `adb install` শুধু কারেন্ট (user 0) ইউজারে বসায়। অন্য প্রোফাইলে
+    (যেমন Island/managed work profile — `pm list users`-এ দেখা যায়) একই APK বসাতে:
+    ```bash
+    adb shell pm list users
+    adb shell pm install-existing --user 12 ai.beldev2   # 12 = work profile user id (নিজের ফোন অনুযায়ী বদলান)
+    adb shell dumpsys package ai.beldev2 | grep -E "User 12:|versionCode=|versionName="
+    ```
+    একই প্যাকেজের APK সব প্রোফাইলে শেয়ার হয়, তাই user 0-এ নতুন ভার্সন ইনস্টল হলেই প্রোফাইলের পুরনো ইনস্টলও
+    নতুন ভার্সন পায়; শুধু ওই প্রোফাইলে প্যাকেজটি আগে থেকে "installed" থাকতে হবে (`installed=true`)।
+    release APK (`ai.belalv2`)-এর ক্ষেত্রেও একই কমান্ড (`ai.beldev2`-এর বদলে `ai.belalv2`)।
 19. পুরনো প্যাকেজ থাকলে সরান:
     ```bash
     adb uninstall ai.beldev2      # debug
@@ -143,9 +165,18 @@
 
 ---
 
-## ৫. যা যা আপডেট হয়েছে (সম্প্রতি — git ইতিহাস অনুযায়ী)
+## ৫. যা যা আপডেট হয়েছে (git ইতিহাস অনুযায়ী)
 
-**১ জানুয়ারি ২০২৭ — চ্যাট UI, টুল কার্ড, চিন্তা (Thinking), কম্পোজার ও অন-বোর্ডিং আপগ্রেড + বাগ ফিক্স:**
+**২.৩.০ (১৭২) — ১ জানুয়ারি ২০২৭ — নতুন চ্যাট ও অন-বোর্ডিং ডিজাইন (stable release):**
+- **টুল কার্ড ও টাইমলাইন:** অবস্থা-ভিত্তিক রঙিন আইকন ব্যাজ (Pending/Running/Failed/Terminated/Rejected), সূক্ষ্ম বর্ডার ও ওয়াশ, এক্সপ্যান্ডেড আউটপুট প্যানেলে দৃশ্যমান গ্রেডিয়েন্ট অ্যাকসেন্ট রেল (`drawBehind`), রেলের সাথে ২৪dp ব্যাজের নিখুঁত সারিবদ্ধতা, monospace `tnum` ডিউরেশন ও `exit` ব্যাজ, কমান্ড/ফাইল অ্যাকশনে টিন্টেড পিল ও ডিভাইডার
+- **চিন্তা (Thinking) ও স্টেপ গ্রুপ:** থিম-সচেতন ভায়োলেট ওয়াশ (`remember(accentAlt)`), সূক্ষ্ম বর্ডার, এক্সপ্যান্ডেড চিন্তায় গ্রেডিয়েন্ট রেল; `StepGroupPill`-এ পিল ব্যাকগ্রাউন্ড, অবস্থা-ভিত্তিক বর্ডার ও লোকালাইজড `running`/`thinking` টেক্সট
+- **টুল আউটপুট:** `ToolOutputDialog` এখন `editorBg`/`terminalBg` luminance অনুযায়ী থিম-সচেতন (`Color.White` হার্ডকোড বাদ) — লাইট/ডার্ক দুই থিমেই স্পষ্ট কন্ট্রাস্ট; ডিফ/লাইন-নাম্বার গাটার থিম পরিবর্তনে আপডেট হয়; "Show all" ও "Open full output" পিল বাটন ও ডিভাইডার
+- **কম্পোজার, কোড ব্লক, মেসেজ বাবল:** উজ্জ্বল গ্রেডিয়েন্ট রিম ও রেকর্ডিং/ক্যানসেলিং হাইলাইট, মডেল/কোটা ক্যাপসুল, `34.dp` সেন্ড/মাইক বাটন, `CodeBlock` হেডারে কনসিস্টেন্ট কনট্রাস্ট ও হাইট, ইউজার বাবলে উন্নত গ্রেডিয়েন্ট বর্ডার, টাইপিং ইন্ডিকেটরে পালসিং ডট, অ্যাটাচমেন্ট কার্ডে সূক্ষ্ম বর্ডার
+- **অন-বোর্ডিং:** Welcome ফিচার কার্ড ও লোগো রিম, `SetupCard`-এ সূক্ষ্ম বর্ডার, সমাপ্তি (Done) সারাংশে রঙিন চিপ আইকন ও পরিষ্কার ডিভাইডার
+- **ভার্সন/রিলিজ:** `version.json` → `version_code 172`, `version_name 2.3.0`; পুশে `Build APK` (debug 2.3.0) ও `Build & Publish Release` (সাইনড `BelalBox-v2.3.0*.apk`, `published.json` ফিড) দুটোই চলে
+- **নোট:** debug/dev বিল্ডে (`ai.beldev2`) ইন-অ্যাপ আপডেট চেক বন্ধ; ফোনের পুরনো রিলিজ অ্যাপ (`ai.belalv2`) আপডেট পেতে `published.json` ফিডে নতুন ভার্সন প্রকাশিত হওয়াই যথেষ্ট
+
+**১ জানুয়ারি ২০২৭ — চ্যাট UI, টুল কার্ড, চিন্তা (Thinking), কম্পোজার ও অন-বোর্ডিং আপগ্রেড + বাগ ফিক্স:
 - **টুল কার্ড (`AgentToolCallCard.kt`, `WorkTimeline.kt`):**
   - বাগ ফিক্স: এক্সপ্যান্ড করা আউটপুট প্যানেলের বাম পাশের অ্যাকসেন্ট রেল `fillMaxHeight()` থাকার কারণে unbounded `Row`-তে `0dp` হয়ে অদৃশ্য থাকত — এখন `drawBehind` দিয়ে প্যানেলের পূর্ণ উচ্চতায় স্মুথ গ্রেডিয়েন্ট রেল আঁকা হয়
   - `workConnector` ভার্টিক্যাল রেল এখন ২৪dp ইনসেট ব্যাজের ঠিক কেন্দ্রে (`16.dp`) মিলে যায়
@@ -199,6 +230,8 @@
 | ADB ডিভাইস দেখাচ্ছে না | কেবল একটু সময় দিন — কাজ অসমাপ্ত থাকলে ঠিক সেখান থেকে আবার শুরু করুন; `adb kill-server && adb start-server && adb devices` |
 | নেটওয়ার্কে কাজ থেমে গেছে | **যেখানে থেমেছিল সেখান থেকেই** শুরু করুন: `git status` → অসমাপ্ত ধাপ চেনুন → সেটি পুনরায় করুন। আগের ধাপ ইতিমধ্যে সফল হলে আবার করবেন না |
 | workflow_dispatch-এ release প্রকাশ হয় না | স্বাভাবিক — release শুধু `main` push-এ (বা release workflow) হয়; artifact থেকে APK নিন |
+| ইনস্টল করেও অ্যাপে "কোনো আপডেট আসেনি" / "একই ভার্সন" দেখায় | `version.json`-এর `version_code` বাড়ানো হয়নি, তাই অ্যাপের কাছে নতুন কিছু নেই। কোড + `version.json` একসাথে পুশ করুন → Release workflow নতুন ভার্সন ও `published.json` প্রকাশ করবে। 또한 debug বিল্ডে (`ai.beldev2`) আপডেট চেক বন্ধ — release বিল্ড (`ai.belalv2`) লাগবে |
+| Work profile-এ পুরনো APK আপডেট হয় না | `adb install` শুধু user 0-এ বসে; `adb shell pm install-existing --user <work-profile-id> <package>` চালান, তারপর `dumpsys package` দিয়ে `User <id>: ... installed=true` ও versionCode যাচাই করুন |
 
 ---
 

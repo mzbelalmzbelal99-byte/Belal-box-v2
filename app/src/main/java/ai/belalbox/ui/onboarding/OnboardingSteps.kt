@@ -446,7 +446,11 @@ internal fun DoneStep(
                     )
                 }
                 rows.forEachIndexed { i, (label, value, ok) ->
-                    if (i > 0) HorizontalDivider(Modifier.padding(vertical = 2.dp), color = AppColors.border.copy(alpha = 0.4f))
+                    if (i > 0) HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 2.dp, vertical = 3.dp),
+                        thickness = 0.5.dp,
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+                    )
                     SummaryRow(label, value, ok, Modifier.staggerIn(3 + i))
                 }
             }
@@ -470,18 +474,24 @@ internal fun DoneStep(
 @Composable
 private fun SummaryRow(label: String, value: String, ok: Boolean, modifier: Modifier = Modifier) {
     val tint = if (ok) AppColors.success else AppColors.warning
+    val colors = MaterialTheme.colorScheme
     Row(modifier.fillMaxWidth().padding(vertical = 8.dp).semantics(mergeDescendants = true) { }, verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(24.dp).clip(CircleShape).background(tint.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(26.dp).clip(RoundedCornerShape(8.dp))
+                .background(tint.copy(alpha = 0.15f))
+                .border(0.5.dp, tint.copy(alpha = 0.28f), RoundedCornerShape(8.dp)),
+            contentAlignment = Alignment.Center
+        ) {
             if (ok) Icon(Icons.Default.Check, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
             else Text("!", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = tint)
         }
         Spacer(Modifier.width(12.dp))
-        Text(label, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = AppColors.onBackground, modifier = Modifier.weight(1f))
+        Text(label, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = colors.onSurface, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(8.dp))
         Text(
             value,
             fontSize = 13.sp,
-            color = AppColors.textSecondary,
+            color = colors.onSurfaceVariant,
             textAlign = TextAlign.End,
             lineHeight = 18.sp,
             modifier = Modifier.weight(1.3f)
